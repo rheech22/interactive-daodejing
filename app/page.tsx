@@ -1,6 +1,7 @@
 "use client";
 
 import { encounter } from "../lib/review-store";
+import { ReaderKeys } from "./reader-keys";
 import { PracticeDock } from "./practice-dock";
 import { useState } from "react";
 import { BookOpen, X } from "lucide-react";
@@ -31,6 +32,7 @@ export default function Reader() {
       <div className="chapter">道 德 經 <i /> 제1장</div>
       <h1>도덕경 <small>道德經</small></h1>
       <p className="intro">글자를 선택하면 훈음과 이 구절에서의 쓰임을 볼 수 있습니다.</p>
+      <ReaderKeys selected={selected} openToken={openToken} changeLens={index => setLens(lenses[index])} />
       <fieldset className="lenses">
         <legend>읽기 렌즈</legend>
         {lenses.map(option => <label key={option}>

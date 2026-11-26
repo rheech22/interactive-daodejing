@@ -61,8 +61,8 @@ export function PracticeDock() {
         <blockquote>{content.line}</blockquote>
         <h2>{variant || content.prompt}</h2>
         {revealed ? <><p>{content.answer}</p>
-          <button onClick={() => rate(false)}>다시 연습</button><button onClick={() => rate(true)}>기억했어요</button></>
-          : <button onClick={() => reveal(true)}>답 확인</button>}
+          <button data-action="again" onClick={() => rate(false)}>다시 연습</button><button data-action="good" onClick={() => rate(true)}>기억했어요</button></>
+          : <button data-action="reveal" autoFocus onClick={() => reveal(true)}>답 확인</button>}
       </> : <h2>{session.length}문제 복습 완료</h2>}
       {error && <p role="alert">{error}</p>}
       <button onClick={() => dialog.current?.close()}>복습 닫기</button>

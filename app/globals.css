@@ -62,3 +62,8 @@ aside tr[data-selected=true] { background: #e6dbcc; }
 .practice dialog { position: fixed; inset: 0; margin: auto; width: min(90vw, 480px); padding: 24px; background: #faf8f1; color: inherit; border: 1px solid #a29e8e; }
 .practice dialog::backdrop { background: #26292277; }
 .practice blockquote { margin: 16px 0; font: 24px serif; }
+.keyboard-help { margin-bottom: 18px; }
+.keyboard-help summary { width: fit-content; margin-top: 0; }
+.keyboard-help label { display: block; margin: 12px 0; }
+.keyboard-help dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; font-size: 14px; }
+.keyboard-help dt { font-family: monospace; }
