@@ -14,10 +14,11 @@ export function MeaningSpectrum({ row }: { row: number }) {
     <ul aria-hidden="true">{positions.map(title => <li key={title}>{title}</li>)}</ul>
     {editions.map((edition, index) => {
       if ((position === 0 && index === 1) || (position === 2 && index === 0)) return null;
-      const [quote, interpretation] = index === 0 ? reading.wang : reading.he;
+      const [quote, translation, interpretation] = index === 0 ? reading.wang : reading.he;
       return <figure key={edition.author}>
         <figcaption>{edition.author} · <q lang="zh-Hant">{quote}</q></figcaption>
-        <p>{interpretation}</p>
+        <p><strong>주석 풀이</strong> {translation}</p>
+        <p><strong>해설</strong> {interpretation}</p>
         <a href={edition.url}>{edition.title} 원문</a>
       </figure>;
     })}

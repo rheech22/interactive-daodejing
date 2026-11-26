@@ -74,3 +74,6 @@ aside tr[data-selected=true] { background: #e6dbcc; }
 .spectrum figure { margin-top: 14px; border-left: 2px solid #a69b83; padding-left: 12px; }
 .spectrum a, .commentary-links a { text-decoration: underline; font-size: 13px; }
 .commentary-links a + a { margin-left: 8px; }
+.chapter-guide { max-width: 62ch; margin-bottom: 16px; line-height: 1.7; }
+.verse-translation { margin: 6px 0 0; line-height: 1.7; }
+.verse-translation strong { font-size: 13px; color: #62594c; margin-right: 6px; }

@@ -3,7 +3,7 @@
 import { encounter } from "../lib/review-store";
 import { ReaderKeys } from "./reader-keys";
 import { MeaningSpectrum } from "./meaning-spectrum";
-import { editions } from "../data/commentaries";
+import { editions, readings } from "../data/commentaries";
 import { PracticeDock } from "./practice-dock";
 import { useState } from "react";
 import { BookOpen, X } from "lucide-react";
@@ -34,6 +34,7 @@ export default function Reader() {
       <div className="chapter">道 德 經 <i /> 제1장</div>
       <h1>도덕경 <small>道德經</small></h1>
       <p className="intro">글자를 선택하면 훈음과 이 구절에서의 쓰임을 볼 수 있습니다.</p>
+      <p className="chapter-guide">첫 두 행은 같은 짜임입니다. 먼저 도를 말로 설명하는 일을, 이어 사물에 이름을 붙이는 일을 묻습니다. 뒤의 네 행에서는 이름이 생기기 전과 후, 욕심이 있을 때와 없을 때에 무엇이 보이는지 따라가 보세요.</p>
       <ReaderKeys selected={selected} openToken={openToken} changeLens={index => setLens(lenses[index])} />
       <fieldset className="lenses">
         <legend>읽기 렌즈</legend>
@@ -56,6 +57,7 @@ export default function Reader() {
         return <section key={line} aria-label={`${row + 1}행`}>
           <div className="verse"><span className="number" aria-hidden>{String(row + 1).padStart(2, "0")}</span>
           <div>{tokens.map(({char, id, detail}, index) => id ? <button key={id} id={"token-" + id} data-contrast={contrast && char === active?.char || undefined} aria-label={`${id.split("-")[1]}번째 글자 ${char}, ${detail?.[0]}`} aria-expanded={selected === id} onClick={() => openToken(selected === id ? null : id)}>{char}</button> : <span className="punct" key={index}>{char}</span>)}</div></div>
+          <p className="verse-translation"><strong>우리말 풀이</strong> {readings[row].translation}</p>
           {active?.detail && <aside aria-label="글자 풀이"><div><b>{active.char}</b><strong>{active.detail[0]}</strong><em>{active.detail[1]}</em></div><p className="source-ref">{row + 1}행 {active.id?.split("-")[1]}번째 글자 · {lens} 렌즈</p>
             <p>{lens === "문법" ? active.detail[2] : lens === "철학" ? philosophy[row] : glyphNotes[active.char]}</p>
             {lens === "철학" && <MeaningSpectrum key={row} row={row} />}
