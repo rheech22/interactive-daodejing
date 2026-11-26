@@ -13,8 +13,19 @@ export function ReaderKeys({ selected, openToken, changeLens }: ReaderKeysProps)
     function handle(event: KeyboardEvent) {
       const target = event.target;
       if (!enabled || event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey ||
-        !(target instanceof HTMLElement) || target.isContentEditable || target.closest('textarea, select, input:not([type=radio]):not([type=checkbox])')) return;
+        !(target instanceof HTMLElement) || target.isContentEditable || target.closest('textarea, select, input:not([type=radio]):not([type=checkbox]):not([type=range])')) return;
       const key = event.key;
+      if (target.id === "meaning-range" && (key === "h" || key === "l")) {
+        const slider = target as HTMLInputElement;
+        if (key === "h") slider.stepDown(); else slider.stepUp();
+        slider.dispatchEvent(new Event("input", { bubbles: true }));
+        event.preventDefault();
+        return;
+      }
+      if (key === "s" && !document.querySelector("dialog[open]")) {
+        document.getElementById("meaning-range")?.focus();
+        return;
+      }
       const dialog = document.querySelector("dialog[open]");
       if (dialog) {
         const action = ({ " ": "reveal", "1": "again", "2": "good" } as Record<string,string>)[key];
@@ -73,6 +84,7 @@ export function ReaderKeys({ selected, openToken, changeLens }: ReaderKeysProps)
       <dt>0 / $ · g / G</dt><dd>행의 처음·끝 / 장의 처음·끝</dd>
       <dt>Enter · Esc</dt><dd>글자 풀이 열기·닫기 / 풀이 또는 복습 닫기</dd>
       <dt>1 / 2 / 3</dt><dd>철학 / 문법 / 문자·어원 렌즈</dd>
+      <dt>s · ← / →</dt><dd>철학 렌즈의 주석 비교로 이동 · 해석 전환 (h / l도 가능)</dd>
       <dt>d · [ / ]</dt><dd>자형 분해·결합 / 이전·다음 부수</dd>
       <dt>r · Space · 1 / 2</dt><dd>복습 시작 / 답 확인 / 다시 연습·기억했어요</dd>
       <dt>Tab · Shift+Tab</dt><dd>다운로드를 포함한 다음·이전 조작으로 이동</dd>
