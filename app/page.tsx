@@ -1,0 +1,34 @@
+"use client";
+
+import { useState } from "react";
+import { BookOpen, X } from "lucide-react";
+import corpus from "../data/chapter-one.json";
+
+const glosses: Record<string, string[]> = corpus.glosses;
+const overrides: Record<string, string[]> = corpus.overrides;
+
+export default function Reader() {
+  const [selected, select] = useState<string | null>(null);
+  return <main>
+    <header><strong><span className="seal">道</span> 도어</strong><span><BookOpen size={16} aria-hidden /> 원문 강독</span></header>
+    <article>
+      <div className="chapter">道 德 經 <i /> 제1장</div>
+      <h1>도덕경 <small>道德經</small></h1>
+      <p className="intro">글자를 선택하면 훈음과 이 구절에서의 쓰임을 볼 수 있습니다.</p>
+      {corpus.lines.map((line, row) => {
+        let position = 0;
+        const tokens = Array.from(line, char => {
+          if (!glosses[char]) return { char, id: null };
+          const id = [row + 1, ++position].join("-");
+          return { char, id, detail: overrides[id] ?? glosses[char] };
+        });
+        const active = tokens.find(token => token.id !== null && token.id === selected);
+        return <section key={line} aria-label={`${row + 1}행`}>
+          <div className="verse"><span className="number" aria-hidden>{String(row + 1).padStart(2, "0")}</span>
+          <div>{tokens.map(({char, id, detail}, index) => id ? <button key={id} id={"token-" + id} aria-label={`${id.split("-")[1]}번째 글자 ${char}, ${detail?.[0]}`} aria-expanded={selected === id} onClick={() => select(selected === id ? null : id)}>{char}</button> : <span className="punct" key={index}>{char}</span>)}</div></div>
+          {active?.detail && <aside aria-label="글자 풀이"><div><b>{active.char}</b><strong>{active.detail[0]}</strong><em>{active.detail[1]}</em></div><p>{active.detail[2]}</p><button className="close" aria-label="풀이 닫기" onClick={() => { document.getElementById("token-" + active.id)?.focus(); select(null); }}><X size={18}/></button></aside>}
+        </section>;
+      })}
+    </article>
+  </main>;
+}

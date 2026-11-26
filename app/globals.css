@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+:root { color-scheme: light; background: #f8f6ee; color: #292e27; font-family: system-ui, sans-serif; }
+main { max-width: 1100px; margin: auto; padding: 0 clamp(18px,5vw,68px) 70px; }
+header, header strong, header span, .chapter, aside div { display: flex; align-items: center; gap: .65rem; }
+header { justify-content: space-between; border-bottom: 1px solid #bfbeb0; padding: 22px 0; font-size: 14px; }
+header strong { font-size: 21px; }
+.seal { background: #843e32; color: #fff; padding: 0 6px; font-family: serif; }
+article { margin: clamp(36px,6vw,80px) auto 0; max-width: 820px; }
+.chapter { color: #824537; font-size: 14px; font-weight: 650; }
+.chapter i { width: 30px; border-top: 1px solid; }
+h1 { font-family: serif; font-size: clamp(40px,6vw,64px); line-height: 1.35; margin-top: 12px; }
+h1 small { font-size: .4em; color: #686b60; }
+.intro { margin: 12px 0 30px; color: #575b51; }
+section { border-top: 1px solid #d5d3c5; padding: 15px 0; }
+.verse { display: flex; align-items: baseline; gap: clamp(8px,2vw,24px); }
+.number { font: 12px monospace; color: #686b60; }
+.verse button, .punct { font: clamp(24px,3.7vw,40px)/1.55 serif; }
+button { cursor: pointer; }
+.verse button:hover { background: #e7e7d9; }
+.verse button[aria-expanded=true] { color: #833828; background: #eee0d4; }
+button:focus-visible { outline: 2px solid #743a2c; outline-offset: 1px; }
+.punct { color: #89897c; }
+aside { position: relative; margin-top: 12px; border-left: 3px solid #924c39; padding: 16px 42px 16px 18px; background: #efece1; }
+aside b { color: #843e32; font: 32px serif; }
+aside em { font-size: 13px; font-style: normal; }
+aside p { margin-top: 6px; }
+.close { position: absolute; right: 10px; top: 10px; padding: 5px; }
