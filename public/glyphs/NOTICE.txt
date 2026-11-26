@@ -1,0 +1,6 @@
+Dao-Lingua chapter-one glyph diagrams, 2026-11-27.
+Adapted from Make Me a Hanzi (https://github.com/skishore/makemeahanzi).
+Strokes from graphics.txt are grouped into two paths for visual comparison.
+Stroke grouping uses dictionary.txt with editorial adjustments.
+The adapted data is available at /glyphs/chapter-one.json.
+See COPYING.txt, ARPHICPL.txt and LGPL.txt in this directory.
