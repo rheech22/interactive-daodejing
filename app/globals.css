@@ -26,3 +26,17 @@ aside b { color: #843e32; font: 32px serif; }
 aside em { font-size: 13px; font-style: normal; }
 aside p { margin-top: 6px; }
 .close { position: absolute; right: 10px; top: 10px; padding: 5px; }
+.lenses { display: flex; gap: 4px; margin: 0 0 22px; }
+.lenses legend, .source-ref { font-size: 13px; color: #62594c; }
+.lenses legend { margin-bottom: 6px; }
+.lenses label { position: relative; cursor: pointer; }
+.lenses input { position: absolute; opacity: 0; }
+.lenses span { display: block; padding: 6px 14px; border: 1px solid #bdb7aa; border-radius: 4px; }
+.lenses input:checked + span { background: #414d40; color: white; }
+.lenses input:focus-visible + span { outline: 2px solid #743a2c; outline-offset: 2px; }
+.verse button[data-contrast] { text-decoration: underline dotted; text-underline-offset: 5px; }
+aside table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 18px; }
+aside caption { text-align: left; font-weight: 650; padding-bottom: 5px; }
+aside th, aside td { padding: 6px; text-align: left; border-top: 1px solid #ccc6b7; }
+aside th, aside td:nth-child(2) { white-space: nowrap; }
+aside tr[data-selected=true] { background: #e6dbcc; }

@@ -4,17 +4,30 @@ import { useState } from "react";
 import { BookOpen, X } from "lucide-react";
 import corpus from "../data/chapter-one.json";
 
+import { glyphNotes, philosophy } from "../data/lenses";
+
+const lenses = ["철학", "문법", "문자·어원"] as const;
+type Lens = typeof lenses[number];
+
 const glosses: Record<string, string[]> = corpus.glosses;
 const overrides: Record<string, string[]> = corpus.overrides;
 
 export default function Reader() {
   const [selected, select] = useState<string | null>(null);
+  const [lens, setLens] = useState<Lens>("문법");
   return <main>
     <header><strong><span className="seal">道</span> 도어</strong><span><BookOpen size={16} aria-hidden /> 원문 강독</span></header>
     <article>
       <div className="chapter">道 德 經 <i /> 제1장</div>
       <h1>도덕경 <small>道德經</small></h1>
       <p className="intro">글자를 선택하면 훈음과 이 구절에서의 쓰임을 볼 수 있습니다.</p>
+      <fieldset className="lenses">
+        <legend>읽기 렌즈</legend>
+        {lenses.map(option => <label key={option}>
+          <input type="radio" name="lens" checked={lens === option} onChange={() => setLens(option)} />
+          <span>{option}</span>
+        </label>)}
+      </fieldset>
       {corpus.lines.map((line, row) => {
         let position = 0;
         const tokens = Array.from(line, char => {
@@ -23,10 +36,21 @@ export default function Reader() {
           return { char, id, detail: overrides[id] ?? glosses[char] };
         });
         const active = tokens.find(token => token.id !== null && token.id === selected);
+        const matches = active ? tokens.filter(token => token.char === active.char) : [];
+        const contrast = new Set(matches.map(token => token.detail?.[1])).size > 1;
         return <section key={line} aria-label={`${row + 1}행`}>
           <div className="verse"><span className="number" aria-hidden>{String(row + 1).padStart(2, "0")}</span>
-          <div>{tokens.map(({char, id, detail}, index) => id ? <button key={id} id={"token-" + id} aria-label={`${id.split("-")[1]}번째 글자 ${char}, ${detail?.[0]}`} aria-expanded={selected === id} onClick={() => select(selected === id ? null : id)}>{char}</button> : <span className="punct" key={index}>{char}</span>)}</div></div>
-          {active?.detail && <aside aria-label="글자 풀이"><div><b>{active.char}</b><strong>{active.detail[0]}</strong><em>{active.detail[1]}</em></div><p>{active.detail[2]}</p><button className="close" aria-label="풀이 닫기" onClick={() => { document.getElementById("token-" + active.id)?.focus(); select(null); }}><X size={18}/></button></aside>}
+          <div>{tokens.map(({char, id, detail}, index) => id ? <button key={id} id={"token-" + id} data-contrast={contrast && char === active?.char || undefined} aria-label={`${id.split("-")[1]}번째 글자 ${char}, ${detail?.[0]}`} aria-expanded={selected === id} onClick={() => select(selected === id ? null : id)}>{char}</button> : <span className="punct" key={index}>{char}</span>)}</div></div>
+          {active?.detail && <aside aria-label="글자 풀이"><div><b>{active.char}</b><strong>{active.detail[0]}</strong><em>{active.detail[1]}</em></div><p className="source-ref">{row + 1}행 {active.id?.split("-")[1]}번째 글자 · {lens} 렌즈</p>
+            <p>{lens === "문법" ? active.detail[2] : lens === "철학" ? philosophy[row] : glyphNotes[active.char]}</p>
+            {contrast && <table>
+              <caption>{active.char}의 문맥별 쓰임</caption>
+              <thead><tr><th>위치</th><th>품사</th><th>이 구절에서의 뜻</th></tr></thead>
+              <tbody>{matches.map(token => <tr key={token.id} data-selected={token.id === selected}>
+                <th scope="row">{token.id?.split("-")[1]}자{token.id === selected && " · 선택"}</th>
+                <td>{token.detail?.[1]}</td><td>{token.detail?.[2]}</td>
+              </tr>)}</tbody>
+            </table>}<button className="close" aria-label="풀이 닫기" onClick={() => { document.getElementById("token-" + active.id)?.focus(); select(null); }}><X size={18}/></button></aside>}
         </section>;
       })}
     </article>
