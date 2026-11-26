@@ -76,4 +76,4 @@ aside tr[data-selected=true] { background: #e6dbcc; }
 .commentary-links a + a { margin-left: 8px; }
 .chapter-guide { max-width: 62ch; margin-bottom: 16px; line-height: 1.7; }
 .verse-translation { margin: 6px 0 0; line-height: 1.7; }
-.verse-translation strong { font-size: 13px; color: #62594c; margin-right: 6px; }
+.verse-translation summary { width: fit-content; cursor: pointer; font-size: 13px; color: #62594c; }

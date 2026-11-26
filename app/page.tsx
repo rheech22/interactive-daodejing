@@ -54,10 +54,13 @@ export default function Reader() {
         const active = tokens.find(token => token.id !== null && token.id === selected);
         const matches = active ? tokens.filter(token => token.char === active.char) : [];
         const contrast = new Set(matches.map(token => token.detail?.[1])).size > 1;
-        return <section key={line} aria-label={`${row + 1}행`}>
+        return <section key={line} data-verse-row={row + 1} aria-label={`${row + 1}행`}>
           <div className="verse"><span className="number" aria-hidden>{String(row + 1).padStart(2, "0")}</span>
           <div>{tokens.map(({char, id, detail}, index) => id ? <button key={id} id={"token-" + id} data-contrast={contrast && char === active?.char || undefined} aria-label={`${id.split("-")[1]}번째 글자 ${char}, ${detail?.[0]}`} aria-expanded={selected === id} onClick={() => openToken(selected === id ? null : id)}>{char}</button> : <span className="punct" key={index}>{char}</span>)}</div></div>
-          <p className="verse-translation"><strong>우리말 풀이</strong> {readings[row].translation}</p>
+          <details className="verse-translation" id={`translation-${row + 1}`}>
+            <summary>우리말 풀이</summary>
+            <p>{readings[row].translation}</p>
+          </details>
           {active?.detail && <aside aria-label="글자 풀이"><div><b>{active.char}</b><strong>{active.detail[0]}</strong><em>{active.detail[1]}</em></div><p className="source-ref">{row + 1}행 {active.id?.split("-")[1]}번째 글자 · {lens} 렌즈</p>
             <p>{lens === "문법" ? active.detail[2] : lens === "철학" ? philosophy[row] : glyphNotes[active.char]}</p>
             {lens === "철학" && <MeaningSpectrum key={row} row={row} />}

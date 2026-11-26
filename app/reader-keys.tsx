@@ -64,6 +64,10 @@ export function ReaderKeys({ selected, openToken, changeLens }: ReaderKeysProps)
         const options = Array.from(document.querySelectorAll<HTMLInputElement>('input[name="radical"]'));
         const current = options.findIndex(option => option.checked);
         if (current >= 0) options[(current + (key === "]" ? 1 : -1) + options.length) % options.length].click();
+      } else if (key === "t") {
+        const row = target.closest<HTMLElement>("[data-verse-row]")?.dataset.verseRow ?? line;
+        const translation = document.querySelector<HTMLDetailsElement>(`#translation-${row}`);
+        if (translation && !event.repeat) translation.open = !translation.open;
       } else if (key === "r") {
         document.querySelector<HTMLButtonElement>("#start-practice")?.click();
       } else if (key === "?") {
@@ -83,6 +87,7 @@ export function ReaderKeys({ selected, openToken, changeLens }: ReaderKeysProps)
       <dt>H / L · J / K</dt><dd>이전·다음 글자 / 아래·위 행</dd>
       <dt>0 / $ · g / G</dt><dd>행의 처음·끝 / 장의 처음·끝</dd>
       <dt>Enter · Esc</dt><dd>글자 풀이 열기·닫기 / 풀이 또는 복습 닫기</dd>
+      <dt>t</dt><dd>현재 행의 우리말 풀이 열기·닫기</dd>
       <dt>1 / 2 / 3</dt><dd>철학 / 문법 / 문자·어원 렌즈</dd>
       <dt>s · ← / →</dt><dd>철학 렌즈의 주석 비교로 이동 · 해석 전환 (h / l도 가능)</dd>
       <dt>d · [ / ]</dt><dd>자형 분해·결합 / 이전·다음 부수</dd>
