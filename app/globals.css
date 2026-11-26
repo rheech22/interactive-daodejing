@@ -55,3 +55,10 @@ aside tr[data-selected=true] { background: #e6dbcc; }
 .simulator label { display: inline-flex; align-items: center; gap: 5px; margin: 4px 5px 0 0; cursor: pointer; }
 .simulator a { display: inline-block; margin-top: 12px; font-size: 13px; text-decoration: underline; }
 @media (prefers-reduced-motion: reduce) { .simulator path { transition: none; } }
+.practice { border-top: 2px solid #777d69; margin-top: 24px; padding: 20px 0; }
+.practice h2 { font-weight: 650; margin-bottom: 8px; }
+.practice button, .keyboard-help summary { cursor: pointer; border: 1px solid #a29e8e; border-radius: 4px; padding: 6px 12px; margin: 8px 6px 0 0; }
+.practice button:disabled { opacity: .55; cursor: default; }
+.practice dialog { position: fixed; inset: 0; margin: auto; width: min(90vw, 480px); padding: 24px; background: #faf8f1; color: inherit; border: 1px solid #a29e8e; }
+.practice dialog::backdrop { background: #26292277; }
+.practice blockquote { margin: 16px 0; font: 24px serif; }

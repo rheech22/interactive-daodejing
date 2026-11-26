@@ -1,5 +1,7 @@
 "use client";
 
+import { encounter } from "../lib/review-store";
+import { PracticeDock } from "./practice-dock";
 import { useState } from "react";
 import { BookOpen, X } from "lucide-react";
 import corpus from "../data/chapter-one.json";
@@ -18,6 +20,11 @@ const overrides: Record<string, string[]> = corpus.overrides;
 export default function Reader() {
   const [selected, select] = useState<string | null>(null);
   const [lens, setLens] = useState<Lens>("문법");
+  const [storageError, setStorageError] = useState(false);
+  function openToken(id: string | null) {
+    select(id);
+    if (id) encounter(id).then(() => setStorageError(false)).catch(() => setStorageError(true));
+  }
   return <main>
     <header><strong><span className="seal">道</span> 도어</strong><span><BookOpen size={16} aria-hidden /> 원문 강독</span></header>
     <article>
@@ -44,7 +51,7 @@ export default function Reader() {
         const contrast = new Set(matches.map(token => token.detail?.[1])).size > 1;
         return <section key={line} aria-label={`${row + 1}행`}>
           <div className="verse"><span className="number" aria-hidden>{String(row + 1).padStart(2, "0")}</span>
-          <div>{tokens.map(({char, id, detail}, index) => id ? <button key={id} id={"token-" + id} data-contrast={contrast && char === active?.char || undefined} aria-label={`${id.split("-")[1]}번째 글자 ${char}, ${detail?.[0]}`} aria-expanded={selected === id} onClick={() => select(selected === id ? null : id)}>{char}</button> : <span className="punct" key={index}>{char}</span>)}</div></div>
+          <div>{tokens.map(({char, id, detail}, index) => id ? <button key={id} id={"token-" + id} data-contrast={contrast && char === active?.char || undefined} aria-label={`${id.split("-")[1]}번째 글자 ${char}, ${detail?.[0]}`} aria-expanded={selected === id} onClick={() => openToken(selected === id ? null : id)}>{char}</button> : <span className="punct" key={index}>{char}</span>)}</div></div>
           {active?.detail && <aside aria-label="글자 풀이"><div><b>{active.char}</b><strong>{active.detail[0]}</strong><em>{active.detail[1]}</em></div><p className="source-ref">{row + 1}행 {active.id?.split("-")[1]}번째 글자 · {lens} 렌즈</p>
             <p>{lens === "문법" ? active.detail[2] : lens === "철학" ? philosophy[row] : glyphNotes[active.char]}</p>
             {lens === "문자·어원" && <GlyphDecomposition key={`glyph-${active.id}`} char={active.char} />}
@@ -60,6 +67,8 @@ export default function Reader() {
             </table>}<button className="close" aria-label="풀이 닫기" onClick={() => { document.getElementById("token-" + active.id)?.focus(); select(null); }}><X size={18}/></button></aside>}
         </section>;
       })}
+      {storageError && <p role="alert">이 글자를 복습 큐에 저장하지 못했습니다.</p>}
+      <PracticeDock />
     </article>
   </main>;
 }

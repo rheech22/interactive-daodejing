@@ -1,0 +1,60 @@
+import Dexie, { type Table } from "dexie";
+import { intervals } from "./practice";
+
+interface LearningEvent {
+  id: string;
+  round: number;
+  step: number;
+  due: number;
+  at: number;
+  recalled?: boolean;
+}
+interface EncryptedEvent { key: string; iv: Uint8Array<ArrayBuffer>; bytes: ArrayBuffer }
+
+const db = new Dexie("dao-lingua-practice");
+db.version(1).stores({ events: "key", keys: "" });
+const events: Table<EncryptedEvent, string> = db.table("events");
+
+async function localKey(): Promise<CryptoKey> {
+  const keys: Table<CryptoKey, string> = db.table("keys");
+  const existing = await keys.get("aes");
+  if (existing) return existing;
+  const created = await crypto.subtle.generateKey({ name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+  return db.transaction("rw", keys, async () => {
+    const current = await keys.get("aes");
+    if (current) return current;
+    await keys.put(created, "aes");
+    return created;
+  });
+}
+
+async function append(event: LearningEvent) {
+  const key = await localKey();
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const bytes = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(JSON.stringify(event)));
+  try { await events.add({ key: event.id + "/" + event.round, iv, bytes }); }
+  catch (error) { if (!(error instanceof Dexie.ConstraintError)) throw error; }
+}
+export function encounter(id: string) {
+  const now = Date.now();
+  return append({ id, at: now, round: 0, step: -1, due: now });
+}
+export function grade(card: LearningEvent, recalled: boolean) {
+  const step = recalled ? Math.min(card.step + 1, intervals.length - 1) : 0;
+  const now = Date.now();
+  return append({ id: card.id, round: card.round + 1, at: now, step: recalled ? step : -1, due: now + intervals[step] * 86400000, recalled });
+}
+export async function queue() {
+  const entries = await events.toArray();
+  if (!entries.length) return [];
+  const key = await localKey();
+  const latest = new Map<string, LearningEvent>();
+  for (const entry of entries) {
+    const bytes = await crypto.subtle.decrypt({ name: "AES-GCM", iv: entry.iv }, key, entry.bytes);
+    const event: LearningEvent = JSON.parse(new TextDecoder().decode(bytes));
+    if ((latest.get(event.id)?.round ?? -1) < event.round) latest.set(event.id, event);
+  }
+  return [...latest.values()].sort((a, b) => a.due - b.due);
+}
+export { liveQuery } from "dexie";
+export type { LearningEvent };
