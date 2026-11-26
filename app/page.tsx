@@ -4,6 +4,8 @@ import { useState } from "react";
 import { BookOpen, X } from "lucide-react";
 import corpus from "../data/chapter-one.json";
 
+import { RadicalSimulator } from "./radical-simulator";
+import { radicalFamilies } from "../data/radical-families";
 import { glyphNotes, philosophy } from "../data/lenses";
 
 const lenses = ["철학", "문법", "문자·어원"] as const;
@@ -28,6 +30,7 @@ export default function Reader() {
           <span>{option}</span>
         </label>)}
       </fieldset>
+      {lens === "문자·어원" && <p className="sim-hint">3행의 始 또는 4·6행의 妙를 선택하면 부수를 교체할 수 있습니다.</p>}
       {corpus.lines.map((line, row) => {
         let position = 0;
         const tokens = Array.from(line, char => {
@@ -43,6 +46,8 @@ export default function Reader() {
           <div>{tokens.map(({char, id, detail}, index) => id ? <button key={id} id={"token-" + id} data-contrast={contrast && char === active?.char || undefined} aria-label={`${id.split("-")[1]}번째 글자 ${char}, ${detail?.[0]}`} aria-expanded={selected === id} onClick={() => select(selected === id ? null : id)}>{char}</button> : <span className="punct" key={index}>{char}</span>)}</div></div>
           {active?.detail && <aside aria-label="글자 풀이"><div><b>{active.char}</b><strong>{active.detail[0]}</strong><em>{active.detail[1]}</em></div><p className="source-ref">{row + 1}행 {active.id?.split("-")[1]}번째 글자 · {lens} 렌즈</p>
             <p>{lens === "문법" ? active.detail[2] : lens === "철학" ? philosophy[row] : glyphNotes[active.char]}</p>
+            {lens === "문자·어원" && radicalFamilies[active.char] &&
+              <RadicalSimulator key={active.id} family={radicalFamilies[active.char]} />}
             {contrast && <table>
               <caption>{active.char}의 문맥별 쓰임</caption>
               <thead><tr><th>위치</th><th>품사</th><th>이 구절에서의 뜻</th></tr></thead>

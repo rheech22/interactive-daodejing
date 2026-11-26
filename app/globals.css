@@ -40,3 +40,18 @@ aside caption { text-align: left; font-weight: 650; padding-bottom: 5px; }
 aside th, aside td { padding: 6px; text-align: left; border-top: 1px solid #ccc6b7; }
 aside th, aside td:nth-child(2) { white-space: nowrap; }
 aside tr[data-selected=true] { background: #e6dbcc; }
+.sim-hint { margin: -8px 0 18px; font-size: 14px; }
+.simulator { margin-top: 16px; }
+.simulator h2, .simulator legend { font-weight: 650; }
+.simulator svg { display: block; width: min(100%, 320px); background: #faf8f1; margin: 10px 0; }
+.simulator text { transition: transform .25s ease-out; }
+.semantic-part { fill: #873c2c; }
+.phonetic-part { fill: #384d48; }
+.simulator svg[data-separated=true] .semantic-part { transform: translateX(-26px); }
+.simulator svg[data-separated=true] .phonetic-part { transform: translateX(26px); }
+.simulator button, .simulator label { border: 1px solid #aca896; border-radius: 4px; padding: 5px 9px; }
+.simulator button[aria-pressed=true] { background: #414d40; color: white; }
+.simulator fieldset { margin: 12px 0; }
+.simulator label { display: inline-flex; align-items: center; gap: 5px; margin: 4px 5px 0 0; cursor: pointer; }
+.simulator a { display: inline-block; margin-top: 12px; font-size: 13px; text-decoration: underline; }
+@media (prefers-reduced-motion: reduce) { .simulator text { transition: none; } }
