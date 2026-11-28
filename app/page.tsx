@@ -31,10 +31,6 @@ export default function Reader() {
       <div className="chapter">제1장</div>
       <h1>도덕경 <small>道德經</small></h1>
       <p className="intro">행 번호를 누르면 구절 풀이를, 글자를 누르면 훈음과 쓰임을 볼 수 있습니다.</p>
-      <details className="chapter-guide">
-        <summary>장 전체 해설</summary>
-        {corpus.overview.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
-      </details>
       <ReaderKeys selected={selected} openItem={openItem} />
       {corpus.lines.map((line, row) => {
         let position = 0;

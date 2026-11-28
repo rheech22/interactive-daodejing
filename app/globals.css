@@ -61,7 +61,6 @@ button:focus-visible { outline: 2px solid #743a2c; outline-offset: 1px; }
 .commentaries figure { margin-top: 14px; border-left: 2px solid #a69b83; padding-left: 12px; }
 .commentaries a, .commentary-links a { text-decoration: underline; font-size: 13px; }
 .commentary-links a + a { margin-left: 8px; }
-.chapter-guide { max-width: 62ch; margin-bottom: 16px; line-height: 1.7; }
 .verse-translation { margin: 0; line-height: 1.7; }
 .reader-popup { position: fixed; inset: 0; width: min(36rem, calc(100vw - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 24px 42px 24px 22px; color: inherit; overflow: auto; overscroll-behavior: contain; border: 1px solid #bcb8a8; border-left: 3px solid #924c39; border-radius: 6px; background: #faf8f0; box-shadow: 0 8px 28px #35372c30; }
 #token-popup:focus-visible { outline: 2px solid #743a2c; outline-offset: 1px; }
@@ -71,5 +70,3 @@ button:focus-visible { outline: 2px solid #743a2c; outline-offset: 1px; }
 #token-popup > section > h2 { font-weight: 700; color: #594c38; }
 .verse-translation > h2 { margin-top: 12px; font-weight: 650; }
 .verse-translation blockquote { font: 24px/1.6 serif; margin-top: 8px; }
-.chapter-guide summary { width: fit-content; cursor: pointer; font-weight: 600; }
-.chapter-guide p { margin-top: 8px; }
