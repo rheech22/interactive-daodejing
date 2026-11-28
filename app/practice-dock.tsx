@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { exercise, rows } from "../lib/practice";
-import { grade, resetReviewSchedule, type LearningEvent } from "../lib/review-store";
+import { advanceReview, grade, resetReviewSchedule, type LearningEvent } from "../lib/review-store";
 
 function PracticeQuestion({ question, answer, revealed, reveal, rate }: {
   question: string;
@@ -51,16 +51,25 @@ export function InlineReview({ card }: { card: LearningEvent }) {
       busy.current = false;
     }
   }
-  return <aside className="practice inline-review" aria-label={content.target + " 복습"}>
+  return <aside id={`review-${card.id}`} className="practice inline-review" aria-label={content.target + " 복습"}>
     <p>{content.target} · {card.round + 1}회차 복습</p>
     <PracticeQuestion question={variant || content.prompt} answer={content.answer} revealed={revealed} reveal={() => reveal(true)} rate={rate} />
     {error && <p role="alert">{error}</p>}
   </aside>;
 }
 
-export function PracticeDock({ cards }: { cards: LearningEvent[] }) {
+export function PracticeDock({ cards, onReview }: { cards: LearningEvent[]; onReview: (card: LearningEvent, now: number) => void }) {
   const [error, setError] = useState("");
   const dialog = useRef<HTMLDialogElement>(null);
+  async function reviewNow(card: LearningEvent) {
+    const now = Date.now();
+    try {
+      await advanceReview(card, now);
+      setError("");
+      dialog.current?.close();
+      onReview(card, now);
+    } catch { setError("복습 일정을 앞당기지 못했습니다. 다시 시도해 주세요."); }
+  }
   async function reset() {
     if (!window.confirm("이 브라우저에 저장된 복습 대상과 평가 기록을 모두 삭제할까요?")) return;
     try {
@@ -88,7 +97,7 @@ export function PracticeDock({ cards }: { cards: LearningEvent[] }) {
               return <tr key={item.id}>
                 <th scope="row">{rows[line - 1][position - 1]} <small>{line}행 {position}자</small></th>
                 <td>{item.round + 1}회차</td>
-                <td><time dateTime={date.toISOString()}>{date.toLocaleString("ko-KR", {dateStyle: "short", timeStyle: "short"})}</time></td>
+                <td><time dateTime={date.toISOString()}>{date.toLocaleString("ko-KR", {dateStyle: "short", timeStyle: "short"})}</time><br /><button onClick={() => reviewNow(item)} aria-label={`${line}행 ${position}번째 ${rows[line - 1][position - 1]} 지금 복습하기`}>지금 복습하기</button></td>
               </tr>;
             })}</tbody>
           </table>

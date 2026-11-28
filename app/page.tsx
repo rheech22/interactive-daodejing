@@ -45,8 +45,13 @@ export default function Reader() {
 }
 
 function ChapterContent() {
-  const [openedAt] = useState(Date.now);
+  const [openedAt, setOpenedAt] = useState(Date.now);
   const [cards, setCards] = useState<LearningEvent[]>([]);
+  const [requested, setRequested] = useState<LearningEvent | null>(null);
+  const priority = cards.find(card => card.id === requested?.id && card.round === requested.round && card.at === requested.at);
+  useLayoutEffect(() => {
+    if (requested) document.querySelector<HTMLButtonElement>(`#review-${requested.id} [data-action]`)?.focus();
+  }, [requested]);
   const [queueError, setQueueError] = useState(false);
   useEffect(() => {
     const subscription = liveQuery(queue).subscribe({
@@ -63,7 +68,10 @@ function ChapterContent() {
     if (id && !id.endsWith("-0")) encounter(id).then(() => setStorageError(false)).catch(() => setStorageError(true));
   }
   return <>
-      <PracticeDock cards={cards} />
+      <PracticeDock cards={cards} onReview={(card, now) => {
+        setOpenedAt(now);
+        setRequested({ ...card });
+      }} />
       <ReaderKeys selected={selected} openItem={openItem} />
       {corpus.lines.map((line, row) => {
         let position = 0;
@@ -76,7 +84,7 @@ function ChapterContent() {
         const active = tokens.find(token => token.id !== null && token.id === selected);
         const groups = Map.groupBy(tokens.filter(token => token.detail), token => token.char);
         const contrasts = [...groups].filter(([, group]) => new Set(group.map(token => token.detail?.[1])).size > 1);
-        const due = cards.find(card => card.due <= openedAt && card.id.startsWith(`${row + 1}-`));
+        const due = priority?.id.startsWith(`${row + 1}-`) ? priority : cards.find(card => card.due <= openedAt && card.id.startsWith(`${row + 1}-`));
         return <section key={line} data-verse-row={row + 1} aria-label={`${row + 1}행`}>
           <div className="verse"><button className="number" id={`row-${row + 1}`} aria-label={`${row + 1}행 풀이`}
             aria-haspopup="dialog" aria-expanded={selected === rowId} aria-controls={selected === rowId ? "row-popup" : undefined}

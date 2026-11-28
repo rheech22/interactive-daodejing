@@ -28,11 +28,16 @@ async function localKey(): Promise<CryptoKey> {
   });
 }
 
-async function append(event: LearningEvent) {
+async function encryptEvent(event: LearningEvent) {
   const key = await localKey();
   const iv = crypto.getRandomValues(new Uint8Array(12));
   const bytes = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(JSON.stringify(event)));
-  try { await events.add({ key: event.id + "/" + event.round, iv, bytes }); }
+  return { key: event.id + "/" + event.round, iv, bytes };
+}
+
+async function append(event: LearningEvent) {
+  const entry = await encryptEvent(event);
+  try { await events.add(entry); }
   catch (error) { if (!(error instanceof Dexie.ConstraintError)) throw error; }
 }
 const firstInterval = intervals[0] * 86400000;
@@ -46,6 +51,13 @@ export function grade(card: Pick<LearningEvent, "id" | "round" | "step">, recall
   const now = Date.now();
   return append({ id: card.id, round: card.round + 1, at: now, step: recalled ? step : -1, due: now + intervals[step] * 86400000, recalled });
 }
+export async function advanceReview(card: LearningEvent, now: number) {
+  if (card.due <= now) return;
+  const entry = await encryptEvent({ ...card, due: now });
+  const updated = await events.update(entry.key, { iv: entry.iv, bytes: entry.bytes });
+  if (!updated) throw new Error("복습 항목을 찾을 수 없습니다.");
+}
+
 export function resetReviewSchedule() {
   return events.clear();
 }
@@ -58,7 +70,7 @@ export async function queue() {
     const bytes = await crypto.subtle.decrypt({ name: "AES-GCM", iv: entry.iv }, key, entry.bytes);
     const event: LearningEvent = JSON.parse(new TextDecoder().decode(bytes));
     // Older registrations were due immediately. Anchor their first review to the original reading.
-    if (event.round === 0 && event.due === event.at) {
+    if (event.round === 0 && event.step === -1 && event.due === event.at) {
       event.due = event.at + firstInterval;
       event.step = 0;
     }
