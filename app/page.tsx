@@ -93,11 +93,10 @@ export default function Reader() {
               <p className="commentary-links"><a href={`https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=${encodeURIComponent(active.char)}`}>漢語多功能字庫 · {active.char} 자형 자료</a></p>
             </section>
           </ReaderPopup>}
-          {row === 1 && <FirstPractice />}
+          {row === 1 && <><FirstPractice /><PracticeDock /></>}
         </section>;
       })}
       {storageError && <p role="alert">이 글자를 복습 큐에 저장하지 못했습니다.</p>}
-      <PracticeDock />
     </article>}
     {view === "cover" && <button className="page-margin next" aria-label="다음 페이지: 제1장" ref={chapterEntry} onClick={() => setView("chapter-one")} />}
   </main>;

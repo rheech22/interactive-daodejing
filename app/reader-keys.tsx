@@ -77,7 +77,11 @@ export function ReaderKeys({ selected, openItem }: ReaderKeysProps) {
         const current = options.findIndex(option => option.checked);
         if (current >= 0) options[(current + (key === "]" ? 1 : -1) + options.length) % options.length].click();
       } else if (key === "r") {
-        document.querySelector<HTMLButtonElement>("#start-practice")?.click();
+        const due = document.querySelector<HTMLButtonElement>("#start-practice");
+        const repeat = document.querySelector<HTMLButtonElement>("#repeat-practice");
+        if (due) due.click();
+        else if (repeat) repeat.click();
+        else document.querySelector<HTMLButtonElement>(".inline-practice button")?.focus();
       } else if (key === "?") {
         if (!event.repeat) setHelpOpen(true);
       } else return;
