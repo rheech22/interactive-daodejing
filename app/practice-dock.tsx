@@ -2,7 +2,7 @@
 
 import { HanjaText } from "./hanja-text";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { ChevronRight, Folder, FolderOpen, X } from "lucide-react";
+import { ChevronRight, FileText, Folder, FolderOpen, X } from "lucide-react";
 import { exercise, rows } from "../lib/practice";
 import { advanceReviews, grade, resetReviewSchedule, type LearningEvent } from "../lib/review-store";
 
@@ -100,22 +100,26 @@ export function PracticeDock({ cards, onReview }: { cards: LearningEvent[]; onRe
     } catch { setError("복습 일정을 초기화하지 못했습니다. 다시 시도해 주세요."); }
   }
   return <div className="practice">
-    <button id="review-schedule" aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>복습 일정</button>
-    <dialog ref={dialog} aria-label="복습 일정"
+    <button id="review-schedule" aria-label="간격 복습 일정" aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>간격 복습</button>
+    <dialog ref={dialog} aria-label="간격 복습 일정"
       onClick={event => {
         if (event.target !== event.currentTarget) return;
         const rect = event.currentTarget.getBoundingClientRect();
         if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.current?.close();
       }}>
 
-        <button className="close" aria-label="복습 일정 닫기" onClick={() => dialog.current?.close()}>
+        <button className="close" aria-label="간격 복습 일정 닫기" onClick={() => dialog.current?.close()}>
           <X size={18} aria-hidden="true" />
         </button>
+        <p className="schedule-method">
+          <strong><a className="underline underline-offset-2" href="https://ko.wikipedia.org/wiki/간격_반복" target="_blank" rel="noopener noreferrer" aria-label="간격 반복 (새 창에서 열기)">간격 반복</a></strong>은 배운 내용을 시간 간격을 두고 다시 떠올리는 학습법이에요.
+        </p>
         <ul className="schedule-intro">
           <li>풀이를 처음 연 글자가 위치별로 등록돼요.</li>
-          <li>첫 복습은 24시간 뒤예요.</li>
+          <li>24시간 뒤, 본문에 첫 복습 질문이 나타나요.</li>
           <li>풀이를 다시 열어도 일정은 그대로예요.</li>
-          <li>정답을 보고 평가하면 다음 복습일이 정해져요.</li>
+          <li>계속 맞히면 복습 간격이 최대 35일까지 늘어나요.</li>
+          <li>틀리면 하루 뒤에 다시 만나요.</li>
         </ul>
         {!cards.length ? <p>아직 등록된 글자가 없어요.</p> : <>
           <ScheduleBranch label={`제1장 · ${ordered.length}개`} startOpen
@@ -123,19 +127,21 @@ export function PracticeDock({ cards, onReview }: { cards: LearningEvent[]; onRe
           {Array.from(byLine, ([line, items]) => <div className="schedule-line" key={line}>
             <ScheduleBranch label={`${line}행 · ${items.length}개`}
               action={<button aria-label={`${line}행 전체 복습하기`} onClick={() => reviewNow(items)}>행 전체 복습하기</button>}>
-            <table className="schedule-list" aria-label={`${line}행 글자별 복습 일정`}>
-              <thead><tr><th scope="col">글자 · 위치</th><th scope="col">다음 회차</th><th scope="col">다음 복습</th></tr></thead>
-              <tbody>{items.map(item => {
+            <ul className="schedule-list" aria-label={`${line}행 글자별 복습 일정`}>
+              {items.map(item => {
                 const position = Number(item.id.split("-")[1]);
                 const char = rows[line - 1][position - 1];
                 const date = new Date(item.due);
-                return <tr key={item.id}>
-                  <th scope="row"><HanjaText text={char} /> <small>{position}번째</small></th>
-                  <td>{item.round + 1}회차</td>
-                  <td><time dateTime={date.toISOString()}>{date.toLocaleString("ko-KR", {dateStyle: "short", timeStyle: "short"})}</time><br /><button onClick={() => reviewNow([item])} aria-label={`${line}행 ${position}번째 ${char} 지금 복습하기`}>지금 복습하기</button></td>
-                </tr>;
-              })}</tbody>
-            </table>
+                const shortDate = [date.getFullYear() % 100, date.getMonth() + 1, date.getDate()]
+                  .map(part => String(part).padStart(2, "0")).join("-");
+                return <li key={item.id}>
+                  <span><FileText size={14} strokeWidth={1.5} aria-hidden="true" /> {position}번째 <HanjaText text={char} /></span>
+                  <span>· {item.round + 1}회차</span>
+                  <span>· <time dateTime={date.toISOString()} title={date.toLocaleString("ko-KR")}>{shortDate}</time></span>
+                  <span>· <button onClick={() => reviewNow([item])} aria-label={`${line}행 ${position}번째 ${char} 지금 복습하기`}>지금 복습하기</button></span>
+                </li>;
+              })}
+            </ul>
             </ScheduleBranch>
           </div>)}
           </ScheduleBranch>
