@@ -34,7 +34,10 @@ export default function Reader() {
   return <main className="book">
     {view === "chapter-one" && <button className="page-margin previous" aria-label="이전 페이지: 표지" onClick={() => setView("cover")}><span>표지</span></button>}
     {view === "cover" ? <article key="cover" className="book-cover">
-      <h1><span lang="zh-Hant">道德經</span><small>도덕경</small></h1>
+      <hgroup>
+        <h1><span lang="zh-Hant">道德經</span><small>도덕경</small></h1>
+        <p>도덕경을 읽으며 익히는 한자</p>
+      </hgroup>
     </article> :
     <article key="chapter-one" className="book-chapter">
       <h1 className="chapter" ref={chapterTitle} tabIndex={-1}>제1장</h1>
