@@ -3,7 +3,8 @@ import { ShortcutGuide } from "./shortcut-guide";
 import { ReaderPopup } from "./reader-popup";
 import { rows } from "../lib/practice";
 
-const arrowMovement = new Map([
+const standardMovement = new Map([
+  ["Home", "0"], ["End", "$"], ["Ctrl+Home", "g"], ["Ctrl+End", "G"],
   ["ArrowLeft", "h"], ["ArrowRight", "l"], ["ArrowDown", "j"], ["ArrowUp", "k"],
 ]);
 
@@ -18,9 +19,10 @@ export function ReaderKeys({ selected, openItem }: ReaderKeysProps) {
   useEffect(() => {
     function handle(event: KeyboardEvent) {
       const target = event.target;
-      if (event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey ||
+      if (event.defaultPrevented || event.isComposing || event.altKey || event.metaKey ||
         !(target instanceof HTMLElement) || target.isContentEditable || target.closest('textarea, select, input:not([type=radio]):not([type=checkbox])')) return;
-      const movement = arrowMovement.get(event.key);
+      const movement = standardMovement.get(event.ctrlKey ? `Ctrl+${event.key}` : event.key);
+      if (event.ctrlKey && !movement) return;
       if (!enabled && !movement) return;
       if (movement && (event.shiftKey || target.matches("input"))) return;
       const key = movement ?? event.key;
@@ -40,7 +42,7 @@ export function ReaderKeys({ selected, openItem }: ReaderKeysProps) {
         return;
       }
       const popup = target.closest(".reader-popup");
-      if (popup && !["h", "j", "k", "l", "d", "[", "]"].includes(key)) return;
+      if (popup && !["h", "j", "k", "l", "0", "$", "g", "G", "d", "[", "]"].includes(key)) return;
       const focusToken = target.closest<HTMLButtonElement>(".verse button[id^=token-]");
       const cursor = focusToken?.id.replace("token-", "") || selected ||
         (target.matches(".number") ? target.id.replace("row-", "") + "-0" : null);
