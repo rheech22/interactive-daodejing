@@ -38,7 +38,6 @@ export default function Reader() {
     </article> :
     <article key="chapter-one" className="book-chapter">
       <h1 className="chapter" ref={chapterTitle} tabIndex={-1}>제1장</h1>
-      <p className="intro">?키를 누르면 조작법을 확인할 수 있습니다</p>
       <ChapterContent />
     </article>}
     {view === "cover" && <button className="page-margin next" aria-label="다음 페이지: 제1장" ref={chapterEntry} onClick={() => setView("chapter-one")} />}

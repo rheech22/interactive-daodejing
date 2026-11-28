@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { ChevronRight, Folder, FolderOpen } from "lucide-react";
+import { ChevronRight, Folder, FolderOpen, X } from "lucide-react";
 import { exercise, rows } from "../lib/practice";
 import { advanceReviews, grade, resetReviewSchedule, type LearningEvent } from "../lib/review-store";
 
@@ -107,6 +107,9 @@ export function PracticeDock({ cards, onReview }: { cards: LearningEvent[]; onRe
         if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.current?.close();
       }}>
 
+        <button className="close" aria-label="복습 일정 닫기" onClick={() => dialog.current?.close()}>
+          <X size={18} aria-hidden="true" />
+        </button>
         <ul className="schedule-intro">
           <li>풀이를 처음 연 글자가 위치별로 등록돼요.</li>
           <li>첫 복습은 24시간 뒤예요.</li>
@@ -135,10 +138,9 @@ export function PracticeDock({ cards, onReview }: { cards: LearningEvent[]; onRe
             </ScheduleBranch>
           </div>)}
           </ScheduleBranch>
-          <button onClick={reset}>복습 일정 초기화</button>
         </>}
       {error && <p role="alert">{error}</p>}
-      <button onClick={() => dialog.current?.close()}>닫기</button>
+      {cards.length > 0 && <button className="schedule-reset" onClick={reset}>복습 일정 초기화</button>}
     </dialog>
   </div>;
 }

@@ -1,6 +1,20 @@
 @import "tailwindcss";
 
-:root { color-scheme: light; background: #f8f6ee; color: #292e27; font-family: system-ui, sans-serif; }
+@font-face {
+  font-family: "Maru Buri";
+  src: url("/fonts/MaruBuri-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Maru Buri";
+  src: url("/fonts/MaruBuri-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+:root { --reading-font: "Maru Buri", serif; color-scheme: light; background: #f8f6ee; color: #292e27; font-family: system-ui, sans-serif; }
 .book { display: grid; grid-template-columns: 1fr min(75dvh, calc(100% - 88px)) 1fr; height: 100dvh; }
 .book > article { grid-area: 1 / 2; min-height: 0; margin: 0; }
 .book-chapter { padding: clamp(12px, 3vw, 32px); overflow: auto; background: #fbfaf3; }
@@ -24,7 +38,6 @@
 .chapter { margin-top: 0; text-align: center; color: #824537; font-size: clamp(26px, 4vw, 36px); font-weight: 650; }
 h1 { font-family: serif; font-size: clamp(40px,6vw,64px); line-height: 1.35; margin-top: 12px; }
 h1 small { font-size: .4em; color: #686b60; }
-.intro { text-align: center; margin: 12px 0 30px; color: #575b51; }
 section { padding: 15px 0; }
 section:not([data-verse-row]) { border-top: 1px solid #d5d3c5; }
 .verse { display: flex; align-items: baseline; gap: clamp(8px,2vw,24px); }
@@ -72,16 +85,16 @@ button:focus-visible { outline: 2px solid #743a2c; outline-offset: 1px; }
 .practice h2 { font-weight: 650; margin-bottom: 8px; }
 #review-schedule { position: fixed; top: max(8px, env(safe-area-inset-top)); right: max(8px, env(safe-area-inset-right)); z-index: 2; background: #fbfaf3; padding: 6px 10px; }
 .practice button { color: #754331; text-decoration: underline; text-underline-offset: .22em; white-space: nowrap; }
-.practice dialog > button { margin: 8px 12px 0 0; }
+.practice .schedule-reset { display: block; margin: 12px 0 0 auto; min-height: 24px; font-size: 12px; }
 .practice-answer { margin: 8px 0 4px; }
 .schedule-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.schedule-intro { list-style: disc; padding-inline-start: 1.3em; margin-bottom: 18px; font-size: 14px; line-height: 1.7; }
+.schedule-intro { padding-inline-end: 24px; list-style: disc; padding-inline-start: 1.3em; margin-bottom: 18px; font-size: 14px; line-height: 1.7; }
 .branch-chevron { transition: transform 150ms ease; }
 .branch-toggle[aria-expanded="true"] .branch-chevron { transform: rotate(90deg); }
 @media (prefers-reduced-motion: reduce) { .branch-chevron { transition: none; } }
 .schedule-heading .branch-toggle:hover, .schedule-heading .branch-toggle:focus-visible { background: #eeeae0; }
 .schedule-heading .branch-toggle { display: flex; align-items: center; gap: 7px; flex: 1; min-height: 36px; padding: 4px 6px; border-radius: 5px; font-size: 15px; font-weight: 650; text-decoration: none; color: inherit; }
-.schedule-heading button { font-size: 14px; }
+.schedule-heading button:not(.branch-toggle), .schedule-list button { font-size: 12px; min-height: 24px; }
 .schedule-line { margin: 2px 0 2px 13px; padding-inline-start: 10px; }
 .schedule-list { margin: 12px 0; width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
 .schedule-list th, .schedule-list td { border-bottom: 1px solid #d5d3c5; padding: 8px 4px; }
@@ -109,7 +122,7 @@ button:focus-visible { outline: 2px solid #743a2c; outline-offset: 1px; }
 .commentaries a, .commentary-links a { text-decoration: underline; font-size: 13px; }
 .commentary-links a + a { margin-left: 8px; }
 .verse-translation { margin: 0; line-height: 1.7; }
-.reader-popup { position: fixed; inset: 0; width: min(36rem, calc(100vw - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 24px 42px 24px 22px; color: inherit; overflow: auto; overscroll-behavior: contain; border: 1px solid #bcb8a8; border-left: 3px solid #924c39; border-radius: 6px; background: #faf8f0; box-shadow: 0 8px 28px #35372c30; }
+.reader-popup { position: fixed; inset: 0; width: min(36rem, calc(100vw - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 24px 42px 24px 22px; color: inherit; overflow: auto; overscroll-behavior: contain; border: 1px solid #bcb8a8; border-radius: 6px; background: #faf8f0; box-shadow: 0 8px 28px #35372c30; }
 #token-popup:focus-visible { outline: 2px solid #743a2c; outline-offset: 1px; }
 
 .reader-popup::backdrop { background: #26292277; }
@@ -138,3 +151,18 @@ button:focus-visible { outline: 2px solid #743a2c; outline-offset: 1px; }
 .quote-group { display: inline-grid; vertical-align: top; text-align: center; line-height: 1.4; }
 .quote-group + .quote-group { margin-inline-start: .4em; }
 .quote-reading { font: 400 .8em/1.5 system-ui, sans-serif; color: #62594c; }
+
+.book-cover h1 small, .chapter, .token-heading h2 {
+  font-family: var(--reading-font);
+  font-weight: 600;
+}
+
+.token-meaning, .glyph-note, .simulator > p,
+.verse-translation > p, .verse-translation tbody td:last-child,
+.commentaries blockquote, .commentaries p, .inline-review > p:not(:first-child, [role="alert"]) {
+  font-family: var(--reading-font);
+}
+
+.inline-review button, .hanja-tooltip, .hanja-reference sup {
+  font-family: system-ui, sans-serif;
+}
