@@ -64,12 +64,9 @@ button:focus-visible { outline: 2px solid #743a2c; outline-offset: 1px; }
 .keyboard-help label { display: block; margin: 12px 0; }
 .keyboard-help dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; font-size: 14px; }
 .keyboard-help dt { font-family: monospace; }
-.spectrum h2, .spectrum figcaption { font-weight: 650; }
-.spectrum label { display: block; font-size: 14px; margin-top: 12px; }
-.spectrum input { width: 100%; accent-color: #495c49; }
-.spectrum ul { display: flex; justify-content: space-between; font-size: 13px; }
-.spectrum figure { margin-top: 14px; border-left: 2px solid #a69b83; padding-left: 12px; }
-.spectrum a, .commentary-links a { text-decoration: underline; font-size: 13px; }
+.commentaries h2, .commentaries figcaption { font-weight: 650; }
+.commentaries figure { margin-top: 14px; border-left: 2px solid #a69b83; padding-left: 12px; }
+.commentaries a, .commentary-links a { text-decoration: underline; font-size: 13px; }
 .commentary-links a + a { margin-left: 8px; }
 .chapter-guide { max-width: 62ch; margin-bottom: 16px; line-height: 1.7; }
 .verse-translation { margin: 6px 0 0; line-height: 1.7; }
