@@ -4,7 +4,7 @@ import { encounter } from "../lib/review-store";
 import { ReaderKeys } from "./reader-keys";
 import { CommentaryComparison } from "./commentary-comparison";
 import { readings } from "../data/commentaries";
-import { FirstPractice, firstPracticeId, PracticeDock } from "./practice-dock";
+import { PracticeDock } from "./practice-dock";
 import { useLayoutEffect, useRef, useState } from "react";
 import { ReaderPopup } from "./reader-popup";
 import corpus from "../data/chapter-one.json";
@@ -35,7 +35,7 @@ export default function Reader() {
   const [storageError, setStorageError] = useState(false);
   function openItem(id: string | null) {
     select(id);
-    if (id && id !== firstPracticeId && !id.endsWith("-0")) encounter(id).then(() => setStorageError(false)).catch(() => setStorageError(true));
+    if (id && !id.endsWith("-0")) encounter(id).then(() => setStorageError(false)).catch(() => setStorageError(true));
   }
   return <main className="book">
     {view === "chapter-one" && <button className="page-margin previous" aria-label="이전 페이지: 표지" onClick={() => setView("cover")} />}
@@ -94,7 +94,6 @@ export default function Reader() {
               <p className="commentary-links"><a href={`https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=${encodeURIComponent(active.char)}`}>漢語多功能字庫 · {active.char} 자형 자료</a></p>
             </section>
           </ReaderPopup>}
-          {row === 1 && <FirstPractice />}
         </section>;
       })}
       {storageError && <p role="alert">이 글자를 복습 큐에 저장하지 못했습니다.</p>}

@@ -4,8 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import { exercise, intervals, rows } from "../lib/practice";
 import { grade, liveQuery, queue, resetReviewSchedule, type LearningEvent } from "../lib/review-store";
 
-export const firstPracticeId = "2-3";
-
 function PracticeQuestion({ question, answer, revealed, reveal, rate }: {
   question: string;
   answer: string;
@@ -25,45 +23,6 @@ function PracticeQuestion({ question, answer, revealed, reveal, rate }: {
       <button data-action="again" onClick={() => rate(false)}>틀렸어요</button>
     </p>}
   </>;
-}
-
-export function FirstPractice() {
-  const [revealed, reveal] = useState(false);
-  const [done, setDone] = useState<boolean | null>(null);
-  const [confirmation, setConfirmation] = useState("");
-  useEffect(() => {
-    if (!confirmation) return;
-    const timer = window.setTimeout(() => setConfirmation(""), 3000);
-    return () => window.clearTimeout(timer);
-  }, [confirmation]);
-  const [error, setError] = useState("");
-  useEffect(() => {
-    const subscription = liveQuery(queue).subscribe({
-      next: cards => {
-        setDone(cards.some(card => card.id === firstPracticeId && card.round > 0));
-        if (!cards.length) setConfirmation("");
-      },
-      error: () => setError("복습 기록을 열 수 없습니다."),
-    });
-    return () => subscription.unsubscribe();
-  }, []);
-  async function rate(recalled: boolean) {
-    try {
-      await grade({ id: firstPracticeId, round: 0, step: -1 }, recalled);
-      setDone(true);
-      setConfirmation("이 구절은 복습 일정에 담겼습니다.");
-      reveal(false);
-      setError("");
-    } catch { setError("평가를 저장하지 못했습니다. 다시 시도해 주세요."); }
-  }
-  if (done !== false && !confirmation && !error) return null;
-  return <aside className="inline-practice" aria-label="구절 인출 연습">
-    {confirmation ? <p role="status">{confirmation}</p> : done === false && <>
-      <PracticeQuestion question="道可道와 名可名에서 可 바로 뒤의 道와 名은 각각 어떤 동작을 나타낼까요?" answer="道는 ‘말로 표현하다’, 名은 ‘이름을 붙이다’입니다. 두 글자 모두 이 자리에서 동사로 쓰입니다."
-        revealed={revealed} reveal={() => reveal(true)} rate={rate} />
-    </>}
-    {error && <p role="alert">{error}</p>}
-  </aside>;
 }
 
 export function PracticeDock() {
@@ -133,7 +92,7 @@ export function PracticeDock() {
       }}>
       {!session.length ? <>
         <h2>복습 일정</h2>
-        {!cards.length ? <p>아직 복습할 대상이 없습니다. 글자 풀이를 열거나 2행 문제를 풀면 이곳에 담깁니다.</p> : <>
+        {!cards.length ? <p>아직 복습할 대상이 없습니다. 원문에서 글자 풀이를 열면 해당 글자가 여기에 등록됩니다.</p> : <>
           <p>전체 {cards.length}개 · 지금 복습할 대상 {due.length}개</p>
           {due.length > 0 && <button onClick={start}>지금 {Math.min(3, due.length)}문제 복습하기</button>}
           <table className="schedule-list">

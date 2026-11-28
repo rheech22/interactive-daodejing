@@ -33,8 +33,8 @@ export function ReaderKeys({ selected, openItem }: ReaderKeysProps) {
         }
         return;
       }
-      const dialog = document.querySelector(".practice dialog[open]") ?? target.closest(".inline-practice");
-      if (dialog && (dialog.matches("dialog") || [" ", "1", "2"].includes(key))) {
+      const dialog = document.querySelector(".practice dialog[open]");
+      if (dialog) {
         const action = ({ " ": "reveal", "1": "again", "2": "good" } as Record<string,string>)[key];
         if (!action || (key === " " && target.matches("button"))) return;
         const button = dialog.querySelector<HTMLButtonElement>(`[data-action="${action}"]`);
