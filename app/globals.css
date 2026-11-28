@@ -13,7 +13,7 @@ h1 small { font-size: .4em; color: #686b60; }
 .intro { margin: 12px 0 30px; color: #575b51; }
 section { border-top: 1px solid #d5d3c5; padding: 15px 0; }
 .verse { display: flex; align-items: baseline; gap: clamp(8px,2vw,24px); }
-.number { font: 12px monospace; color: #686b60; }
+.number { font: 600 clamp(18px, 2vw, 24px)/1.2 monospace; color: #686b60; flex: none; }
 .verse button, .punct { font: clamp(24px,3.7vw,40px)/1.55 serif; }
 button { cursor: pointer; }
 .verse button:hover { background: #e7e7d9; }
