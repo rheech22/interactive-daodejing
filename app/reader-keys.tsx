@@ -108,7 +108,7 @@ export function ReaderKeys({ selected, openToken, changeLens }: ReaderKeysProps)
       <dt>s · ← / →</dt><dd>철학 렌즈의 주석 비교로 이동 · 해석 전환 (h / l도 가능)</dd>
       <dt>d · [ / ]</dt><dd>자형 분해·결합 / 이전·다음 부수</dd>
       <dt>r · Space · 1 / 2</dt><dd>복습 시작 / 답 확인 / 다시 연습·기억했어요</dd>
-      <dt>Tab · Shift+Tab</dt><dd>다운로드를 포함한 다음·이전 조작으로 이동</dd>
+      <dt>Tab · Shift+Tab</dt><dd>다음·이전 조작으로 이동</dd>
     </dl>
   </details>;
 }

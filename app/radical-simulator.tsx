@@ -16,7 +16,5 @@ export function RadicalSimulator({ family }: { family: PhoneticFamily }) {
       </label>)}
     </fieldset>
     <p className="variant-result" aria-live="polite"><strong>{variant.char} · {variant.reading}</strong> {variant.meaning}</p>
-    <a download={`${family.variants[0].char}-구조.json`}
-      href={`data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify(family, null, 2))}`}>구조 데이터 다운로드</a>
   </section>;
 }

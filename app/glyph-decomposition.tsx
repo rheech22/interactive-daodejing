@@ -24,6 +24,5 @@ export function GlyphDecomposition({ char }: { char: string }) {
     </svg>
     <p>{parts.labels.join(" + ")}</p>
     <button type="button" aria-pressed={separated} onClick={() => separate(!separated)}>부품 벌려 보기</button>
-    <p><a href="/glyphs/chapter-one.json" download>자형 데이터 다운로드</a></p>
   </section>;
 }

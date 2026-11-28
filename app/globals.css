@@ -8,7 +8,6 @@ header strong { font-size: 21px; }
 .seal { background: #843e32; color: #fff; padding: 0 6px; font-family: serif; }
 article { margin: clamp(36px,6vw,80px) auto 0; max-width: 820px; }
 .chapter { color: #824537; font-size: 14px; font-weight: 650; }
-.chapter i { width: 30px; border-top: 1px solid; }
 h1 { font-family: serif; font-size: clamp(40px,6vw,64px); line-height: 1.35; margin-top: 12px; }
 h1 small { font-size: .4em; color: #686b60; }
 .intro { margin: 12px 0 30px; color: #575b51; }
@@ -52,7 +51,6 @@ button:focus-visible { outline: 2px solid #743a2c; outline-offset: 1px; }
 .simulator button[aria-pressed=true] { background: #414d40; color: white; }
 .simulator fieldset { margin: 12px 0; }
 .simulator label { display: inline-flex; align-items: center; gap: 5px; margin: 4px 5px 0 0; cursor: pointer; }
-.simulator a { display: inline-block; margin-top: 12px; font-size: 13px; text-decoration: underline; }
 @media (prefers-reduced-motion: reduce) { .simulator path { transition: none; } }
 .practice { border-top: 2px solid #777d69; margin-top: 24px; padding: 20px 0; }
 .practice h2 { font-weight: 650; margin-bottom: 8px; }

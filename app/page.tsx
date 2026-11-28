@@ -7,7 +7,6 @@ import { editions, readings } from "../data/commentaries";
 import { PracticeDock } from "./practice-dock";
 import { useState } from "react";
 import { TokenPopup } from "./token-popup";
-import { BookOpen } from "lucide-react";
 import corpus from "../data/chapter-one.json";
 
 import { GlyphDecomposition } from "./glyph-decomposition";
@@ -30,9 +29,9 @@ export default function Reader() {
     if (id) encounter(id).then(() => setStorageError(false)).catch(() => setStorageError(true));
   }
   return <main>
-    <header><strong><span className="seal">道</span> 도어</strong><span><BookOpen size={16} aria-hidden /> 원문 강독</span></header>
+    <header><strong><span className="seal">道</span> 도어</strong></header>
     <article>
-      <div className="chapter">道 德 經 <i /> 제1장</div>
+      <div className="chapter">제1장</div>
       <h1>도덕경 <small>道德經</small></h1>
       <p className="intro">글자를 선택하면 훈음과 이 구절에서의 쓰임을 볼 수 있습니다.</p>
       <p className="chapter-guide">첫 두 행은 같은 짜임입니다. 먼저 도를 말로 설명하는 일을, 이어 사물에 이름을 붙이는 일을 묻습니다. 뒤의 네 행에서는 이름이 생기기 전과 후, 욕심이 있을 때와 없을 때에 무엇이 보이는지 따라가 보세요.</p>
@@ -54,7 +53,7 @@ export default function Reader() {
             <summary>우리말 풀이</summary>
             <p>{readings[row].translation}</p>
           </details>
-          {active?.detail && active.id && <TokenPopup key={active.id} tokenId={active.id} close={() => select(null)}><div><b>{active.char}</b><strong>{active.detail[0]}</strong><em>{active.detail[1]}</em></div><p className="source-ref">{row + 1}행 {active.id?.split("-")[1]}번째 글자 · {lens} 렌즈</p>
+          {active?.detail && active.id && <TokenPopup key={active.id} tokenId={active.id} close={() => select(null)}><div><b>{active.char}</b><strong>{active.detail[0]}</strong><em>{active.detail[1]}</em></div><p className="source-ref">{row + 1}행 {active.id?.split("-")[1]}번째 글자</p>
             <fieldset className="lenses">
               <legend>읽기 렌즈 · ← → 또는 h l</legend>
               {lenses.map(option => <label key={option}>
