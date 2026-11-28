@@ -3,7 +3,7 @@
 import { encounter } from "../lib/review-store";
 import { ReaderKeys } from "./reader-keys";
 import { MeaningSpectrum } from "./meaning-spectrum";
-import { editions, readings } from "../data/commentaries";
+import { readings } from "../data/commentaries";
 import { PracticeDock } from "./practice-dock";
 import { useState } from "react";
 import { TokenPopup } from "./token-popup";
@@ -64,8 +64,6 @@ export default function Reader() {
             {lens === "문자·어원" && <p className="sim-hint">3행의 始 또는 4·6행의 妙를 선택하면 부수를 교체할 수 있습니다.</p>}
             <p>{lens === "문법" ? active.detail[2] : lens === "철학" ? philosophy[row] : glyphNotes[active.char]}</p>
             {lens === "철학" && <MeaningSpectrum key={row} row={row} />}
-            {lens === "문법" && <p className="commentary-links">이 행의 고전 주석 · {editions.map(edition =>
-              <a key={edition.author} href={edition.url}>{edition.author} 제1장 </a>)}</p>}
             {lens === "문자·어원" && <p className="commentary-links"><a href={`https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=${encodeURIComponent(active.char)}`}>漢語多功能字庫 · {active.char} 자형 자료</a></p>}
             {lens === "문자·어원" && <GlyphDecomposition key={`glyph-${active.id}`} char={active.char} />}
             {lens === "문자·어원" && radicalFamilies[active.char] &&
