@@ -31,7 +31,10 @@ export default function Reader() {
       <div className="chapter">제1장</div>
       <h1>도덕경 <small>道德經</small></h1>
       <p className="intro">행 번호를 누르면 구절 풀이를, 글자를 누르면 훈음과 쓰임을 볼 수 있습니다.</p>
-      <p className="chapter-guide">첫 두 행은 같은 짜임입니다. 먼저 도를 말로 설명하는 일을, 이어 사물에 이름을 붙이는 일을 묻습니다. 뒤의 네 행에서는 이름이 생기기 전과 후, 욕심이 있을 때와 없을 때에 무엇이 보이는지 따라가 보세요.</p>
+      <details className="chapter-guide">
+        <summary>장 전체 해설</summary>
+        {corpus.overview.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+      </details>
       <ReaderKeys selected={selected} openItem={openItem} />
       {corpus.lines.map((line, row) => {
         let position = 0;

@@ -71,3 +71,5 @@ button:focus-visible { outline: 2px solid #743a2c; outline-offset: 1px; }
 #token-popup > section > h2 { font-weight: 700; color: #594c38; }
 .verse-translation > h2 { margin-top: 12px; font-weight: 650; }
 .verse-translation blockquote { font: 24px/1.6 serif; margin-top: 8px; }
+.chapter-guide summary { width: fit-content; cursor: pointer; font-weight: 600; }
+.chapter-guide p { margin-top: 8px; }
