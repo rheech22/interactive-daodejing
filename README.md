@@ -30,6 +30,7 @@ npm run dev
 ## 관련 문서
 
 - [읽기와 복습의 학습 정책](docs/conventions/learning-policy.md)
+- [장별 주소와 검색 노출 정책](docs/conventions/seo-policy.md)
 - [기술 스택 설계안](docs/architecture/technology-stack.md)
 - [원문·자형·글꼴 출처 고지](NOTICE.md)
 
