@@ -88,8 +88,10 @@ button:focus-visible { outline: 2px solid #743a2c; outline-offset: 1px; }
 #token-popup > section { margin-top: 16px; }
 #token-popup > section > h2 { font-weight: 700; color: #594c38; }
 .verse-translation > h2 { margin-top: 12px; font-weight: 650; }
-.verse-reading { font: 24px/1.6 serif; margin-top: 8px; ruby-position: under; }
-.verse-reading rt { font: 12px/1.4 system-ui, sans-serif; color: #62594c; text-align: center; }
+.verse-reading { font: 24px/1.2 serif; margin-top: 12px; }
+.verse-reading ruby { display: inline-grid; justify-items: center; row-gap: 6px; vertical-align: top; margin-bottom: 6px; }
+.verse-reading ruby + ruby { margin-inline-start: 3px; }
+.verse-reading rt { display: block; font: 12px/1.4 system-ui, sans-serif; color: #62594c; text-align: center; }
 .reading-punctuation:not(:last-child) { margin-inline-end: .25em; }
 .book-cover { display: grid; place-items: center; background: #eee9da; }
 .book-cover h1 { width: fit-content; margin: 0 auto; font: 48px/1.25 serif; text-align: center; }
