@@ -77,3 +77,5 @@ aside tr[data-selected=true] { background: #e6dbcc; }
 .chapter-guide { max-width: 62ch; margin-bottom: 16px; line-height: 1.7; }
 .verse-translation { margin: 6px 0 0; line-height: 1.7; }
 .verse-translation summary { width: fit-content; cursor: pointer; font-size: 13px; color: #62594c; }
+#token-popup { position: fixed; z-index: 10; width: min(30rem, calc(100vw - 16px)); margin: 0; overflow: auto; overscroll-behavior: contain; border: 1px solid #bcb8a8; border-left: 3px solid #924c39; border-radius: 6px; background: #faf8f0; box-shadow: 0 8px 28px #35372c30; }
+#token-popup:focus-visible { outline: 2px solid #743a2c; outline-offset: 1px; }

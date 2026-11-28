@@ -6,7 +6,8 @@ import { MeaningSpectrum } from "./meaning-spectrum";
 import { editions, readings } from "../data/commentaries";
 import { PracticeDock } from "./practice-dock";
 import { useState } from "react";
-import { BookOpen, X } from "lucide-react";
+import { TokenPopup } from "./token-popup";
+import { BookOpen } from "lucide-react";
 import corpus from "../data/chapter-one.json";
 
 import { GlyphDecomposition } from "./glyph-decomposition";
@@ -56,12 +57,12 @@ export default function Reader() {
         const contrast = new Set(matches.map(token => token.detail?.[1])).size > 1;
         return <section key={line} data-verse-row={row + 1} aria-label={`${row + 1}행`}>
           <div className="verse"><span className="number" aria-hidden>{String(row + 1).padStart(2, "0")}</span>
-          <div>{tokens.map(({char, id, detail}, index) => id ? <button key={id} id={"token-" + id} data-contrast={contrast && char === active?.char || undefined} aria-label={`${id.split("-")[1]}번째 글자 ${char}, ${detail?.[0]}`} aria-expanded={selected === id} onClick={() => openToken(selected === id ? null : id)}>{char}</button> : <span className="punct" key={index}>{char}</span>)}</div></div>
+          <div>{tokens.map(({char, id, detail}, index) => id ? <button key={id} id={"token-" + id} data-contrast={contrast && char === active?.char || undefined} aria-label={`${id.split("-")[1]}번째 글자 ${char}, ${detail?.[0]}`} aria-haspopup="dialog" aria-controls={selected === id ? "token-popup" : undefined} aria-expanded={selected === id} onClick={() => openToken(selected === id ? null : id)}>{char}</button> : <span className="punct" key={index}>{char}</span>)}</div></div>
           <details className="verse-translation" id={`translation-${row + 1}`}>
             <summary>우리말 풀이</summary>
             <p>{readings[row].translation}</p>
           </details>
-          {active?.detail && <aside aria-label="글자 풀이"><div><b>{active.char}</b><strong>{active.detail[0]}</strong><em>{active.detail[1]}</em></div><p className="source-ref">{row + 1}행 {active.id?.split("-")[1]}번째 글자 · {lens} 렌즈</p>
+          {active?.detail && active.id && <TokenPopup key={active.id} tokenId={active.id} close={() => select(null)}><div><b>{active.char}</b><strong>{active.detail[0]}</strong><em>{active.detail[1]}</em></div><p className="source-ref">{row + 1}행 {active.id?.split("-")[1]}번째 글자 · {lens} 렌즈</p>
             <p>{lens === "문법" ? active.detail[2] : lens === "철학" ? philosophy[row] : glyphNotes[active.char]}</p>
             {lens === "철학" && <MeaningSpectrum key={row} row={row} />}
             {lens === "문법" && <p className="commentary-links">이 행의 고전 주석 · {editions.map(edition =>
@@ -77,7 +78,7 @@ export default function Reader() {
                 <th scope="row">{token.id?.split("-")[1]}자{token.id === selected && " · 선택"}</th>
                 <td>{token.detail?.[1]}</td><td>{token.detail?.[2]}</td>
               </tr>)}</tbody>
-            </table>}<button className="close" aria-label="풀이 닫기" onClick={() => { document.getElementById("token-" + active.id)?.focus(); select(null); }}><X size={18}/></button></aside>}
+            </table>}</TokenPopup>}
         </section>;
       })}
       {storageError && <p role="alert">이 글자를 복습 큐에 저장하지 못했습니다.</p>}
