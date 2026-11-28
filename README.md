@@ -32,3 +32,7 @@ npm run dev
 - [읽기와 복습의 학습 정책](docs/conventions/learning-policy.md)
 - [기술 스택 설계안](docs/architecture/technology-stack.md)
 - [원문·자형·글꼴 출처 고지](NOTICE.md)
+
+## 라이선스
+
+프로젝트에서 작성한 앱 코드는 [MIT](LICENSE), 프로젝트가 권리를 보유한 한국어 풀이·해설·복습 문항은 [CC BY 4.0](LICENSES/CC-BY-4.0.txt)으로 제공해요. 외부 자료의 조건과 학습 콘텐츠의 출처 표기 예시는 [출처 고지](NOTICE.md)를 참고하세요.
