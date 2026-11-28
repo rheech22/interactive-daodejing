@@ -70,7 +70,9 @@ export function ReaderKeys({ selected, openItem }: ReaderKeysProps) {
   }, [enabled, selected, openItem]);
 
   return <details className="keyboard-help">
-    <summary>키보드 도움말 (?)</summary>
+    <summary aria-label="키보드 도움말" title="키보드 도움말 (?)"><span aria-hidden="true">?</span></summary>
+    <div className="keyboard-help-panel">
+    <strong>키보드 도움말</strong>
     <label><input type="checkbox" checked={enabled} onChange={e => enable(e.target.checked)} /> 한 글자 단축키 사용</label>
     <dl>
       <dt>h / l · j / k</dt><dd>행 번호와 글자 사이 좌우 이동 / 아래·위 행 (팝업에서도 이동)</dd>
@@ -80,5 +82,6 @@ export function ReaderKeys({ selected, openItem }: ReaderKeysProps) {
       <dt>r · Space · 1 / 2</dt><dd>복습 시작 / 답 확인 / 다시 연습·기억했어요</dd>
       <dt>Tab · Shift+Tab</dt><dd>다음·이전 조작으로 이동</dd>
     </dl>
+    </div>
   </details>;
 }

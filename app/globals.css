@@ -49,13 +49,16 @@ button:focus-visible { outline: 2px solid #743a2c; outline-offset: 1px; }
 .simulator label { display: inline-flex; align-items: center; gap: 5px; margin: 4px 5px 0 0; cursor: pointer; }
 .practice { border-top: 2px solid #777d69; margin-top: 24px; padding: 20px 0; }
 .practice h2 { font-weight: 650; margin-bottom: 8px; }
-.practice button, .keyboard-help summary { cursor: pointer; border: 1px solid #a29e8e; border-radius: 4px; padding: 6px 12px; margin: 8px 6px 0 0; }
+.practice button { cursor: pointer; border: 1px solid #a29e8e; border-radius: 4px; padding: 6px 12px; margin: 8px 6px 0 0; }
 .practice button:disabled { opacity: .55; cursor: default; }
 .practice dialog { position: fixed; inset: 0; margin: auto; width: min(90vw, 480px); padding: 24px; background: #faf8f1; color: inherit; border: 1px solid #a29e8e; }
 .practice dialog::backdrop { background: #26292277; }
 .practice blockquote { margin: 16px 0; font: 24px serif; }
-.keyboard-help { margin-bottom: 18px; }
-.keyboard-help summary { width: fit-content; margin-top: 0; }
+.keyboard-help { position: fixed; z-index: 2; right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); }
+.keyboard-help summary { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #a29e8e; border-radius: 50%; background: #fbfaf3; cursor: pointer; font: 600 23px/1 Georgia, serif; }
+.keyboard-help summary::-webkit-details-marker { display: none; }
+.keyboard-help summary:focus-visible { outline: 2px solid #743a2c; }
+.keyboard-help-panel { position: absolute; right: 0; bottom: calc(100% + 8px); width: min(26rem, calc(100vw - 32px)); max-height: calc(100dvh - 84px); overflow: auto; padding: 16px; border: 1px solid #bcb8a8; border-radius: 6px; background: #fbfaf3; }
 .keyboard-help label { display: block; margin: 12px 0; }
 .keyboard-help dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; font-size: 14px; }
 .keyboard-help dt { font-family: monospace; }
