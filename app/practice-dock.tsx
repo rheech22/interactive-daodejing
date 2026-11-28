@@ -19,11 +19,11 @@ function PracticeQuestion({ question, answer, revealed, reveal, rate }: {
   }, [revealed]);
   return <>
     <p><strong>Q.</strong> {question} {!revealed && <button data-action="reveal" onClick={reveal}>정답 보기</button>}</p>
-    {revealed && <>
-      <p className="practice-answer" ref={answerText} tabIndex={-1}><strong>A.</strong> {answer}</p>
+    {revealed && <p className="practice-answer" ref={answerText} tabIndex={-1}>
+      <strong>A.</strong> {answer}{" "}
       <button data-action="good" onClick={() => rate(true)}>맞았어요</button>{" · "}
       <button data-action="again" onClick={() => rate(false)}>틀렸어요</button>
-    </>}
+    </p>}
   </>;
 }
 
