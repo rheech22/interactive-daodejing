@@ -1,3 +1,4 @@
+import { readings as glosses } from "../lib/hanja-gloss";
 import { AnnotatedText } from "./hanja-notes";
 import { philosophy } from "../data/lenses";
 import { editions, readings } from "../data/commentaries";
@@ -10,7 +11,15 @@ export function CommentaryComparison({ row }: { row: number }) {
     {editions.map((edition, index) => {
       const [quote, translation, interpretation] = index === 0 ? reading.wang : reading.he;
       return <figure key={edition.author}>
-        <figcaption>{edition.author} · <q lang="zh-Hant"><AnnotatedText text={quote} /></q></figcaption>
+        <figcaption>{edition.author} · <q className="classical-quote" lang="zh-Hant">{quote.map(([text, reading], index) =>
+          <span className="quote-group" key={index}>
+            <span>{Array.from(text, (char, position) => glosses[char]
+              ? <span className="hanja-reference" tabIndex={0} key={position} aria-label={`${char}, ${glosses[char]}`}>
+                  {char}<span className="hanja-tooltip" lang="ko" aria-hidden="true">{char} · {glosses[char]}</span>
+                </span>
+              : char)}</span>
+            <span lang="ko" className="quote-reading">{reading}</span>
+          </span>)}</q></figcaption>
         <p><strong>주석 풀이</strong> <AnnotatedText text={translation} /></p>
         <p><strong>해설</strong> <AnnotatedText text={interpretation} /></p>
         <a href={edition.url}>{edition.title} 원문</a>

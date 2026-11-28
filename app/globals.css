@@ -98,3 +98,7 @@ button:focus-visible { outline: 2px solid #743a2c; outline-offset: 1px; }
 .hanja-tooltip { display: none; position: absolute; z-index: 2; bottom: 100%; left: 0; width: max-content; padding: 3px 8px; border-radius: 3px; background: #383b32; color: #fffaf1; font-size: 14px; }
 .hanja-reference:is(:hover, :focus-within) .hanja-tooltip { display: block; }
 .hanja-notes { list-style: decimal; padding-inline-start: 1.6em; line-height: 1.7; }
+.classical-quote { display: inline; quotes: none; }
+.quote-group { display: inline-grid; vertical-align: top; text-align: center; line-height: 1.4; }
+.quote-group + .quote-group { margin-inline-start: .4em; }
+.quote-reading { font: 400 .8em/1.5 system-ui, sans-serif; color: #62594c; }

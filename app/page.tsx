@@ -95,7 +95,7 @@ function ChapterContent() {
           {selected === rowId && <ReaderPopup id="row-popup" triggerId={`row-${row + 1}`} label={`${row + 1}행 풀이`} close={() => select(null)}>
             <HanjaNotes excluded={line} texts={[
               readings[row].translation, ...contrasts.flatMap(([, matches]) => matches.map(token => token.detail![2])),
-              readings[row].keyPhrase, philosophy[row], ...readings[row].wang, ...readings[row].he,
+              readings[row].keyPhrase, philosophy[row], readings[row].wang[1], readings[row].wang[2], readings[row].he[1], readings[row].he[2],
             ]}>
             <article className="verse-translation">
             <h2>{row + 1}행 풀이</h2>
