@@ -5,7 +5,7 @@ import { ReaderKeys } from "./reader-keys";
 import { CommentaryComparison } from "./commentary-comparison";
 import { readings } from "../data/commentaries";
 import { PracticeDock } from "./practice-dock";
-import { useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { ReaderPopup } from "./reader-popup";
 import corpus from "../data/chapter-one.json";
 
@@ -18,6 +18,18 @@ const glosses: Record<string, string[]> = corpus.glosses;
 const overrides: Record<string, string[]> = corpus.overrides;
 
 export default function Reader() {
+  const [view, setView] = useState<"cover" | "chapter-one">("cover");
+  const previousView = useRef(view);
+  const chapterEntry = useRef<HTMLButtonElement>(null);
+  const chapterTitle = useRef<HTMLHeadingElement>(null);
+  useLayoutEffect(() => {
+    if (previousView.current === view) return;
+    previousView.current = view;
+    const destination = view === "cover" ? chapterEntry.current : chapterTitle.current;
+    destination?.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }, [view]);
+
   const [selected, select] = useState<string | null>(null);
   const glyphIntroPlayed = useRef(false);
   const [storageError, setStorageError] = useState(false);
@@ -26,10 +38,21 @@ export default function Reader() {
     if (id && !id.endsWith("-0")) encounter(id).then(() => setStorageError(false)).catch(() => setStorageError(true));
   }
   return <main>
-    <header><strong><span className="seal">道</span> 도어</strong></header>
+    <header><strong><span className="seal">道</span> 도어</strong>
+      {view === "chapter-one" && <button className="to-cover" onClick={() => setView("cover")}>← 표지로</button>}
+    </header>
+    {view === "cover" ? <article className="book-cover">
+      <h1><span lang="zh-Hant">道德經</span><small>도덕경</small></h1>
+      <nav aria-label="목차">
+        <h2>목차</h2>
+        <button ref={chapterEntry} onClick={() => setView("chapter-one")}>
+          <span>제1장</span><strong lang="zh-Hant">{corpus.lines[0]}</strong><span aria-hidden="true">→</span>
+        </button>
+      </nav>
+    </article> :
     <article>
       <div className="chapter">제1장</div>
-      <h1>도덕경 <small>道德經</small></h1>
+      <h1 ref={chapterTitle} tabIndex={-1} aria-label="도덕경 제1장">도덕경 <small>道德經</small></h1>
       <p className="intro">행 번호를 누르면 구절 풀이를, 글자를 누르면 훈음과 쓰임을 볼 수 있습니다.</p>
       <ReaderKeys selected={selected} openItem={openItem} />
       {corpus.lines.map((line, row) => {
@@ -83,6 +106,6 @@ export default function Reader() {
       })}
       {storageError && <p role="alert">이 글자를 복습 큐에 저장하지 못했습니다.</p>}
       <PracticeDock />
-    </article>
+    </article>}
   </main>;
 }
