@@ -1,6 +1,6 @@
 import corpus from "../data/chapter-one.json";
 
-const readings: Record<string, string> = {
+export const readings: Record<string, string> = {
   ...Object.fromEntries(Object.entries(corpus.glosses).map(([char, detail]) => [char, detail[0]])),
   丁: "고무래 정", 口: "입 구", 辶: "쉬엄쉬엄 갈 착", 首: "머리 수", 尚: "오히려 상", 巾: "수건 건",
   夕: "저녁 석", 灬: "불 화의 네 점 모양", 大: "큰 대", 土: "흙 토", 也: "어조사 야",
@@ -12,9 +12,3 @@ const readings: Record<string, string> = {
   敫: "빛날 교", 𠂇: "왼손 모양", 勿: "말 물", 共: "함께 공", 耂: "늙을 로의 윗부분 모양",
   禺: "원숭이 우", 血: "피 혈", 乑: "여러 사람이 모인 모양", 雚: "황새 관", 胃: "밥통 위", 肉: "고기 육",
 };
-
-export function glossHanja(text: string, selected?: string) {
-  return Array.from(text, char =>
-    char !== selected && readings[char] ? `${char}(${readings[char]})` : char
-  ).join("");
-}

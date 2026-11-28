@@ -93,3 +93,8 @@ button:focus-visible { outline: 2px solid #743a2c; outline-offset: 1px; }
 .book-cover h1 { width: fit-content; margin: 0 auto; font: 48px/1.25 serif; text-align: center; }
 .book-cover h1 span { display: block; writing-mode: vertical-rl; letter-spacing: .12em; }
 .book-cover h1 small { display: block; margin-top: 16px; font-size: 18px; }
+.hanja-reference { position: relative; display: inline-block; }
+.hanja-reference sup { color: #813626; font-size: .7em; }
+.hanja-tooltip { display: none; position: absolute; z-index: 2; bottom: 100%; left: 0; width: max-content; padding: 3px 8px; border-radius: 3px; background: #383b32; color: #fffaf1; font-size: 14px; }
+.hanja-reference:is(:hover, :focus-within) .hanja-tooltip { display: block; }
+.hanja-notes { list-style: decimal; padding-inline-start: 1.6em; line-height: 1.7; }

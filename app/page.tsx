@@ -1,6 +1,6 @@
 "use client";
 
-import { glossHanja } from "../lib/hanja-gloss";
+import { AnnotatedText, HanjaNotes } from "./hanja-notes";
 import { encounter, liveQuery, queue, type LearningEvent } from "../lib/review-store";
 import { ReaderKeys } from "./reader-keys";
 import { CommentaryComparison } from "./commentary-comparison";
@@ -10,7 +10,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ReaderPopup } from "./reader-popup";
 import corpus from "../data/chapter-one.json";
 
-import { GlyphDecomposition } from "./glyph-decomposition";
+import { GlyphDecomposition, glyphParts } from "./glyph-decomposition";
 import { RadicalSimulator } from "./radical-simulator";
 import { radicalFamilies } from "../data/radical-families";
 import { glyphNotes } from "../data/lenses";
@@ -109,19 +109,8 @@ function ChapterContent() {
             <CommentaryComparison row={row} />
           </article>
           </ReaderPopup>}
-          {active?.detail && active.id && <ReaderPopup key={active.id} id="token-popup" label="글자 풀이" triggerId={`token-${active.id}`} close={() => select(null)}><div><b>{active.char}</b><strong>{active.detail[0]}</strong><em>{active.detail[1]}</em></div><p className="source-ref">{row + 1}행 {active.id?.split("-")[1]}번째 글자</p>
-            <section aria-labelledby="grammar-heading">
-              <h2 id="grammar-heading">문법</h2>
-              <p>{glossHanja(active.detail[2], active.char)}</p>
-
-            </section>
-            <section aria-labelledby="glyph-heading">
-              <h2 id="glyph-heading">문자·어원</h2>
-              <p>{glossHanja(glyphNotes[active.char], active.char)}</p>
-              <GlyphDecomposition char={active.char} introPlayed={glyphIntroPlayed} />
-              {radicalFamilies[active.char] && <RadicalSimulator family={radicalFamilies[active.char]} />}
-              <p className="commentary-links"><a href={`https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=${encodeURIComponent(active.char)}`}>漢語多功能字庫 · {active.char} 자형 자료</a></p>
-            </section>
+          {active?.detail && active.id && <ReaderPopup key={active.id} id="token-popup" label="글자 풀이" triggerId={`token-${active.id}`} close={() => select(null)}>
+            <TokenExplanation char={active.char} detail={active.detail} id={active.id} glyphIntroPlayed={glyphIntroPlayed} />
           </ReaderPopup>}
           {due && <InlineReview key={due.id + "/" + due.round} card={due} />}
         </section>;
@@ -129,4 +118,27 @@ function ChapterContent() {
       {storageError && <p role="alert">이 글자를 복습 큐에 저장하지 못했습니다.</p>}
       {queueError && <p role="alert">복습 일정을 불러오지 못했습니다.</p>}
   </>;
+}
+
+function TokenExplanation({ char, detail, id, glyphIntroPlayed }: {
+  char: string; detail: string[]; id: string; glyphIntroPlayed: React.RefObject<boolean>;
+}) {
+  const family = radicalFamilies[char];
+  const [variant, choose] = useState(family?.variants[0]);
+  const texts = [detail[2], glyphNotes[char], ...(glyphParts[char]?.labels ?? []), family?.phonetic ?? "", variant?.meaning ?? ""];
+  return <HanjaNotes selected={char} texts={texts}>
+<div><b>{char}</b><strong>{detail[0]}</strong><em>{detail[1]}</em></div><p className="source-ref">{id.split("-")[0]}행 {id.split("-")[1]}번째 글자</p>
+            <section aria-labelledby="grammar-heading">
+              <h2 id="grammar-heading">문법</h2>
+              <p><AnnotatedText text={detail[2]} /></p>
+
+            </section>
+            <section aria-labelledby="glyph-heading">
+              <h2 id="glyph-heading">문자·어원</h2>
+              <p><AnnotatedText text={glyphNotes[char]} /></p>
+              <GlyphDecomposition char={char} introPlayed={glyphIntroPlayed} />
+              {family && variant && <RadicalSimulator family={family} variant={variant} choose={choose} />}
+              <p className="commentary-links"><a href={`https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=${encodeURIComponent(char)}`}>漢語多功能字庫 · {char} 자형 자료</a></p>
+            </section>
+  </HanjaNotes>;
 }

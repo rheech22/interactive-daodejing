@@ -1,4 +1,4 @@
-import { glossHanja } from "../lib/hanja-gloss";
+import { AnnotatedText } from "./hanja-notes";
 import { useEffect, useRef, type RefObject } from "react";
 import diagrams from "../public/glyphs/chapter-one.json";
 
@@ -7,7 +7,7 @@ interface GlyphParts {
   paths: string[];
 }
 
-const glyphParts: Record<string, GlyphParts> = diagrams;
+export const glyphParts: Record<string, GlyphParts> = diagrams;
 
 function play(svg: SVGSVGElement) {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -52,6 +52,6 @@ export function GlyphDecomposition({ char, introPlayed }: { char: string; introP
       </g>
       </svg>
     </button>
-    <p>{glossHanja(parts.labels.join(" + "))}</p>
+    <p><AnnotatedText text={parts.labels.join(" + ")} /></p>
   </section>;
 }
