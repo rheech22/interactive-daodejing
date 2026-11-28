@@ -3,6 +3,10 @@ import { ShortcutGuide } from "./shortcut-guide";
 import { ReaderPopup } from "./reader-popup";
 import { rows } from "../lib/practice";
 
+const arrowMovement = new Map([
+  ["ArrowLeft", "h"], ["ArrowRight", "l"], ["ArrowDown", "j"], ["ArrowUp", "k"],
+]);
+
 interface ReaderKeysProps {
   selected: string | null;
   openItem: (id: string | null) => void;
@@ -14,9 +18,12 @@ export function ReaderKeys({ selected, openItem }: ReaderKeysProps) {
   useEffect(() => {
     function handle(event: KeyboardEvent) {
       const target = event.target;
-      if (!enabled || event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey ||
+      if (event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey ||
         !(target instanceof HTMLElement) || target.isContentEditable || target.closest('textarea, select, input:not([type=radio]):not([type=checkbox])')) return;
-      const key = event.key;
+      const movement = arrowMovement.get(event.key);
+      if (!enabled && !movement) return;
+      if (movement && (event.shiftKey || target.matches("input"))) return;
+      const key = movement ?? event.key;
       if (helpOpen) {
         if (key === "?") {
           event.preventDefault();
