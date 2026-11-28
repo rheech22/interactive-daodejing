@@ -31,7 +31,6 @@ export function FirstPractice() {
   const [revealed, reveal] = useState(false);
   const [done, setDone] = useState<boolean | null>(null);
   const [confirmation, setConfirmation] = useState("");
-  const [replaying, setReplaying] = useState(false);
   useEffect(() => {
     if (!confirmation) return;
     const timer = window.setTimeout(() => setConfirmation(""), 3000);
@@ -47,20 +46,16 @@ export function FirstPractice() {
   }, []);
   async function rate(recalled: boolean) {
     try {
-      if (!replaying) await grade({ id: firstPracticeId, round: 0, step: -1 }, recalled);
+      await grade({ id: firstPracticeId, round: 0, step: -1 }, recalled);
       setDone(true);
-      setConfirmation(replaying ? "다시 풀었습니다." : "이 구절은 복습 일정에 담겼습니다.");
-      setReplaying(false);
+      setConfirmation("이 구절은 복습 일정에 담겼습니다.");
       reveal(false);
       setError("");
     } catch { setError("평가를 저장하지 못했습니다. 다시 시도해 주세요."); }
   }
-  if (done === null && !error) return null;
-  if (done && !replaying && !confirmation && !error) {
-    return <button id="repeat-practice" onClick={() => setReplaying(true)}>다시 풀기</button>;
-  }
+  if (done !== false && !confirmation && !error) return null;
   return <aside className="inline-practice" aria-label="구절 인출 연습">
-    {confirmation ? <p role="status">{confirmation}</p> : (done === false || replaying) && <>
+    {confirmation ? <p role="status">{confirmation}</p> : done === false && <>
       <PracticeQuestion question="道可道와 名可名에서 可 바로 뒤의 道와 名은 각각 어떤 동작을 나타낼까요?" answer="道는 ‘말로 표현하다’, 名은 ‘이름을 붙이다’입니다. 두 글자 모두 이 자리에서 동사로 쓰입니다."
         revealed={revealed} reveal={() => reveal(true)} rate={rate} />
     </>}
