@@ -28,7 +28,7 @@ export function ReaderPopup({ triggerId, label, id, close, children }: {
       const { left, top, right, bottom } = event.currentTarget.getBoundingClientRect();
       if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) dismiss();
     }}>
-    <button className="close" aria-label="풀이 닫기" onClick={dismiss}><X size={18} /></button>
+    <button className="close" aria-label={`${label} 닫기`} onClick={dismiss}><X size={18} /></button>
     {children}
   </dialog>;
 }

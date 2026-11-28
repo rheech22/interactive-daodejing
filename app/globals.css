@@ -55,13 +55,14 @@ button:focus-visible { outline: 2px solid #743a2c; outline-offset: 1px; }
 .practice dialog::backdrop { background: #26292277; }
 .practice blockquote { margin: 16px 0; font: 24px serif; }
 .keyboard-help { position: fixed; z-index: 2; right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); }
-.keyboard-help summary { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #a29e8e; border-radius: 50%; background: #fbfaf3; cursor: pointer; font: 600 23px/1 Georgia, serif; }
-.keyboard-help summary::-webkit-details-marker { display: none; }
-.keyboard-help summary:focus-visible { outline: 2px solid #743a2c; }
-.keyboard-help-panel { position: absolute; right: 0; bottom: calc(100% + 8px); width: min(26rem, calc(100vw - 32px)); max-height: calc(100dvh - 84px); overflow: auto; padding: 16px; border: 1px solid #bcb8a8; border-radius: 6px; background: #fbfaf3; }
-.keyboard-help label { display: block; margin: 12px 0; }
-.keyboard-help dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; font-size: 14px; }
-.keyboard-help dt { font-family: monospace; }
+.keyboard-help { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #a29e8e; border-radius: 50%; background: #fbfaf3; font: 600 23px/1 Georgia, serif; }
+#shortcut-help { width: min(30rem, calc(100vw - 32px)); padding: 24px; }
+#shortcut-help h2 { margin-bottom: 16px; font: 600 24px/1.3 serif; }
+.shortcut-group h3 { color: #813626; font-size: 14px; font-weight: 650; margin-bottom: 8px; }
+.shortcut-group dl > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 3px 0; font-size: 14px; }
+.shortcut-group dd { display: flex; align-items: center; gap: 4px; color: #62594c; }
+.keycap { display: inline-grid; place-items: center; min-width: 25px; padding: 2px 6px; border: 1px solid #c3bbaa; border-bottom-width: 2px; border-radius: 4px; background: #fffdf7; color: #383b32; font: 13px/1.4 ui-monospace, monospace; }
+.shortcut-setting { display: flex; align-items: center; gap: 8px; border-top: 1px solid #d5d3c5; padding-top: 14px; font-size: 14px; }
 .commentaries h2, .commentaries figcaption { font-weight: 650; }
 .commentaries figure { margin-top: 14px; border-left: 2px solid #a69b83; padding-left: 12px; }
 .commentaries a, .commentary-links a { text-decoration: underline; font-size: 13px; }

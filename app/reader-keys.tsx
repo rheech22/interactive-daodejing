@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { ShortcutGuide } from "./shortcut-guide";
+import { ReaderPopup } from "./reader-popup";
 import { rows } from "../lib/practice";
 
 interface ReaderKeysProps {
@@ -7,6 +9,7 @@ interface ReaderKeysProps {
 }
 
 export function ReaderKeys({ selected, openItem }: ReaderKeysProps) {
+  const [helpOpen, setHelpOpen] = useState(false);
   const [enabled, enable] = useState(true);
   useEffect(() => {
     function handle(event: KeyboardEvent) {
@@ -14,6 +17,13 @@ export function ReaderKeys({ selected, openItem }: ReaderKeysProps) {
       if (!enabled || event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey ||
         !(target instanceof HTMLElement) || target.isContentEditable || target.closest('textarea, select, input:not([type=radio]):not([type=checkbox])')) return;
       const key = event.key;
+      if (helpOpen) {
+        if (key === "?") {
+          event.preventDefault();
+          if (!event.repeat) setHelpOpen(false);
+        }
+        return;
+      }
       const dialog = document.querySelector(".practice dialog[open]");
       if (dialog) {
         const action = ({ " ": "reveal", "1": "again", "2": "good" } as Record<string,string>)[key];
@@ -60,28 +70,21 @@ export function ReaderKeys({ selected, openItem }: ReaderKeysProps) {
       } else if (key === "r") {
         document.querySelector<HTMLButtonElement>("#start-practice")?.click();
       } else if (key === "?") {
-        const help = document.querySelector<HTMLDetailsElement>(".keyboard-help");
-        if (help) { help.open = !help.open; help.querySelector("summary")?.focus(); }
+        if (!event.repeat) setHelpOpen(true);
       } else return;
       event.preventDefault();
     }
     window.addEventListener("keydown", handle);
     return () => window.removeEventListener("keydown", handle);
-  }, [enabled, selected, openItem]);
+  }, [enabled, helpOpen, selected, openItem]);
 
-  return <details className="keyboard-help">
-    <summary aria-label="키보드 도움말" title="키보드 도움말 (?)"><span aria-hidden="true">?</span></summary>
-    <div className="keyboard-help-panel">
-    <strong>키보드 도움말</strong>
-    <label><input type="checkbox" checked={enabled} onChange={e => enable(e.target.checked)} /> 한 글자 단축키 사용</label>
-    <dl>
-      <dt>h / l · j / k</dt><dd>행 번호와 글자 사이 좌우 이동 / 아래·위 행 (팝업에서도 이동)</dd>
-      <dt>0 / $ · g / G</dt><dd>행의 처음·끝 / 장의 처음·끝</dd>
-      <dt>Enter · Esc</dt><dd>행 번호 또는 글자의 풀이 열기 / 풀이 또는 복습 닫기</dd>
-      <dt>d · [ / ]</dt><dd>자형 분해 다시 보기 / 이전·다음 부수</dd>
-      <dt>r · Space · 1 / 2</dt><dd>복습 시작 / 답 확인 / 다시 연습·기억했어요</dd>
-      <dt>Tab · Shift+Tab</dt><dd>다음·이전 조작으로 이동</dd>
-    </dl>
-    </div>
-  </details>;
+  return <>
+    <button className="keyboard-help" id="help-trigger" aria-label="키보드 도움말" title="키보드 도움말 (?)"
+      aria-haspopup="dialog" aria-expanded={helpOpen} onClick={() => setHelpOpen(true)}>?</button>
+    {helpOpen && <ReaderPopup triggerId="help-trigger" label="키보드 도움말" id="shortcut-help" close={() => setHelpOpen(false)}>
+      <h2>키보드 도움말</h2>
+      <ShortcutGuide />
+      <label className="shortcut-setting"><input type="checkbox" checked={enabled} onChange={e => enable(e.target.checked)} /> 한 글자 단축키 사용</label>
+    </ReaderPopup>}
+  </>;
 }
