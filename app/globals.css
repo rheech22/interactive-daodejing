@@ -76,8 +76,13 @@ button:focus-visible { outline: 2px solid #743a2c; outline-offset: 1px; }
 .shortcut-group dd { display: flex; align-items: center; gap: 4px; color: #62594c; }
 .keycap { display: inline-grid; place-items: center; min-width: 25px; padding: 2px 6px; border: 1px solid #c3bbaa; border-bottom-width: 2px; border-radius: 4px; background: #fffdf7; color: #383b32; font: 13px/1.4 ui-monospace, monospace; }
 .shortcut-setting { display: flex; align-items: center; gap: 8px; border-top: 1px solid #d5d3c5; padding-top: 14px; font-size: 14px; }
-.commentaries h2, .commentaries figcaption { font-weight: 650; }
-.commentaries figure { margin-top: 14px; border-left: 2px solid #a69b83; padding-left: 12px; }
+.verse-translation .commentaries { border: 0; margin-top: 28px; padding: 0; }
+.commentaries h2 { font-size: 19px; font-weight: 650; margin-bottom: 6px; }
+.commentaries figure { margin-top: 24px; }
+.commentaries figcaption { font-size: 17px; font-weight: 650; margin-bottom: 6px; }
+.commentaries .classical-quote { display: block; font: 20px/1.4 serif; margin-bottom: 4px; }
+.commentaries .quote-reading { font-size: 12px; }
+.commentary-interpretation { margin: 10px 0 4px; font-size: 14px; color: #55594f; }
 .commentaries a, .commentary-links a { text-decoration: underline; font-size: 13px; }
 .commentary-links a + a { margin-left: 8px; }
 .verse-translation { margin: 0; line-height: 1.7; }
@@ -87,8 +92,8 @@ button:focus-visible { outline: 2px solid #743a2c; outline-offset: 1px; }
 .reader-popup::backdrop { background: #26292277; }
 #token-popup > section { margin-top: 16px; }
 #token-popup > section > h2 { font-weight: 700; color: #594c38; }
-.verse-translation > h2 { margin-top: 12px; font-weight: 650; }
-.verse-reading { font: 24px/1.2 serif; margin-top: 12px; }
+.verse-reading + p { margin-top: 10px; }
+.verse-reading { font: 24px/1.2 serif; }
 .verse-reading ruby { display: inline-grid; justify-items: center; row-gap: 6px; vertical-align: top; margin-bottom: 6px; }
 .verse-reading ruby + ruby { margin-inline-start: 3px; }
 .verse-reading rt { display: block; font: 12px/1.4 system-ui, sans-serif; color: #62594c; text-align: center; }

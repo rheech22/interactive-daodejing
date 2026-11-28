@@ -11,7 +11,8 @@ export function CommentaryComparison({ row }: { row: number }) {
     {editions.map((edition, index) => {
       const [quote, translation, interpretation] = index === 0 ? reading.wang : reading.he;
       return <figure key={edition.author}>
-        <figcaption>{edition.author} · <q className="classical-quote" lang="zh-Hant">{quote.map(([text, reading], index) =>
+        <figcaption>{edition.author}</figcaption>
+        <q className="classical-quote" lang="zh-Hant">{quote.map(([text, reading], index) =>
           <span className="quote-group" key={index}>
             <span>{Array.from(text, (char, position) => glosses[char]
               ? <span className="hanja-reference" tabIndex={0} key={position} aria-label={`${char}, ${glosses[char]}`}>
@@ -19,9 +20,9 @@ export function CommentaryComparison({ row }: { row: number }) {
                 </span>
               : char)}</span>
             <span lang="ko" className="quote-reading">{reading}</span>
-          </span>)}</q></figcaption>
-        <p><strong>주석 풀이</strong> <AnnotatedText text={translation} /></p>
-        <p><strong>해설</strong> <AnnotatedText text={interpretation} /></p>
+          </span>)}</q>
+        <p><AnnotatedText text={translation} /></p>
+        <p className="commentary-interpretation"><AnnotatedText text={interpretation} /></p>
         <a href={edition.url}>{edition.title} 원문</a>
       </figure>;
     })}

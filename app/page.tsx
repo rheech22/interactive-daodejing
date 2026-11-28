@@ -98,13 +98,11 @@ function ChapterContent() {
               readings[row].keyPhrase, philosophy[row], readings[row].wang[1], readings[row].wang[2], readings[row].he[1], readings[row].he[2],
             ]}>
             <article className="verse-translation">
-            <h2>{row + 1}행 풀이</h2>
             <blockquote className="verse-reading" lang="zh-Hant">
               {tokens.map(({ char, detail }, index) => detail
                 ? <ruby key={index}>{char}<rt lang="ko">{detail[0].split(" ").at(-1)}</rt></ruby>
                 : <span className="reading-punctuation" key={index}>{char}</span>)}
             </blockquote>
-            <h2>우리말 풀이</h2>
             <p><AnnotatedText text={readings[row].translation} /></p>
             {contrasts.map(([char, matches]) => <table key={char}>
               <caption>{char}의 문맥별 쓰임</caption>
