@@ -22,11 +22,11 @@ export function ReaderKeys({ selected, openToken, changeLens }: ReaderKeysProps)
         event.preventDefault();
         return;
       }
-      if (key === "s" && !document.querySelector("dialog[open]")) {
+      if (key === "s" && !document.querySelector(".practice dialog[open]")) {
         document.getElementById("meaning-range")?.focus();
         return;
       }
-      const dialog = document.querySelector("dialog[open]");
+      const dialog = document.querySelector(".practice dialog[open]");
       if (dialog) {
         const action = ({ " ": "reveal", "1": "again", "2": "good" } as Record<string,string>)[key];
         if (!action || (key === " " && target.matches("button"))) return;
@@ -34,6 +34,7 @@ export function ReaderKeys({ selected, openToken, changeLens }: ReaderKeysProps)
         if (button) { event.preventDefault(); if (!event.repeat) button.click(); }
         return;
       }
+      if (target.closest("#token-popup") && !["1", "2", "3", "d", "[", "]"].includes(key)) return;
       const focusToken = target.closest<HTMLButtonElement>(".verse button");
       const cursor = focusToken?.id.replace("token-", "") || selected;
       const [line, position] = (cursor || "1-1").split("-").map(Number);
