@@ -19,12 +19,11 @@ const overrides: Record<string, string[]> = corpus.overrides;
 
 export default function Reader() {
   const [selected, select] = useState<string | null>(null);
-  const [openRow, setOpenRow] = useState<number | null>(null);
   const glyphIntroPlayed = useRef(false);
   const [storageError, setStorageError] = useState(false);
-  function openToken(id: string | null) {
+  function openItem(id: string | null) {
     select(id);
-    if (id) encounter(id).then(() => setStorageError(false)).catch(() => setStorageError(true));
+    if (id && !id.endsWith("-0")) encounter(id).then(() => setStorageError(false)).catch(() => setStorageError(true));
   }
   return <main>
     <header><strong><span className="seal">道</span> 도어</strong></header>
@@ -33,7 +32,7 @@ export default function Reader() {
       <h1>도덕경 <small>道德經</small></h1>
       <p className="intro">행 번호를 누르면 구절 풀이를, 글자를 누르면 훈음과 쓰임을 볼 수 있습니다.</p>
       <p className="chapter-guide">첫 두 행은 같은 짜임입니다. 먼저 도를 말로 설명하는 일을, 이어 사물에 이름을 붙이는 일을 묻습니다. 뒤의 네 행에서는 이름이 생기기 전과 후, 욕심이 있을 때와 없을 때에 무엇이 보이는지 따라가 보세요.</p>
-      <ReaderKeys selected={selected} openToken={openToken} />
+      <ReaderKeys selected={selected} openItem={openItem} />
       {corpus.lines.map((line, row) => {
         let position = 0;
         const tokens = Array.from(line, char => {
@@ -41,15 +40,16 @@ export default function Reader() {
           const id = [row + 1, ++position].join("-");
           return { char, id, detail: overrides[id] ?? glosses[char] };
         });
+        const rowId = `${row + 1}-0`;
         const active = tokens.find(token => token.id !== null && token.id === selected);
         const groups = Map.groupBy(tokens.filter(token => token.detail), token => token.char);
         const contrasts = [...groups].filter(([, group]) => new Set(group.map(token => token.detail?.[1])).size > 1);
         return <section key={line} data-verse-row={row + 1} aria-label={`${row + 1}행`}>
           <div className="verse"><button className="number" id={`row-${row + 1}`} aria-label={`${row + 1}행 풀이`}
-            aria-haspopup="dialog" aria-expanded={openRow === row} aria-controls={openRow === row ? "row-popup" : undefined}
-            onClick={() => setOpenRow(row)}>{String(row + 1).padStart(2, "0")}</button>
-          <div>{tokens.map(({char, id, detail}, index) => id ? <button key={id} id={"token-" + id} data-contrast={char === active?.char && contrasts.some(([letter]) => letter === char) || undefined} aria-label={`${id.split("-")[1]}번째 글자 ${char}, ${detail?.[0]}`} aria-haspopup="dialog" aria-controls={selected === id ? "token-popup" : undefined} aria-expanded={selected === id} onClick={() => openToken(selected === id ? null : id)}>{char}</button> : <span className="punct" key={index}>{char}</span>)}</div></div>
-          {openRow === row && <ReaderPopup id="row-popup" triggerId={`row-${row + 1}`} label={`${row + 1}행 풀이`} close={() => setOpenRow(null)}>
+            aria-haspopup="dialog" aria-expanded={selected === rowId} aria-controls={selected === rowId ? "row-popup" : undefined}
+            onClick={() => openItem(rowId)}>{String(row + 1).padStart(2, "0")}</button>
+          <div>{tokens.map(({char, id, detail}, index) => id ? <button key={id} id={"token-" + id} data-contrast={char === active?.char && contrasts.some(([letter]) => letter === char) || undefined} aria-label={`${id.split("-")[1]}번째 글자 ${char}, ${detail?.[0]}`} aria-haspopup="dialog" aria-controls={selected === id ? "token-popup" : undefined} aria-expanded={selected === id} onClick={() => openItem(selected === id ? null : id)}>{char}</button> : <span className="punct" key={index}>{char}</span>)}</div></div>
+          {selected === rowId && <ReaderPopup id="row-popup" triggerId={`row-${row + 1}`} label={`${row + 1}행 풀이`} close={() => select(null)}>
             <article className="verse-translation">
             <h2>{row + 1}행 풀이</h2>
             <blockquote>{line}</blockquote>
