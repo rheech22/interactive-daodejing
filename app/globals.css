@@ -1,12 +1,14 @@
 @import "tailwindcss";
 
 :root { color-scheme: light; background: #f8f6ee; color: #292e27; font-family: system-ui, sans-serif; }
-main { max-width: 1100px; margin: auto; padding: 0 clamp(18px,5vw,68px) 70px; }
-header, header strong, header span, .chapter, #token-popup div { display: flex; align-items: center; gap: .65rem; }
-header { justify-content: space-between; border-bottom: 1px solid #bfbeb0; padding: 22px 0; font-size: 14px; }
-header strong { font-size: 21px; }
-.seal { background: #843e32; color: #fff; padding: 0 6px; font-family: serif; }
-article { margin: clamp(36px,6vw,80px) auto 0; max-width: 820px; }
+.book { position: relative; width: min(34rem, calc(100% - 88px), 69dvh); aspect-ratio: 3 / 4; margin: max(16px, 4dvh) auto; }
+.book > article { width: 100%; height: 100%; margin: 0; border-left: 8px double #aaa58e; box-shadow: 2px 1px #b6ad99, 4px 2px #e0dbcc, 6px 3px #b6ad99, 7px 8px 15px #423b2518; }
+.book-chapter { padding: clamp(12px, 3vw, 32px); overflow: auto; background: #fbfaf3; }
+.page-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 44px; color: #62594c; font-size: 24px; }
+.page-arrow:hover { color: #813626; }
+.page-arrow.previous { right: calc(100% + 3px); }
+.page-arrow.next { left: calc(100% + 3px); }
+.chapter, #token-popup div { display: flex; align-items: center; gap: .65rem; }
 .chapter { color: #824537; font-size: 14px; font-weight: 650; }
 h1 { font-family: serif; font-size: clamp(40px,6vw,64px); line-height: 1.35; margin-top: 12px; }
 h1 small { font-size: .4em; color: #686b60; }
@@ -70,11 +72,8 @@ button:focus-visible { outline: 2px solid #743a2c; outline-offset: 1px; }
 #token-popup > section > h2 { font-weight: 700; color: #594c38; }
 .verse-translation > h2 { margin-top: 12px; font-weight: 650; }
 .verse-translation blockquote { font: 24px/1.6 serif; margin-top: 8px; }
-.book-cover { position: relative; width: min(100%, 24rem); aspect-ratio: 3 / 4; padding-top: clamp(38px, 7vh, 72px); transform-origin: left center; border-left: 8px double #aaa58e; background: #eee9da; box-shadow: 2px 1px #b6ad99, 4px 2px #e0dbcc, 6px 3px #b6ad99, 7px 8px 15px #423b2518; }
+.book-cover { position: relative; padding-top: clamp(30px, 7vh, 72px); transform-origin: left center; background: #eee9da; }
 .book-cover h1 { width: fit-content; margin: 0 auto; font: 48px/1.25 serif; text-align: center; }
 .book-cover h1 span { display: block; writing-mode: vertical-rl; letter-spacing: .12em; }
 .book-cover h1 small { display: block; margin-top: 16px; font-size: 18px; }
 .turn-cover { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
-.turn-cover span { position: absolute; right: 20px; bottom: 16px; color: #62594c; font-size: 14px; }
-.to-cover { padding: 6px 0; }
-.to-cover:hover { color: #813626; }

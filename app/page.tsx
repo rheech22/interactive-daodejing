@@ -53,10 +53,8 @@ export default function Reader() {
     select(id);
     if (id && !id.endsWith("-0")) encounter(id).then(() => setStorageError(false)).catch(() => setStorageError(true));
   }
-  return <main>
-    <header><strong><span className="seal">道</span> 도어</strong>
-      {view === "chapter-one" && <button className="to-cover" onClick={() => setView("cover")}>← 표지로</button>}
-    </header>
+  return <main className="book">
+    {view === "chapter-one" && <button className="page-arrow previous" aria-label="이전 페이지: 표지" onClick={() => setView("cover")}>←</button>}
     {view === "cover" ? <article key="cover" className="book-cover">
       <h1><span lang="zh-Hant">道德經</span><small>도덕경</small></h1>
       <button className="turn-cover" ref={chapterEntry} aria-label="표지를 넘겨 제1장 읽기"
@@ -71,10 +69,9 @@ export default function Reader() {
           swipeStart.current = null;
           if (start && start.x - event.clientX > 40 && start.x - event.clientX > Math.abs(start.y - event.clientY)) turnCover();
         }}>
-        <span aria-hidden="true">넘기기 →</span>
-      </button>
+        </button>
     </article> :
-    <article key="chapter-one">
+    <article key="chapter-one" className="book-chapter">
       <h1 className="chapter" ref={chapterTitle} tabIndex={-1}>제1장</h1>
       <p className="intro">행 번호를 누르면 구절 풀이를, 글자를 누르면 훈음과 쓰임을 볼 수 있습니다.</p>
       <ReaderKeys selected={selected} openItem={openItem} />
@@ -130,5 +127,6 @@ export default function Reader() {
       {storageError && <p role="alert">이 글자를 복습 큐에 저장하지 못했습니다.</p>}
       <PracticeDock />
     </article>}
+    {view === "cover" && <button className="page-arrow next" aria-label="다음 페이지: 제1장" onClick={turnCover}>→</button>}
   </main>;
 }
