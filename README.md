@@ -29,6 +29,7 @@ npm run dev
 
 ## 관련 문서
 
+- [장별 원문 편집과 검수 기준](docs/conventions/chapter-editing.md) · [저본 선정과 판본 비교](docs/decisions/chapter-edition.md)
 - [읽기와 복습의 학습 정책](docs/conventions/learning-policy.md)
 - [장별 주소와 검색 노출 정책](docs/conventions/seo-policy.md)
 - [기술 스택 설계안](docs/architecture/technology-stack.md)

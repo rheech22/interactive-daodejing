@@ -106,6 +106,7 @@ export default function ChapterContent() {
               </tr>)}</tbody>
             </table>)}
             <CommentaryComparison row={row} />
+            <a className="source-ref" href={corpus.source.url}>본문 출처 · {corpus.source.title}</a>
           </article>
             </HanjaNotes>
           </ReaderPopup>}
