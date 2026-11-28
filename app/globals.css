@@ -26,11 +26,10 @@ button:focus-visible { outline: 2px solid #743a2c; outline-offset: 1px; }
 .close { position: absolute; right: 10px; top: 10px; padding: 5px; }
 .source-ref { font-size: 13px; color: #62594c; }
 .verse button[data-contrast] { text-decoration: underline dotted; text-underline-offset: 5px; }
-#token-popup table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 18px; }
-#token-popup caption { text-align: left; font-weight: 650; padding-bottom: 5px; }
-#token-popup th, #token-popup td { padding: 6px; text-align: left; border-top: 1px solid #ccc6b7; }
-#token-popup th, #token-popup td:nth-child(2) { white-space: nowrap; }
-#token-popup tr[data-selected=true] { background: #e6dbcc; }
+.verse-translation table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 18px; }
+.verse-translation caption { text-align: left; font-weight: 650; padding-bottom: 5px; }
+.verse-translation th, .verse-translation td { padding: 6px; text-align: left; border-top: 1px solid #ccc6b7; }
+.verse-translation th, .verse-translation td:nth-child(2) { white-space: nowrap; }
 .simulator { margin-top: 16px; }
 .simulator h2, .simulator legend { font-weight: 650; }
 .glyph-replay { display: block; width: min(100%, 320px); margin: 10px 0; background: #faf8f1; }
@@ -65,3 +64,4 @@ button:focus-visible { outline: 2px solid #743a2c; outline-offset: 1px; }
 #token-popup::backdrop { background: #26292277; }
 #token-popup > section { margin-top: 16px; }
 #token-popup > section > h2 { font-weight: 700; color: #594c38; }
+.verse-translation > h2 { margin-top: 12px; font-weight: 650; }

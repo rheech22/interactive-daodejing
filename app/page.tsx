@@ -41,27 +41,30 @@ export default function Reader() {
           return { char, id, detail: overrides[id] ?? glosses[char] };
         });
         const active = tokens.find(token => token.id !== null && token.id === selected);
-        const matches = active ? tokens.filter(token => token.char === active.char) : [];
-        const contrast = new Set(matches.map(token => token.detail?.[1])).size > 1;
+        const groups = Map.groupBy(tokens.filter(token => token.detail), token => token.char);
+        const contrasts = [...groups].filter(([, group]) => new Set(group.map(token => token.detail?.[1])).size > 1);
         return <section key={line} data-verse-row={row + 1} aria-label={`${row + 1}행`}>
           <div className="verse"><span className="number" aria-hidden>{String(row + 1).padStart(2, "0")}</span>
-          <div>{tokens.map(({char, id, detail}, index) => id ? <button key={id} id={"token-" + id} data-contrast={contrast && char === active?.char || undefined} aria-label={`${id.split("-")[1]}번째 글자 ${char}, ${detail?.[0]}`} aria-haspopup="dialog" aria-controls={selected === id ? "token-popup" : undefined} aria-expanded={selected === id} onClick={() => openToken(selected === id ? null : id)}>{char}</button> : <span className="punct" key={index}>{char}</span>)}</div></div>
+          <div>{tokens.map(({char, id, detail}, index) => id ? <button key={id} id={"token-" + id} data-contrast={char === active?.char && contrasts.some(([letter]) => letter === char) || undefined} aria-label={`${id.split("-")[1]}번째 글자 ${char}, ${detail?.[0]}`} aria-haspopup="dialog" aria-controls={selected === id ? "token-popup" : undefined} aria-expanded={selected === id} onClick={() => openToken(selected === id ? null : id)}>{char}</button> : <span className="punct" key={index}>{char}</span>)}</div></div>
           <details className="verse-translation" id={`translation-${row + 1}`}>
-            <summary>우리말 풀이</summary>
+            <summary>행 풀이</summary>
+            <h2>우리말 풀이</h2>
             <p>{readings[row].translation}</p>
+            {contrasts.map(([char, matches]) => <table key={char}>
+              <caption>{char}의 문맥별 쓰임</caption>
+              <thead><tr><th>위치</th><th>품사</th><th>이 구절에서의 뜻</th></tr></thead>
+              <tbody>{matches.map(token => <tr key={token.id}>
+                <th scope="row">{token.id?.split("-")[1]}자</th>
+                <td>{token.detail?.[1]}</td><td>{token.detail?.[2]}</td>
+              </tr>)}</tbody>
+            </table>)}
+            <CommentaryComparison row={row} />
           </details>
           {active?.detail && active.id && <TokenPopup key={active.id} tokenId={active.id} close={() => select(null)}><div><b>{active.char}</b><strong>{active.detail[0]}</strong><em>{active.detail[1]}</em></div><p className="source-ref">{row + 1}행 {active.id?.split("-")[1]}번째 글자</p>
             <section aria-labelledby="grammar-heading">
               <h2 id="grammar-heading">문법</h2>
-              {!contrast && <p>{active.detail[2]}</p>}
-            {contrast && <table>
-              <caption>{active.char}의 문맥별 쓰임</caption>
-              <thead><tr><th>위치</th><th>품사</th><th>이 구절에서의 뜻</th></tr></thead>
-              <tbody>{matches.map(token => <tr key={token.id} data-selected={token.id === selected}>
-                <th scope="row">{token.id?.split("-")[1]}자{token.id === selected && " · 선택"}</th>
-                <td>{token.detail?.[1]}</td><td>{token.detail?.[2]}</td>
-              </tr>)}</tbody>
-            </table>}
+              <p>{active.detail[2]}</p>
+
             </section>
             <section aria-labelledby="glyph-heading">
               <h2 id="glyph-heading">문자·어원</h2>
@@ -70,7 +73,6 @@ export default function Reader() {
               {radicalFamilies[active.char] && <RadicalSimulator family={radicalFamilies[active.char]} />}
               <p className="commentary-links"><a href={`https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=${encodeURIComponent(active.char)}`}>漢語多功能字庫 · {active.char} 자형 자료</a></p>
             </section>
-            <CommentaryComparison row={row} />
           </TokenPopup>}
         </section>;
       })}

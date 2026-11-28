@@ -3,8 +3,8 @@ import { editions, readings } from "../data/commentaries";
 
 export function CommentaryComparison({ row }: { row: number }) {
   const reading = readings[row];
-  return <section className="commentaries" aria-labelledby="commentaries-title">
-    <h2 id="commentaries-title">철학 · {reading.keyPhrase}</h2>
+  return <section className="commentaries" aria-labelledby={`commentaries-title-${row}`}>
+    <h2 id={`commentaries-title-${row}`}>철학 · {reading.keyPhrase}</h2>
     <p>{philosophy[row]}</p>
     {editions.map((edition, index) => {
       const [quote, translation, interpretation] = index === 0 ? reading.wang : reading.he;

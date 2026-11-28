@@ -86,7 +86,7 @@ export function ReaderKeys({ selected, openToken }: ReaderKeysProps) {
       <dt>H / L · J / K</dt><dd>이전·다음 글자 / 아래·위 행</dd>
       <dt>0 / $ · g / G</dt><dd>행의 처음·끝 / 장의 처음·끝</dd>
       <dt>Enter · Esc</dt><dd>글자 풀이 열기·닫기 / 풀이 또는 복습 닫기</dd>
-      <dt>t</dt><dd>현재 행의 우리말 풀이 열기·닫기</dd>
+      <dt>t</dt><dd>현재 행 풀이 열기·닫기</dd>
       <dt>d · [ / ]</dt><dd>자형 분해 다시 보기 / 이전·다음 부수</dd>
       <dt>r · Space · 1 / 2</dt><dd>복습 시작 / 답 확인 / 다시 연습·기억했어요</dd>
       <dt>Tab · Shift+Tab</dt><dd>다음·이전 조작으로 이동</dd>
