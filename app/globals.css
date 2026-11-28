@@ -22,6 +22,10 @@ section:not([data-verse-row]) { border-top: 1px solid #d5d3c5; }
 button { cursor: pointer; }
 .verse button:not(.number):hover { background: #e7e7d9; }
 .verse button:not(.number)[aria-expanded=true] { color: #833828; background: #eee0d4; }
+.verse button:not(.number):focus { outline: none; color: #fffaf1; background: #813f30; }
+@media (forced-colors: active) {
+  .verse button:not(.number):focus { forced-color-adjust: none; color: HighlightText; background: Highlight; }
+}
 .verse .number:is(:hover, :focus, [aria-expanded=true]) { color: #813626; }
 .verse .number:focus-visible { outline: none; }
 button:focus-visible { outline: 2px solid #743a2c; outline-offset: 1px; }
