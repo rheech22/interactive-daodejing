@@ -14,7 +14,8 @@ h1 small { font-size: .4em; color: #686b60; }
 section { padding: 15px 0; }
 section:not([data-verse-row]) { border-top: 1px solid #d5d3c5; }
 .verse { display: flex; align-items: baseline; gap: clamp(8px,2vw,24px); }
-.verse .number { min-width: 32px; min-height: 32px; text-decoration: underline; text-underline-offset: 4px; font: 600 clamp(18px, 2vw, 24px)/1.2 monospace; color: #686b60; flex: none; }
+.verse:has(> .number:is(:focus, [aria-expanded=true])) { background: #eee0d4; }
+.verse .number { min-width: 32px; min-height: 32px; font: 600 clamp(18px, 2vw, 24px)/1.2 monospace; color: #686b60; flex: none; }
 .verse button:not(.number), .punct { font: clamp(24px,3.7vw,40px)/1.55 serif; }
 button { cursor: pointer; }
 .verse button:hover { background: #e7e7d9; }
