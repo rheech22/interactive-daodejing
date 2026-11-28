@@ -19,22 +19,6 @@ const overrides: Record<string, string[]> = corpus.overrides;
 
 export default function Reader() {
   const [view, setView] = useState<"cover" | "chapter-one">("cover");
-  const swipeStart = useRef<{ x: number; y: number } | null>(null);
-  const turning = useRef(false);
-  function turnCover() {
-    if (turning.current) return;
-    const cover = chapterEntry.current?.parentElement;
-    if (!cover || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setView("chapter-one");
-      return;
-    }
-    turning.current = true;
-    const animation = cover.animate([
-      { transform: "perspective(1100px) rotateY(0deg)" },
-      { transform: "perspective(1100px) rotateY(-85deg)", opacity: 0.2 },
-    ], { duration: 320, easing: "ease-in", fill: "forwards" });
-    animation.onfinish = () => { turning.current = false; setView("chapter-one"); };
-  }
   const previousView = useRef(view);
   const chapterEntry = useRef<HTMLButtonElement>(null);
   const chapterTitle = useRef<HTMLHeadingElement>(null);
@@ -57,19 +41,6 @@ export default function Reader() {
     {view === "chapter-one" && <button className="page-arrow previous" aria-label="이전 페이지: 표지" onClick={() => setView("cover")}>←</button>}
     {view === "cover" ? <article key="cover" className="book-cover">
       <h1><span lang="zh-Hant">道德經</span><small>도덕경</small></h1>
-      <button className="turn-cover" ref={chapterEntry} aria-label="표지를 넘겨 제1장 읽기"
-        onClick={turnCover}
-        onKeyDown={event => {
-          if (event.key === "ArrowRight") { event.preventDefault(); turnCover(); }
-        }}
-        onPointerDown={event => { swipeStart.current = { x: event.clientX, y: event.clientY }; }}
-        onPointerCancel={() => { swipeStart.current = null; }}
-        onPointerUp={event => {
-          const start = swipeStart.current;
-          swipeStart.current = null;
-          if (start && start.x - event.clientX > 40 && start.x - event.clientX > Math.abs(start.y - event.clientY)) turnCover();
-        }}>
-        </button>
     </article> :
     <article key="chapter-one" className="book-chapter">
       <h1 className="chapter" ref={chapterTitle} tabIndex={-1}>제1장</h1>
@@ -127,6 +98,6 @@ export default function Reader() {
       {storageError && <p role="alert">이 글자를 복습 큐에 저장하지 못했습니다.</p>}
       <PracticeDock />
     </article>}
-    {view === "cover" && <button className="page-arrow next" aria-label="다음 페이지: 제1장" onClick={turnCover}>→</button>}
+    {view === "cover" && <button className="page-arrow next" aria-label="다음 페이지: 제1장" ref={chapterEntry} onClick={() => setView("chapter-one")}>→</button>}
   </main>;
 }
