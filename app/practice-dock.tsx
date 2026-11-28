@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { exercise } from "../lib/practice";
+import { exercise, intervals, rows } from "../lib/practice";
 import { grade, liveQuery, queue, type LearningEvent } from "../lib/review-store";
 
 export const firstPracticeId = "2-3";
 
-function AnswerControls({ answer, revealed, reveal, rate }: {
+function PracticeQuestion({ question, answer, revealed, reveal, rate }: {
+  question: string;
   answer: string;
   revealed: boolean;
   reveal: () => void;
@@ -16,11 +17,13 @@ function AnswerControls({ answer, revealed, reveal, rate }: {
   useEffect(() => {
     if (revealed) answerText.current?.focus({ preventScroll: true });
   }, [revealed]);
-  if (!revealed) return <button data-action="reveal" onClick={reveal}>정답 보기</button>;
   return <>
-    <p ref={answerText} tabIndex={-1}>{answer}</p>
-    <button data-action="good" onClick={() => rate(true)}>맞았어요</button>
-    <button data-action="again" onClick={() => rate(false)}>틀렸어요</button>
+    <p><strong>Q.</strong> {question} {!revealed && <button data-action="reveal" onClick={reveal}>정답 보기</button>}</p>
+    {revealed && <>
+      <p className="practice-answer" ref={answerText} tabIndex={-1}><strong>A.</strong> {answer}</p>
+      <button data-action="good" onClick={() => rate(true)}>맞았어요</button>{" · "}
+      <button data-action="again" onClick={() => rate(false)}>틀렸어요</button>
+    </>}
   </>;
 }
 
@@ -58,8 +61,7 @@ export function FirstPractice() {
   }
   return <aside className="inline-practice" aria-label="구절 인출 연습">
     {confirmation ? <p role="status">{confirmation}</p> : (done === false || replaying) && <>
-      <p>道可道와 名可名에서 可 바로 뒤의 道와 名은 각각 어떤 동작을 나타낼까요?</p>
-      <AnswerControls answer="道는 ‘말로 표현하다’, 名은 ‘이름을 붙이다’입니다. 두 글자 모두 이 자리에서 동사로 쓰입니다."
+      <PracticeQuestion question="道可道와 名可名에서 可 바로 뒤의 道와 名은 각각 어떤 동작을 나타낼까요?" answer="道는 ‘말로 표현하다’, 名은 ‘이름을 붙이다’입니다. 두 글자 모두 이 자리에서 동사로 쓰입니다."
         revealed={revealed} reveal={() => reveal(true)} rate={rate} />
     </>}
     {error && <p role="alert">{error}</p>}
@@ -110,20 +112,42 @@ export function PracticeDock() {
   }
   function start() {
     setSession(due.slice(0, 3)); setIndex(0); reveal(false); setVariant("");
-    dialog.current?.showModal();
+
   }
   return <div className="practice">
-    {due.length > 0 && <button id="start-practice" onClick={start}>오늘의 복습 ({due.length})</button>}
-    {error && <p role="alert">{error}</p>}
-    <dialog ref={dialog} aria-label="3분 복습" onClose={() => setSession([])}>
-      {card && content ? <>
+    <button id="review-schedule" aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>복습 일정</button>
+    <dialog ref={dialog} aria-label={session.length ? "3분 복습" : "복습 일정"} onClose={() => setSession([])}
+      onClick={event => {
+        if (event.target !== event.currentTarget) return;
+        const rect = event.currentTarget.getBoundingClientRect();
+        if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.current?.close();
+      }}>
+      {!session.length ? <>
+        <h2>복습 일정</h2>
+        {!cards.length ? <p>아직 복습할 대상이 없습니다. 글자 풀이를 열거나 2행 문제를 풀면 이곳에 담깁니다.</p> : <>
+          <p>전체 {cards.length}개 · 지금 복습할 대상 {due.length}개</p>
+          {due.length > 0 && <button onClick={start}>지금 {Math.min(3, due.length)}문제 복습하기</button>}
+          <table className="schedule-list">
+            <thead><tr><th scope="col">대상 · 위치</th><th scope="col">학습 단계</th><th scope="col">다음 복습</th></tr></thead>
+            <tbody>{cards.map(item => {
+              const [line, position] = item.id.split("-").map(Number);
+              const date = new Date(item.due);
+              return <tr key={item.id}>
+                <th scope="row">{rows[line - 1][position - 1]} <small>{line}행 {position}자</small></th>
+                <td>{item.round === 0 ? "첫 복습 전" : item.step < 0 ? "다시 익히기" : `${item.step + 1}단계 · ${intervals[item.step]}일 간격`}</td>
+                <td>{item.due <= now ? "지금 가능" : <time dateTime={date.toISOString()}>{date.toLocaleString("ko-KR", {dateStyle: "short", timeStyle: "short"})}</time>}</td>
+              </tr>;
+            })}</tbody>
+          </table>
+        </>}
+      </> : card && content ? <>
         <p>{index + 1} / {session.length} · {content.target}</p>
         <blockquote>{content.line}</blockquote>
-        <h2>{variant || content.prompt}</h2>
-        <AnswerControls answer={content.answer} revealed={revealed} reveal={() => reveal(true)} rate={rate} />
+        <PracticeQuestion question={variant || content.prompt} answer={content.answer} revealed={revealed} reveal={() => reveal(true)} rate={rate} />
       </> : <h2>{session.length}문제 복습 완료</h2>}
       {error && <p role="alert">{error}</p>}
-      <button onClick={() => dialog.current?.close()}>복습 닫기</button>
+      {session.length > 0 && <button onClick={() => setSession([])}>일정으로</button>}
+      <button onClick={() => dialog.current?.close()}>닫기</button>
     </dialog>
   </div>;
 }

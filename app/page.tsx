@@ -45,6 +45,7 @@ export default function Reader() {
     <article key="chapter-one" className="book-chapter">
       <h1 className="chapter" ref={chapterTitle} tabIndex={-1}>제1장</h1>
       <p className="intro">?키를 누르면 조작법을 확인할 수 있습니다</p>
+      <PracticeDock />
       <ReaderKeys selected={selected} openItem={openItem} />
       {corpus.lines.map((line, row) => {
         let position = 0;
@@ -93,7 +94,7 @@ export default function Reader() {
               <p className="commentary-links"><a href={`https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=${encodeURIComponent(active.char)}`}>漢語多功能字庫 · {active.char} 자형 자료</a></p>
             </section>
           </ReaderPopup>}
-          {row === 1 && <><FirstPractice /><PracticeDock /></>}
+          {row === 1 && <FirstPractice />}
         </section>;
       })}
       {storageError && <p role="alert">이 글자를 복습 큐에 저장하지 못했습니다.</p>}
