@@ -137,25 +137,28 @@ function TokenExplanation({ char, detail, id }: {
 }) {
   const family = radicalFamilies[char];
   const [variant, choose] = useState(family?.variants[0]);
-  const parts = glyphParts[char]?.labels;
-  const note = glyphNotes[char];
+  const replacement = variant && variant.char !== char ? variant : undefined;
+  const shownChar = replacement?.char ?? char;
+  const meaning = replacement?.meaning ?? detail[2];
+  const parts = replacement ? [replacement.radical, family.phonetic] : glyphParts[char]?.labels;
+  const note = glyphNotes[shownChar];
   const [row, position] = id.split("-");
-  const texts = [detail[2], ...(parts ?? []), note ?? "", family?.phonetic ?? "", variant?.meaning ?? ""];
+  const texts = [meaning, ...(replacement ? [family.phonetic] : parts ?? []), note ?? "", family?.phonetic ?? ""];
   return <>
-    <HanjaNotes excluded={char} texts={texts} source={
-      <a href={`https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=${encodeURIComponent(char)}`}>*{char} 자형 자료</a>
+    <HanjaNotes excluded={shownChar} texts={texts} source={
+      <a href={`https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=${encodeURIComponent(shownChar)}`}>*{shownChar} 자형 자료</a>
     }>
       <header className="token-heading">
         <div className="token-figure">
-          <GlyphDecomposition char={char} />
+          <GlyphDecomposition char={shownChar} />
           {parts && <p className="token-parts">
-            <span className="first-part"><AnnotatedText text={parts[0]} /></span> + <span className="second-part"><AnnotatedText text={parts[1]} /></span>
+            <span className="first-part">{replacement ? replacement.radical : <AnnotatedText text={parts[0]} />}</span> + <span className="second-part"><AnnotatedText text={parts[1]} /></span>
           </p>}
         </div>
-        <div>
-          <h2>{detail[0]}</h2>
-          <p className="token-meaning"><AnnotatedText text={detail[2]} /></p>
-          <p className="source-ref">{detail[1]} · {row}행 {position}번째 글자</p>
+        <div aria-live="polite">
+          <h2>{replacement?.reading ?? detail[0]}</h2>
+          <p className="token-meaning"><AnnotatedText text={meaning} /></p>
+          <p className="source-ref">{replacement ? `${char}에서 부수를 바꾼 글자` : `${detail[1]} · ${row}행 ${position}번째 글자`}</p>
         </div>
       </header>
       {note && <p className="glyph-note"><AnnotatedText text={note} /></p>}
