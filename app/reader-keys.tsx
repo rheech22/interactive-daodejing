@@ -4,10 +4,9 @@ import { rows } from "../lib/practice";
 interface ReaderKeysProps {
   selected: string | null;
   openToken: (id: string | null) => void;
-  changeLens: (index: number) => void;
 }
 
-export function ReaderKeys({ selected, openToken, changeLens }: ReaderKeysProps) {
+export function ReaderKeys({ selected, openToken }: ReaderKeysProps) {
   const [enabled, enable] = useState(true);
   useEffect(() => {
     function handle(event: KeyboardEvent) {
@@ -24,9 +23,8 @@ export function ReaderKeys({ selected, openToken, changeLens }: ReaderKeysProps)
         return;
       }
       const popup = target.closest("#token-popup");
-      if (popup && ["ArrowLeft", "ArrowRight", "h", "l"].includes(key)) {
-        const group = target.matches('input[name="radical"]') ? "radical" : "lens";
-        const options = Array.from(popup.querySelectorAll<HTMLInputElement>(`input[name="${group}"]`));
+      if (popup && target.matches('input[name="radical"]') && ["ArrowLeft", "ArrowRight", "h", "l"].includes(key)) {
+        const options = Array.from(popup.querySelectorAll<HTMLInputElement>('input[name="radical"]'));
         const current = options.findIndex(option => option.checked);
         if (current < 0) return;
         const direction = key === "ArrowLeft" || key === "h" ? -1 : 1;
@@ -36,7 +34,7 @@ export function ReaderKeys({ selected, openToken, changeLens }: ReaderKeysProps)
         next.click();
         return;
       }
-      if (popup && !["1", "2", "3", "d", "[", "]"].includes(key)) return;
+      if (popup && !["d", "[", "]"].includes(key)) return;
       const focusToken = target.closest<HTMLButtonElement>(".verse button");
       const cursor = focusToken?.id.replace("token-", "") || selected;
       const [line, position] = (cursor || "1-1").split("-").map(Number);
@@ -57,8 +55,6 @@ export function ReaderKeys({ selected, openToken, changeLens }: ReaderKeysProps)
         const id = row + "-" + col;
         if (selected && selected !== id) openToken(null);
         token(id)?.focus();
-      } else if (["1","2","3"].includes(key)) {
-        changeLens(Number(key) - 1);
       } else if (key === "Escape" && selected) {
         token(selected)?.focus(); openToken(null);
       } else if (key === "d") {
@@ -81,7 +77,7 @@ export function ReaderKeys({ selected, openToken, changeLens }: ReaderKeysProps)
     }
     window.addEventListener("keydown", handle);
     return () => window.removeEventListener("keydown", handle);
-  }, [enabled, selected, openToken, changeLens]);
+  }, [enabled, selected, openToken]);
 
   return <details className="keyboard-help">
     <summary>키보드 도움말 (?)</summary>
@@ -91,8 +87,6 @@ export function ReaderKeys({ selected, openToken, changeLens }: ReaderKeysProps)
       <dt>0 / $ · g / G</dt><dd>행의 처음·끝 / 장의 처음·끝</dd>
       <dt>Enter · Esc</dt><dd>글자 풀이 열기·닫기 / 풀이 또는 복습 닫기</dd>
       <dt>t</dt><dd>현재 행의 우리말 풀이 열기·닫기</dd>
-      <dt>← / → · h / l</dt><dd>글자 풀이 안에서 이전·다음 읽기 렌즈</dd>
-      <dt>1 / 2 / 3</dt><dd>철학 / 문법 / 문자·어원 렌즈</dd>
       <dt>d · [ / ]</dt><dd>자형 분해·결합 / 이전·다음 부수</dd>
       <dt>r · Space · 1 / 2</dt><dd>복습 시작 / 답 확인 / 다시 연습·기억했어요</dd>
       <dt>Tab · Shift+Tab</dt><dd>다음·이전 조작으로 이동</dd>

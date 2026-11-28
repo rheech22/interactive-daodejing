@@ -1,9 +1,11 @@
+import { philosophy } from "../data/lenses";
 import { editions, readings } from "../data/commentaries";
 
 export function CommentaryComparison({ row }: { row: number }) {
   const reading = readings[row];
   return <section className="commentaries" aria-labelledby="commentaries-title">
-    <h2 id="commentaries-title">주석 비교 · {reading.keyPhrase}</h2>
+    <h2 id="commentaries-title">철학 · {reading.keyPhrase}</h2>
+    <p>{philosophy[row]}</p>
     {editions.map((edition, index) => {
       const [quote, translation, interpretation] = index === 0 ? reading.wang : reading.he;
       return <figure key={edition.author}>
