@@ -145,16 +145,18 @@ function TokenExplanation({ char, detail, id, glyphIntroPlayed }: {
   return <>
     <HanjaNotes excluded={char} texts={texts}>
       <header className="token-heading">
-        <GlyphDecomposition char={char} introPlayed={glyphIntroPlayed} />
+        <div className="token-figure">
+          <GlyphDecomposition char={char} introPlayed={glyphIntroPlayed} />
+          {parts && <p className="token-parts">
+            <span className="first-part"><AnnotatedText text={parts[0]} /></span> + <span className="second-part"><AnnotatedText text={parts[1]} /></span>
+          </p>}
+        </div>
         <div>
           <h2>{detail[0]}</h2>
           <p className="token-meaning"><AnnotatedText text={detail[2]} /></p>
           <p className="source-ref">{detail[1]} · {row}행 {position}번째 글자</p>
         </div>
       </header>
-      {parts && <p className="token-parts">
-        <span className="first-part"><AnnotatedText text={parts[0]} /></span> + <span className="second-part"><AnnotatedText text={parts[1]} /></span>
-      </p>}
       {note && <p className="glyph-note"><AnnotatedText text={note} /></p>}
       {family && variant && <RadicalSimulator family={family} variant={variant} choose={choose} />}
     </HanjaNotes>
