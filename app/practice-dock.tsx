@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { exercise, rows } from "../lib/practice";
 import { advanceReviews, grade, resetReviewSchedule, type LearningEvent } from "../lib/review-store";
 
@@ -58,6 +58,22 @@ export function InlineReview({ card }: { card: LearningEvent }) {
   </aside>;
 }
 
+function ScheduleBranch({ label, action, children, startOpen = false }: {
+  label: string; action: ReactNode; children: ReactNode; startOpen?: boolean;
+}) {
+  const [open, setOpen] = useState(startOpen);
+  const id = useId();
+  return <>
+    <div className="schedule-heading">
+      <button className="branch-toggle" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
+        <span aria-hidden="true">{open ? "▾" : "▸"}</span> {label}
+      </button>
+      {action}
+    </div>
+    <div id={id} hidden={!open}>{children}</div>
+  </>;
+}
+
 export function PracticeDock({ cards, onReview }: { cards: LearningEvent[]; onReview: (cards: LearningEvent[], now: number) => void }) {
   const [error, setError] = useState("");
   const dialog = useRef<HTMLDialogElement>(null);
@@ -88,17 +104,13 @@ export function PracticeDock({ cards, onReview }: { cards: LearningEvent[]; onRe
         if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.current?.close();
       }}>
 
-        <h2>복습 일정</h2>
-        {!cards.length ? <p>아직 복습할 대상이 없습니다. 원문에서 글자 풀이를 열면 해당 글자가 여기에 등록됩니다.</p> : <>
-          <div className="schedule-heading">
-            <h3>제1장 · {ordered.length}개</h3>
-            <button onClick={() => reviewNow(ordered)}>장 전체 복습하기</button>
-          </div>
+        <p className="schedule-intro">글자 풀이를 처음 열면 그 위치의 글자가 등록되고, 첫 복습은 24시간 뒤로 잡혀요. 같은 글자를 다시 열어도 일정은 그대로예요. 복습할 때 정답을 확인하고 스스로 평가하면 다음 회차와 날짜가 정해져요.</p>
+        {!cards.length ? <p>아직 등록된 글자가 없어요.</p> : <>
+          <ScheduleBranch label={`제1장 · ${ordered.length}개`} startOpen
+            action={<button onClick={() => reviewNow(ordered)}>장 전체 복습하기</button>}>
           {Array.from(byLine, ([line, items]) => <div className="schedule-line" key={line}>
-            <div className="schedule-heading">
-              <h4>{line}행 · {items.length}개</h4>
-              <button aria-label={`${line}행 전체 복습하기`} onClick={() => reviewNow(items)}>행 전체 복습하기</button>
-            </div>
+            <ScheduleBranch label={`${line}행 · ${items.length}개`}
+              action={<button aria-label={`${line}행 전체 복습하기`} onClick={() => reviewNow(items)}>행 전체 복습하기</button>}>
             <table className="schedule-list" aria-label={`${line}행 글자별 복습 일정`}>
               <thead><tr><th scope="col">글자 · 위치</th><th scope="col">다음 회차</th><th scope="col">다음 복습</th></tr></thead>
               <tbody>{items.map(item => {
@@ -112,7 +124,9 @@ export function PracticeDock({ cards, onReview }: { cards: LearningEvent[]; onRe
                 </tr>;
               })}</tbody>
             </table>
+            </ScheduleBranch>
           </div>)}
+          </ScheduleBranch>
           <button onClick={reset}>복습 일정 초기화</button>
         </>}
       {error && <p role="alert">{error}</p>}

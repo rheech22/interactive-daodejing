@@ -75,7 +75,8 @@ button:focus-visible { outline: 2px solid #743a2c; outline-offset: 1px; }
 .practice dialog > button { margin: 8px 12px 0 0; }
 .practice-answer { margin: 8px 0 4px; }
 .schedule-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-.schedule-heading h3, .schedule-heading h4 { font-weight: 650; }
+.schedule-intro { margin-bottom: 16px; line-height: 1.6; }
+.schedule-heading .branch-toggle { font-size: 16px; font-weight: 650; text-decoration: none; color: inherit; }
 .schedule-heading button { font-size: 14px; }
 .schedule-line { margin: 12px 0 16px; padding-inline-start: 12px; border-inline-start: 2px solid #d5d3c5; }
 .schedule-list { margin: 12px 0; width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
