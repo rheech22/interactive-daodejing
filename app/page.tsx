@@ -143,7 +143,9 @@ function TokenExplanation({ char, detail, id, glyphIntroPlayed }: {
   const [row, position] = id.split("-");
   const texts = [detail[2], ...(parts ?? []), note ?? "", family?.phonetic ?? "", variant?.meaning ?? ""];
   return <>
-    <HanjaNotes excluded={char} texts={texts}>
+    <HanjaNotes excluded={char} texts={texts} source={
+      <a href={`https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=${encodeURIComponent(char)}`}>*{char} 자형 자료</a>
+    }>
       <header className="token-heading">
         <div className="token-figure">
           <GlyphDecomposition char={char} introPlayed={glyphIntroPlayed} />
@@ -160,6 +162,5 @@ function TokenExplanation({ char, detail, id, glyphIntroPlayed }: {
       {note && <p className="glyph-note"><AnnotatedText text={note} /></p>}
       {family && variant && <RadicalSimulator family={family} variant={variant} choose={choose} />}
     </HanjaNotes>
-    <p className="commentary-links"><a href={`https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=${encodeURIComponent(char)}`}>{char} 자형 자료</a></p>
   </>;
 }

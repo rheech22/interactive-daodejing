@@ -15,9 +15,12 @@
 .token-figure { text-align: center; }
 .token-parts { font-size: 14px; line-height: 1.4; }
 .glyph-note { margin-top: 12px; }
-#token-popup .commentary-links { margin-top: 6px; text-align: right; }
+.token-footnotes { margin-top: 16px; font-size: 13px; line-height: 1.7; color: #62594c; }
+.token-footnotes li { display: inline-block; margin-inline-end: .8em; counter-increment: note; }
+.token-footnotes li::before { content: counter(note) ". "; }
+.token-footnotes a { display: inline-block; text-decoration: underline; }
 #token-popup section { border: 0; padding-bottom: 0; }
-#token-popup .hanja-notes { font-size: 14px; }
+#token-popup .hanja-notes { display: inline; padding: 0; counter-reset: note; }
 .chapter { margin-top: 0; text-align: center; color: #824537; font-size: clamp(26px, 4vw, 36px); font-weight: 650; }
 h1 { font-family: serif; font-size: clamp(40px,6vw,64px); line-height: 1.35; margin-top: 12px; }
 h1 small { font-size: .4em; color: #686b60; }
@@ -99,7 +102,6 @@ button:focus-visible { outline: 2px solid #743a2c; outline-offset: 1px; }
 #token-popup { width: min(28rem, calc(100vw - 24px)); padding: 18px 22px 14px; }
 #token-popup .token-heading { padding-right: 15px; }
 #token-popup > section { margin-top: 12px; padding: 0; }
-#token-popup > section[aria-label="한자 주석"] > h2 { display: none; }
 #token-popup > section > h2 { font-weight: 700; color: #594c38; }
 .verse-reading + p { margin-top: 10px; }
 .verse-reading { font: 24px/1.2 serif; }

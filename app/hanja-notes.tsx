@@ -3,15 +3,16 @@ import { readings } from "../lib/hanja-gloss";
 
 const Notes = createContext<string[]>([]);
 
-export function HanjaNotes({ excluded, texts, children }: { excluded: string; texts: string[]; children: ReactNode }) {
+export function HanjaNotes({ excluded, texts, children, source }: { excluded: string; texts: string[]; children: ReactNode; source?: ReactNode }) {
   const chars = [...new Set(Array.from(texts.join("")))].filter(char => !excluded.includes(char) && readings[char]);
+  const list = chars.length > 0 && <ol className="hanja-notes" aria-label="한자 주석">{chars.map((char, i) =>
+    <li key={char} id={`hanja-note-${i + 1}`}>{char} · {readings[char]}</li>
+  )}</ol>;
   return <Notes.Provider value={chars}>
     {children}
-    {chars.length > 0 && <section aria-label="한자 주석">
+    {source ? <footer className="token-footnotes">{list}{source}</footer> : list && <section aria-label="한자 주석">
       <h2>한자 주석</h2>
-      <ol className="hanja-notes">{chars.map((char, i) =>
-        <li key={char} id={`hanja-note-${i + 1}`}>{char} · {readings[char]}</li>
-      )}</ol>
+      {list}
     </section>}
   </Notes.Provider>;
 }
