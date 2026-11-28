@@ -33,17 +33,13 @@ button:focus-visible { outline: 2px solid #743a2c; outline-offset: 1px; }
 #token-popup tr[data-selected=true] { background: #e6dbcc; }
 .simulator { margin-top: 16px; }
 .simulator h2, .simulator legend { font-weight: 650; }
-.simulator svg { display: block; width: min(100%, 320px); background: #faf8f1; margin: 10px 0; }
-.simulator path { transition: transform .25s ease-out; }
+.glyph-replay { display: block; width: min(100%, 320px); margin: 10px 0; background: #faf8f1; }
+.glyph-replay svg { display: block; width: 100%; }
 .first-part { fill: #873c2c; }
 .second-part { fill: #384d48; }
-.simulator svg[data-separated=true] .first-part { transform: translateX(-475px); }
-.simulator svg[data-separated=true] .second-part { transform: translateX(475px); }
-.simulator button, .simulator label { border: 1px solid #aca896; border-radius: 4px; padding: 5px 9px; }
-.simulator button[aria-pressed=true] { background: #414d40; color: white; }
+.simulator label { border: 1px solid #aca896; border-radius: 4px; padding: 5px 9px; }
 .simulator fieldset { margin: 12px 0; }
 .simulator label { display: inline-flex; align-items: center; gap: 5px; margin: 4px 5px 0 0; cursor: pointer; }
-@media (prefers-reduced-motion: reduce) { .simulator path { transition: none; } }
 .practice { border-top: 2px solid #777d69; margin-top: 24px; padding: 20px 0; }
 .practice h2 { font-weight: 650; margin-bottom: 8px; }
 .practice button, .keyboard-help summary { cursor: pointer; border: 1px solid #a29e8e; border-radius: 4px; padding: 6px 12px; margin: 8px 6px 0 0; }

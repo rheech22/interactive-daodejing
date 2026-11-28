@@ -5,7 +5,7 @@ import { ReaderKeys } from "./reader-keys";
 import { CommentaryComparison } from "./commentary-comparison";
 import { readings } from "../data/commentaries";
 import { PracticeDock } from "./practice-dock";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { TokenPopup } from "./token-popup";
 import corpus from "../data/chapter-one.json";
 
@@ -19,6 +19,7 @@ const overrides: Record<string, string[]> = corpus.overrides;
 
 export default function Reader() {
   const [selected, select] = useState<string | null>(null);
+  const glyphIntroPlayed = useRef(false);
   const [storageError, setStorageError] = useState(false);
   function openToken(id: string | null) {
     select(id);
@@ -65,7 +66,7 @@ export default function Reader() {
             <section aria-labelledby="glyph-heading">
               <h2 id="glyph-heading">문자·어원</h2>
               <p>{glyphNotes[active.char]}</p>
-              <GlyphDecomposition char={active.char} />
+              <GlyphDecomposition char={active.char} introPlayed={glyphIntroPlayed} />
               {radicalFamilies[active.char] && <RadicalSimulator family={radicalFamilies[active.char]} />}
               <p className="commentary-links"><a href={`https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=${encodeURIComponent(active.char)}`}>漢語多功能字庫 · {active.char} 자형 자료</a></p>
             </section>
