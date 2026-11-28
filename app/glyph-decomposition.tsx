@@ -1,4 +1,3 @@
-import { AnnotatedText } from "./hanja-notes";
 import { useEffect, useRef, type RefObject } from "react";
 import diagrams from "../public/glyphs/chapter-one.json";
 
@@ -39,11 +38,9 @@ export function GlyphDecomposition({ char, introPlayed }: { char: string; introP
     observer.observe(element);
     return () => observer.disconnect();
   }, [char, introPlayed]);
-  if (!parts) return null;
+  if (!parts) return <span className="plain-glyph">{char}</span>;
 
-  return <section className="simulator" aria-label="자형 분해기">
-    <h2>자형 분해기</h2>
-    <button type="button" className="glyph-replay" aria-label={`${char} 자형 분해 다시 보기`}
+  return <button type="button" className="glyph-replay" aria-label={`${char} 자형 분해 다시 보기`}
       onClick={() => { introPlayed.current = true; if (svg.current) play(svg.current); }}>
       <svg ref={svg} viewBox="-550 -50 2124 1124" aria-hidden="true">
       <g transform="translate(0 900) scale(1 -1)">
@@ -51,7 +48,5 @@ export function GlyphDecomposition({ char, introPlayed }: { char: string; introP
           <path key={index} d={path} className={index === 0 ? "first-part" : "second-part"} />)}
       </g>
       </svg>
-    </button>
-    <p><AnnotatedText text={parts.labels.join(" + ")} /></p>
-  </section>;
+    </button>;
 }

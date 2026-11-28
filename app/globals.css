@@ -8,7 +8,13 @@
 .page-margin.next { grid-area: 1 / 3; }
 .page-margin:focus-visible { background: #e9e5d9; outline-offset: -2px; }
 @media (hover: hover) { .page-margin:hover { background: #e9e5d9; } }
-#token-popup div { display: flex; align-items: center; gap: .65rem; }
+.token-heading { display: grid; grid-template-columns: min(34%, 150px) 1fr; align-items: center; gap: 12px; }
+.token-heading h2 { font-size: 20px; font-weight: 650; }
+.token-meaning { margin: 6px 0; line-height: 1.6; }
+.plain-glyph { text-align: center; color: #873c2c; font: 64px/1.3 serif; }
+.token-parts, .glyph-note, #token-popup .commentary-links { margin-top: 16px; }
+#token-popup section { border: 0; padding-bottom: 0; }
+#token-popup .hanja-notes { font-size: 14px; }
 .chapter { margin-top: 0; text-align: center; color: #824537; font-size: clamp(26px, 4vw, 36px); font-weight: 650; }
 h1 { font-family: serif; font-size: clamp(40px,6vw,64px); line-height: 1.35; margin-top: 12px; }
 h1 small { font-size: .4em; color: #686b60; }
@@ -30,9 +36,6 @@ button { cursor: pointer; }
 .verse .number:focus-visible { outline: none; }
 button:focus-visible { outline: 2px solid #743a2c; outline-offset: 1px; }
 .punct { color: #89897c; }
-#token-popup b { color: #843e32; font: 32px serif; }
-#token-popup em { font-size: 13px; font-style: normal; }
-#token-popup p { margin-top: 6px; }
 .close { position: absolute; right: 10px; top: 10px; padding: 5px; }
 .reader-popup .close:focus-visible { outline: none; color: #813626; }
 .reader-popup .close:focus-visible svg { stroke-width: 3; }
@@ -44,10 +47,10 @@ button:focus-visible { outline: 2px solid #743a2c; outline-offset: 1px; }
 .verse-translation th, .verse-translation td:nth-child(2) { white-space: nowrap; }
 .simulator { margin-top: 16px; }
 .simulator h2, .simulator legend { font-weight: 650; }
-.glyph-replay { display: block; width: min(100%, 320px); margin: 10px 0; background: #faf8f1; }
+.glyph-replay { display: block; width: 100%; }
 .glyph-replay svg { display: block; width: 100%; }
-.first-part { fill: #873c2c; }
-.second-part { fill: #384d48; }
+.first-part { fill: #873c2c; color: #873c2c; }
+.second-part { fill: #384d48; color: #384d48; }
 .simulator label { border: 1px solid #aca896; border-radius: 4px; padding: 5px 9px; }
 .simulator fieldset { margin: 12px 0; }
 .simulator label { display: inline-flex; align-items: center; gap: 5px; margin: 4px 5px 0 0; cursor: pointer; }

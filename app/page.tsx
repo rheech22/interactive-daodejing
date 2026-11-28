@@ -138,20 +138,26 @@ function TokenExplanation({ char, detail, id, glyphIntroPlayed }: {
 }) {
   const family = radicalFamilies[char];
   const [variant, choose] = useState(family?.variants[0]);
-  const texts = [detail[2], glyphNotes[char], ...(glyphParts[char]?.labels ?? []), family?.phonetic ?? "", variant?.meaning ?? ""];
-  return <HanjaNotes excluded={char} texts={texts}>
-<div><b>{char}</b><strong>{detail[0]}</strong><em>{detail[1]}</em></div><p className="source-ref">{id.split("-")[0]}행 {id.split("-")[1]}번째 글자</p>
-            <section aria-labelledby="grammar-heading">
-              <h2 id="grammar-heading">문법</h2>
-              <p><AnnotatedText text={detail[2]} /></p>
-
-            </section>
-            <section aria-labelledby="glyph-heading">
-              <h2 id="glyph-heading">문자·어원</h2>
-              <p><AnnotatedText text={glyphNotes[char]} /></p>
-              <GlyphDecomposition char={char} introPlayed={glyphIntroPlayed} />
-              {family && variant && <RadicalSimulator family={family} variant={variant} choose={choose} />}
-              <p className="commentary-links"><a href={`https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=${encodeURIComponent(char)}`}>漢語多功能字庫 · {char} 자형 자료</a></p>
-            </section>
-  </HanjaNotes>;
+  const parts = glyphParts[char]?.labels;
+  const note = glyphNotes[char];
+  const [row, position] = id.split("-");
+  const texts = [detail[2], ...(parts ?? []), note ?? "", family?.phonetic ?? "", variant?.meaning ?? ""];
+  return <>
+    <HanjaNotes excluded={char} texts={texts}>
+      <header className="token-heading">
+        <GlyphDecomposition char={char} introPlayed={glyphIntroPlayed} />
+        <div>
+          <h2>{detail[0]}</h2>
+          <p className="token-meaning"><AnnotatedText text={detail[2]} /></p>
+          <p className="source-ref">{detail[1]} · {row}행 {position}번째 글자</p>
+        </div>
+      </header>
+      {parts && <p className="token-parts">
+        <span className="first-part"><AnnotatedText text={parts[0]} /></span> + <span className="second-part"><AnnotatedText text={parts[1]} /></span>
+      </p>}
+      {note && <p className="glyph-note"><AnnotatedText text={note} /></p>}
+      {family && variant && <RadicalSimulator family={family} variant={variant} choose={choose} />}
+    </HanjaNotes>
+    <p className="commentary-links"><a href={`https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=${encodeURIComponent(char)}`}>{char} 자형 자료</a></p>
+  </>;
 }
