@@ -37,14 +37,6 @@ export default function Reader() {
       <p className="intro">글자를 선택하면 훈음과 이 구절에서의 쓰임을 볼 수 있습니다.</p>
       <p className="chapter-guide">첫 두 행은 같은 짜임입니다. 먼저 도를 말로 설명하는 일을, 이어 사물에 이름을 붙이는 일을 묻습니다. 뒤의 네 행에서는 이름이 생기기 전과 후, 욕심이 있을 때와 없을 때에 무엇이 보이는지 따라가 보세요.</p>
       <ReaderKeys selected={selected} openToken={openToken} changeLens={index => setLens(lenses[index])} />
-      <fieldset className="lenses">
-        <legend>읽기 렌즈</legend>
-        {lenses.map(option => <label key={option}>
-          <input type="radio" name="lens" checked={lens === option} onChange={() => setLens(option)} />
-          <span>{option}</span>
-        </label>)}
-      </fieldset>
-      {lens === "문자·어원" && <p className="sim-hint">3행의 始 또는 4·6행의 妙를 선택하면 부수를 교체할 수 있습니다.</p>}
       {corpus.lines.map((line, row) => {
         let position = 0;
         const tokens = Array.from(line, char => {
@@ -63,6 +55,14 @@ export default function Reader() {
             <p>{readings[row].translation}</p>
           </details>
           {active?.detail && active.id && <TokenPopup key={active.id} tokenId={active.id} close={() => select(null)}><div><b>{active.char}</b><strong>{active.detail[0]}</strong><em>{active.detail[1]}</em></div><p className="source-ref">{row + 1}행 {active.id?.split("-")[1]}번째 글자 · {lens} 렌즈</p>
+            <fieldset className="lenses">
+              <legend>읽기 렌즈 · ← → 또는 h l</legend>
+              {lenses.map(option => <label key={option}>
+                <input type="radio" name="lens" checked={lens === option} onChange={() => setLens(option)} />
+                <span>{option}</span>
+              </label>)}
+            </fieldset>
+            {lens === "문자·어원" && <p className="sim-hint">3행의 始 또는 4·6행의 妙를 선택하면 부수를 교체할 수 있습니다.</p>}
             <p>{lens === "문법" ? active.detail[2] : lens === "철학" ? philosophy[row] : glyphNotes[active.char]}</p>
             {lens === "철학" && <MeaningSpectrum key={row} row={row} />}
             {lens === "문법" && <p className="commentary-links">이 행의 고전 주석 · {editions.map(edition =>

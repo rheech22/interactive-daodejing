@@ -34,7 +34,21 @@ export function ReaderKeys({ selected, openToken, changeLens }: ReaderKeysProps)
         if (button) { event.preventDefault(); if (!event.repeat) button.click(); }
         return;
       }
-      if (target.closest("#token-popup") && !["1", "2", "3", "d", "[", "]"].includes(key)) return;
+      const popup = target.closest("#token-popup");
+      if (popup && ["ArrowLeft", "ArrowRight", "h", "l"].includes(key)) {
+        if (target.matches('input[type="range"]')) return;
+        const group = target.matches('input[name="radical"]') ? "radical" : "lens";
+        const options = Array.from(popup.querySelectorAll<HTMLInputElement>(`input[name="${group}"]`));
+        const current = options.findIndex(option => option.checked);
+        if (current < 0) return;
+        const direction = key === "ArrowLeft" || key === "h" ? -1 : 1;
+        const next = options[(current + direction + options.length) % options.length];
+        event.preventDefault();
+        next.focus();
+        next.click();
+        return;
+      }
+      if (popup && !["1", "2", "3", "d", "[", "]"].includes(key)) return;
       const focusToken = target.closest<HTMLButtonElement>(".verse button");
       const cursor = focusToken?.id.replace("token-", "") || selected;
       const [line, position] = (cursor || "1-1").split("-").map(Number);
@@ -89,6 +103,7 @@ export function ReaderKeys({ selected, openToken, changeLens }: ReaderKeysProps)
       <dt>0 / $ · g / G</dt><dd>행의 처음·끝 / 장의 처음·끝</dd>
       <dt>Enter · Esc</dt><dd>글자 풀이 열기·닫기 / 풀이 또는 복습 닫기</dd>
       <dt>t</dt><dd>현재 행의 우리말 풀이 열기·닫기</dd>
+      <dt>← / → · h / l</dt><dd>글자 풀이 안에서 이전·다음 읽기 렌즈</dd>
       <dt>1 / 2 / 3</dt><dd>철학 / 문법 / 문자·어원 렌즈</dd>
       <dt>s · ← / →</dt><dd>철학 렌즈의 주석 비교로 이동 · 해석 전환 (h / l도 가능)</dd>
       <dt>d · [ / ]</dt><dd>자형 분해·결합 / 이전·다음 부수</dd>
