@@ -28,6 +28,8 @@ button:focus-visible { outline: 2px solid #743a2c; outline-offset: 1px; }
 #token-popup em { font-size: 13px; font-style: normal; }
 #token-popup p { margin-top: 6px; }
 .close { position: absolute; right: 10px; top: 10px; padding: 5px; }
+.reader-popup .close:focus-visible { outline: none; color: #813626; }
+.reader-popup .close:focus-visible svg { stroke-width: 3; }
 .source-ref { font-size: 13px; color: #62594c; }
 .verse button[data-contrast] { text-decoration: underline dotted; text-underline-offset: 5px; }
 .verse-translation table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 18px; }
