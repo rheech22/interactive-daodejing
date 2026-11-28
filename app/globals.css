@@ -74,11 +74,15 @@ button:focus-visible { outline: 2px solid #743a2c; outline-offset: 1px; }
 .practice button { color: #754331; text-decoration: underline; text-underline-offset: .22em; white-space: nowrap; }
 .practice dialog > button { margin: 8px 12px 0 0; }
 .practice-answer { margin: 8px 0 4px; }
-.schedule-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-.schedule-intro { margin-bottom: 16px; line-height: 1.6; }
-.schedule-heading .branch-toggle { font-size: 16px; font-weight: 650; text-decoration: none; color: inherit; }
+.schedule-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.schedule-intro { list-style: disc; padding-inline-start: 1.3em; margin-bottom: 18px; font-size: 14px; line-height: 1.7; }
+.branch-chevron { transition: transform 150ms ease; }
+.branch-toggle[aria-expanded="true"] .branch-chevron { transform: rotate(90deg); }
+@media (prefers-reduced-motion: reduce) { .branch-chevron { transition: none; } }
+.schedule-heading .branch-toggle:hover, .schedule-heading .branch-toggle:focus-visible { background: #eeeae0; }
+.schedule-heading .branch-toggle { display: flex; align-items: center; gap: 7px; flex: 1; min-height: 36px; padding: 4px 6px; border-radius: 5px; font-size: 15px; font-weight: 650; text-decoration: none; color: inherit; }
 .schedule-heading button { font-size: 14px; }
-.schedule-line { margin: 12px 0 16px; padding-inline-start: 12px; border-inline-start: 2px solid #d5d3c5; }
+.schedule-line { margin: 2px 0 2px 13px; padding-inline-start: 10px; border-inline-start: 1px solid #d5d3c5; }
 .schedule-list { margin: 12px 0; width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
 .schedule-list th, .schedule-list td { border-bottom: 1px solid #d5d3c5; padding: 8px 4px; }
 .schedule-list small { display: block; font-weight: 400; }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { ChevronRight, Folder, FolderOpen } from "lucide-react";
 import { exercise, rows } from "../lib/practice";
 import { advanceReviews, grade, resetReviewSchedule, type LearningEvent } from "../lib/review-store";
 
@@ -63,10 +64,12 @@ function ScheduleBranch({ label, action, children, startOpen = false }: {
 }) {
   const [open, setOpen] = useState(startOpen);
   const id = useId();
+  const FolderIcon = open ? FolderOpen : Folder;
   return <>
     <div className="schedule-heading">
       <button className="branch-toggle" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
-        <span aria-hidden="true">{open ? "▾" : "▸"}</span> {label}
+        <ChevronRight className="branch-chevron" size={15} aria-hidden="true" />
+        <FolderIcon size={16} aria-hidden="true" /> {label}
       </button>
       {action}
     </div>
@@ -104,7 +107,12 @@ export function PracticeDock({ cards, onReview }: { cards: LearningEvent[]; onRe
         if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.current?.close();
       }}>
 
-        <p className="schedule-intro">글자 풀이를 처음 열면 그 위치의 글자가 등록되고, 첫 복습은 24시간 뒤로 잡혀요. 같은 글자를 다시 열어도 일정은 그대로예요. 복습할 때 정답을 확인하고 스스로 평가하면 다음 회차와 날짜가 정해져요.</p>
+        <ul className="schedule-intro">
+          <li>풀이를 처음 연 글자가 위치별로 등록돼요.</li>
+          <li>첫 복습은 24시간 뒤예요.</li>
+          <li>풀이를 다시 열어도 일정은 그대로예요.</li>
+          <li>정답을 보고 평가하면 다음 복습일이 정해져요.</li>
+        </ul>
         {!cards.length ? <p>아직 등록된 글자가 없어요.</p> : <>
           <ScheduleBranch label={`제1장 · ${ordered.length}개`} startOpen
             action={<button onClick={() => reviewNow(ordered)}>장 전체 복습하기</button>}>
