@@ -1,8 +1,10 @@
 import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { X } from "lucide-react";
 
-export function TokenPopup({ tokenId, close, children }: {
-  tokenId: string;
+export function ReaderPopup({ triggerId, label, id, close, children }: {
+  triggerId: string;
+  label: string;
+  id: string;
   close: () => void;
   children: ReactNode;
 }) {
@@ -15,11 +17,11 @@ export function TokenPopup({ tokenId, close, children }: {
 
   function dismiss() {
     ref.current?.close();
-    document.getElementById("token-" + tokenId)?.focus({ preventScroll: true });
+    document.getElementById(triggerId)?.focus({ preventScroll: true });
     close();
   }
 
-  return <dialog ref={ref} id="token-popup" aria-label="글자 풀이"
+  return <dialog ref={ref} id={id} className="reader-popup" aria-label={label}
     onCancel={event => { event.preventDefault(); dismiss(); }}
     onClick={event => {
       if (event.target !== event.currentTarget) return;

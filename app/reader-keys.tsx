@@ -22,6 +22,11 @@ export function ReaderKeys({ selected, openToken }: ReaderKeysProps) {
         if (button) { event.preventDefault(); if (!event.repeat) button.click(); }
         return;
       }
+      const rowPopup = target.closest("#row-popup");
+      if (rowPopup) {
+        if (key === "t" && !event.repeat) rowPopup.querySelector<HTMLButtonElement>(".close")?.click();
+        return;
+      }
       const popup = target.closest("#token-popup");
       if (popup && target.matches('input[name="radical"]') && ["ArrowLeft", "ArrowRight", "h", "l"].includes(key)) {
         const options = Array.from(popup.querySelectorAll<HTMLInputElement>('input[name="radical"]'));
@@ -35,8 +40,9 @@ export function ReaderKeys({ selected, openToken }: ReaderKeysProps) {
         return;
       }
       if (popup && !["d", "[", "]"].includes(key)) return;
-      const focusToken = target.closest<HTMLButtonElement>(".verse button");
-      const cursor = focusToken?.id.replace("token-", "") || selected;
+      const focusToken = target.closest<HTMLButtonElement>(".verse button[id^=token-]");
+      const cursor = focusToken?.id.replace("token-", "") || selected ||
+        (target.matches(".number") ? target.id.replace("row-", "") + "-1" : null);
       const [line, position] = (cursor || "1-1").split("-").map(Number);
       const token = (id: string) => document.getElementById("token-" + id);
       if (["h","j","k","l","g","G","0","$"].includes(key)) {
@@ -65,8 +71,7 @@ export function ReaderKeys({ selected, openToken }: ReaderKeysProps) {
         if (current >= 0) options[(current + (key === "]" ? 1 : -1) + options.length) % options.length].click();
       } else if (key === "t") {
         const row = target.closest<HTMLElement>("[data-verse-row]")?.dataset.verseRow ?? line;
-        const translation = document.querySelector<HTMLDetailsElement>(`#translation-${row}`);
-        if (translation && !event.repeat) translation.open = !translation.open;
+        if (!event.repeat) document.getElementById(`row-${row}`)?.click();
       } else if (key === "r") {
         document.querySelector<HTMLButtonElement>("#start-practice")?.click();
       } else if (key === "?") {

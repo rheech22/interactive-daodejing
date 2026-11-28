@@ -13,8 +13,8 @@ h1 small { font-size: .4em; color: #686b60; }
 .intro { margin: 12px 0 30px; color: #575b51; }
 section { border-top: 1px solid #d5d3c5; padding: 15px 0; }
 .verse { display: flex; align-items: baseline; gap: clamp(8px,2vw,24px); }
-.number { font: 600 clamp(18px, 2vw, 24px)/1.2 monospace; color: #686b60; flex: none; }
-.verse button, .punct { font: clamp(24px,3.7vw,40px)/1.55 serif; }
+.verse .number { min-width: 32px; min-height: 32px; text-decoration: underline; text-underline-offset: 4px; font: 600 clamp(18px, 2vw, 24px)/1.2 monospace; color: #686b60; flex: none; }
+.verse button:not(.number), .punct { font: clamp(24px,3.7vw,40px)/1.55 serif; }
 button { cursor: pointer; }
 .verse button:hover { background: #e7e7d9; }
 .verse button[aria-expanded=true] { color: #833828; background: #eee0d4; }
@@ -56,12 +56,12 @@ button:focus-visible { outline: 2px solid #743a2c; outline-offset: 1px; }
 .commentaries a, .commentary-links a { text-decoration: underline; font-size: 13px; }
 .commentary-links a + a { margin-left: 8px; }
 .chapter-guide { max-width: 62ch; margin-bottom: 16px; line-height: 1.7; }
-.verse-translation { margin: 6px 0 0; line-height: 1.7; }
-.verse-translation summary { width: fit-content; cursor: pointer; font-size: 13px; color: #62594c; }
-#token-popup { position: fixed; inset: 0; width: min(36rem, calc(100vw - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 24px 42px 24px 22px; color: inherit; overflow: auto; overscroll-behavior: contain; border: 1px solid #bcb8a8; border-left: 3px solid #924c39; border-radius: 6px; background: #faf8f0; box-shadow: 0 8px 28px #35372c30; }
+.verse-translation { margin: 0; line-height: 1.7; }
+.reader-popup { position: fixed; inset: 0; width: min(36rem, calc(100vw - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 24px 42px 24px 22px; color: inherit; overflow: auto; overscroll-behavior: contain; border: 1px solid #bcb8a8; border-left: 3px solid #924c39; border-radius: 6px; background: #faf8f0; box-shadow: 0 8px 28px #35372c30; }
 #token-popup:focus-visible { outline: 2px solid #743a2c; outline-offset: 1px; }
 
-#token-popup::backdrop { background: #26292277; }
+.reader-popup::backdrop { background: #26292277; }
 #token-popup > section { margin-top: 16px; }
 #token-popup > section > h2 { font-weight: 700; color: #594c38; }
 .verse-translation > h2 { margin-top: 12px; font-weight: 650; }
+.verse-translation blockquote { font: 24px/1.6 serif; margin-top: 8px; }
