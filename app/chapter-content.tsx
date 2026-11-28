@@ -8,7 +8,7 @@ import { ReaderKeys } from "./reader-keys";
 import { CommentaryComparison } from "./commentary-comparison";
 import { readings } from "../data/commentaries";
 import { InlineReview, PracticeDock } from "./practice-dock";
-import { useEffect, useLayoutEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState, type CSSProperties } from "react";
 import { ReaderPopup } from "./reader-popup";
 import corpus from "../data/chapter-one.json";
 
@@ -51,6 +51,7 @@ export default function ChapterContent() {
       <ThemePicker />
       </div>
       <ReaderKeys selected={selected} openItem={openItem} />
+      <div className="chapter-rows" style={{ "--row-count": corpus.lines.length } as CSSProperties}>
       {corpus.lines.map((line, row) => {
         let position = 0;
         const tokens = Array.from(line, char => {
@@ -116,6 +117,7 @@ export default function ChapterContent() {
           {due && <InlineReview key={due.id + "/" + due.round} card={due} />}
         </section>;
       })}
+      </div>
       {storageError && <p role="alert">이 글자를 복습 큐에 저장하지 못했습니다.</p>}
       {queueError && <p role="alert">복습 일정을 불러오지 못했습니다.</p>}
   </>;
