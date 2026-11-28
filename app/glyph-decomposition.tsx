@@ -1,3 +1,4 @@
+import { glossHanja } from "../lib/hanja-gloss";
 import { useEffect, useRef, type RefObject } from "react";
 import diagrams from "../public/glyphs/chapter-one.json";
 
@@ -51,6 +52,6 @@ export function GlyphDecomposition({ char, introPlayed }: { char: string; introP
       </g>
       </svg>
     </button>
-    <p>{parts.labels.join(" + ")}</p>
+    <p>{glossHanja(parts.labels.join(" + "))}</p>
   </section>;
 }

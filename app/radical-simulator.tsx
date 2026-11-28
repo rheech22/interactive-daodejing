@@ -1,3 +1,4 @@
+import { glossHanja } from "../lib/hanja-gloss";
 import { useState } from "react";
 import type { PhoneticFamily } from "../data/radical-families";
 
@@ -15,6 +16,6 @@ export function RadicalSimulator({ family }: { family: PhoneticFamily }) {
         {option.radical} {option.radicalName}
       </label>)}
     </fieldset>
-    <p className="variant-result" aria-live="polite"><strong>{variant.char} · {variant.reading}</strong> {variant.meaning}</p>
+    <p className="variant-result" aria-live="polite"><strong>{variant.char} · {variant.reading}</strong> {glossHanja(variant.meaning)}</p>
   </section>;
 }

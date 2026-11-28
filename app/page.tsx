@@ -1,5 +1,6 @@
 "use client";
 
+import { glossHanja } from "../lib/hanja-gloss";
 import { encounter, liveQuery, queue, type LearningEvent } from "../lib/review-store";
 import { ReaderKeys } from "./reader-keys";
 import { CommentaryComparison } from "./commentary-comparison";
@@ -111,12 +112,12 @@ function ChapterContent() {
           {active?.detail && active.id && <ReaderPopup key={active.id} id="token-popup" label="글자 풀이" triggerId={`token-${active.id}`} close={() => select(null)}><div><b>{active.char}</b><strong>{active.detail[0]}</strong><em>{active.detail[1]}</em></div><p className="source-ref">{row + 1}행 {active.id?.split("-")[1]}번째 글자</p>
             <section aria-labelledby="grammar-heading">
               <h2 id="grammar-heading">문법</h2>
-              <p>{active.detail[2]}</p>
+              <p>{glossHanja(active.detail[2], active.char)}</p>
 
             </section>
             <section aria-labelledby="glyph-heading">
               <h2 id="glyph-heading">문자·어원</h2>
-              <p>{glyphNotes[active.char]}</p>
+              <p>{glossHanja(glyphNotes[active.char], active.char)}</p>
               <GlyphDecomposition char={active.char} introPlayed={glyphIntroPlayed} />
               {radicalFamilies[active.char] && <RadicalSimulator family={radicalFamilies[active.char]} />}
               <p className="commentary-links"><a href={`https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=${encodeURIComponent(active.char)}`}>漢語多功能字庫 · {active.char} 자형 자료</a></p>

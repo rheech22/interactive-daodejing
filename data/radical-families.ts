@@ -28,7 +28,7 @@ export const radicalFamilies: Record<string, PhoneticFamily> = {
     variants: [
       { char: "始", radical: "女", radicalName: "여자 녀", reading: "비로소 시", meaning: "처음이나 시작. 天地之始에서는 천지의 시작을 가리킵니다." },
       { char: "治", radical: "氵", radicalName: "물 수", reading: "다스릴 치", meaning: "물을 다스리거나 나라를 다스린다는 뜻으로 쓰입니다." },
-      { char: "胎", radical: "月", radicalName: "고기 육", reading: "아이 밸 태", meaning: "몸속에서 자라는 태아를 가리킵니다. 왼쪽 月은 肉의 변형입니다." },
+      { char: "胎", radical: "月", radicalName: "고기 육", reading: "아이 밸 태", meaning: "몸속에서 자라는 태아를 가리킵니다. 왼쪽 부품은 달 월과 모양이 같지만 여기서는 肉을 나타냅니다." },
     ],
   },
 };
