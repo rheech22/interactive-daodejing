@@ -33,11 +33,12 @@ export function ReaderKeys({ selected, openItem }: ReaderKeysProps) {
         }
         return;
       }
-      const dialog = document.querySelector(".practice dialog[open]");
-      if (dialog) {
+      if (document.querySelector(".practice dialog[open]")) return;
+      const review = target.closest(".inline-review");
+      if (review && [" ", "1", "2"].includes(key)) {
         const action = ({ " ": "reveal", "1": "again", "2": "good" } as Record<string,string>)[key];
         if (!action || (key === " " && target.matches("button"))) return;
-        const button = dialog.querySelector<HTMLButtonElement>(`[data-action="${action}"]`);
+        const button = review.querySelector<HTMLButtonElement>(`[data-action="${action}"]`);
         if (button) { event.preventDefault(); if (!event.repeat) button.click(); }
         return;
       }

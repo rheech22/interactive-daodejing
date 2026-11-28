@@ -57,7 +57,8 @@ button:focus-visible { outline: 2px solid #743a2c; outline-offset: 1px; }
 .schedule-list small { display: block; font-weight: 400; }
 .practice dialog { position: fixed; inset: 0; margin: auto; width: min(90vw, 480px); max-height: 85dvh; overflow: auto; padding: 24px; background: #faf8f1; color: inherit; border: 1px solid #a29e8e; }
 .practice dialog::backdrop { background: #26292277; }
-.practice blockquote { margin: 16px 0; font: 24px serif; }
+.inline-review { margin-top: 12px; padding: 12px 16px; background: #efece1; line-height: 1.6; }
+.inline-review > p:first-child { font-size: 13px; color: #62594c; }
 .keyboard-help { position: fixed; z-index: 2; right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); }
 .keyboard-help { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #a29e8e; border-radius: 50%; background: #fbfaf3; font: 600 23px/1 Georgia, serif; }
 #shortcut-help { width: min(30rem, calc(100vw - 32px)); padding: 24px; }

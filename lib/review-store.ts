@@ -35,9 +35,11 @@ async function append(event: LearningEvent) {
   try { await events.add({ key: event.id + "/" + event.round, iv, bytes }); }
   catch (error) { if (!(error instanceof Dexie.ConstraintError)) throw error; }
 }
+const firstInterval = intervals[0] * 86400000;
+
 export function encounter(id: string) {
   const now = Date.now();
-  return append({ id, at: now, round: 0, step: -1, due: now });
+  return append({ id, at: now, round: 0, step: 0, due: now + firstInterval });
 }
 export function grade(card: Pick<LearningEvent, "id" | "round" | "step">, recalled: boolean) {
   const step = recalled ? Math.min(card.step + 1, intervals.length - 1) : 0;
@@ -55,6 +57,11 @@ export async function queue() {
   for (const entry of entries) {
     const bytes = await crypto.subtle.decrypt({ name: "AES-GCM", iv: entry.iv }, key, entry.bytes);
     const event: LearningEvent = JSON.parse(new TextDecoder().decode(bytes));
+    // Older registrations were due immediately. Anchor their first review to the original reading.
+    if (event.round === 0 && event.due === event.at) {
+      event.due = event.at + firstInterval;
+      event.step = 0;
+    }
     if ((latest.get(event.id)?.round ?? -1) < event.round) latest.set(event.id, event);
   }
   return [...latest.values()].sort((a, b) => a.due - b.due);

@@ -1,11 +1,11 @@
 "use client";
 
-import { encounter } from "../lib/review-store";
+import { encounter, liveQuery, queue, type LearningEvent } from "../lib/review-store";
 import { ReaderKeys } from "./reader-keys";
 import { CommentaryComparison } from "./commentary-comparison";
 import { readings } from "../data/commentaries";
-import { PracticeDock } from "./practice-dock";
-import { useLayoutEffect, useRef, useState } from "react";
+import { InlineReview, PracticeDock } from "./practice-dock";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ReaderPopup } from "./reader-popup";
 import corpus from "../data/chapter-one.json";
 
@@ -30,13 +30,6 @@ export default function Reader() {
     window.scrollTo(0, 0);
   }, [view]);
 
-  const [selected, select] = useState<string | null>(null);
-  const glyphIntroPlayed = useRef(false);
-  const [storageError, setStorageError] = useState(false);
-  function openItem(id: string | null) {
-    select(id);
-    if (id && !id.endsWith("-0")) encounter(id).then(() => setStorageError(false)).catch(() => setStorageError(true));
-  }
   return <main className="book">
     {view === "chapter-one" && <button className="page-margin previous" aria-label="이전 페이지: 표지" onClick={() => setView("cover")} />}
     {view === "cover" ? <article key="cover" className="book-cover">
@@ -45,7 +38,32 @@ export default function Reader() {
     <article key="chapter-one" className="book-chapter">
       <h1 className="chapter" ref={chapterTitle} tabIndex={-1}>제1장</h1>
       <p className="intro">?키를 누르면 조작법을 확인할 수 있습니다</p>
-      <PracticeDock />
+      <ChapterContent />
+    </article>}
+    {view === "cover" && <button className="page-margin next" aria-label="다음 페이지: 제1장" ref={chapterEntry} onClick={() => setView("chapter-one")} />}
+  </main>;
+}
+
+function ChapterContent() {
+  const [openedAt] = useState(Date.now);
+  const [cards, setCards] = useState<LearningEvent[]>([]);
+  const [queueError, setQueueError] = useState(false);
+  useEffect(() => {
+    const subscription = liveQuery(queue).subscribe({
+      next: setCards,
+      error: () => setQueueError(true),
+    });
+    return () => subscription.unsubscribe();
+  }, []);
+  const [selected, select] = useState<string | null>(null);
+  const glyphIntroPlayed = useRef(false);
+  const [storageError, setStorageError] = useState(false);
+  function openItem(id: string | null) {
+    select(id);
+    if (id && !id.endsWith("-0")) encounter(id).then(() => setStorageError(false)).catch(() => setStorageError(true));
+  }
+  return <>
+      <PracticeDock cards={cards} />
       <ReaderKeys selected={selected} openItem={openItem} />
       {corpus.lines.map((line, row) => {
         let position = 0;
@@ -58,6 +76,7 @@ export default function Reader() {
         const active = tokens.find(token => token.id !== null && token.id === selected);
         const groups = Map.groupBy(tokens.filter(token => token.detail), token => token.char);
         const contrasts = [...groups].filter(([, group]) => new Set(group.map(token => token.detail?.[1])).size > 1);
+        const due = cards.find(card => card.due <= openedAt && card.id.startsWith(`${row + 1}-`));
         return <section key={line} data-verse-row={row + 1} aria-label={`${row + 1}행`}>
           <div className="verse"><button className="number" id={`row-${row + 1}`} aria-label={`${row + 1}행 풀이`}
             aria-haspopup="dialog" aria-expanded={selected === rowId} aria-controls={selected === rowId ? "row-popup" : undefined}
@@ -94,10 +113,10 @@ export default function Reader() {
               <p className="commentary-links"><a href={`https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=${encodeURIComponent(active.char)}`}>漢語多功能字庫 · {active.char} 자형 자료</a></p>
             </section>
           </ReaderPopup>}
+          {due && <InlineReview key={due.id + "/" + due.round} card={due} />}
         </section>;
       })}
       {storageError && <p role="alert">이 글자를 복습 큐에 저장하지 못했습니다.</p>}
-    </article>}
-    {view === "cover" && <button className="page-margin next" aria-label="다음 페이지: 제1장" ref={chapterEntry} onClick={() => setView("chapter-one")} />}
-  </main>;
+      {queueError && <p role="alert">복습 일정을 불러오지 못했습니다.</p>}
+  </>;
 }
