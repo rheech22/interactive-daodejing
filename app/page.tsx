@@ -19,6 +19,22 @@ const overrides: Record<string, string[]> = corpus.overrides;
 
 export default function Reader() {
   const [view, setView] = useState<"cover" | "chapter-one">("cover");
+  const swipeStart = useRef<{ x: number; y: number } | null>(null);
+  const turning = useRef(false);
+  function turnCover() {
+    if (turning.current) return;
+    const cover = chapterEntry.current?.parentElement;
+    if (!cover || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setView("chapter-one");
+      return;
+    }
+    turning.current = true;
+    const animation = cover.animate([
+      { transform: "perspective(1100px) rotateY(0deg)" },
+      { transform: "perspective(1100px) rotateY(-85deg)", opacity: 0.2 },
+    ], { duration: 320, easing: "ease-in", fill: "forwards" });
+    animation.onfinish = () => { turning.current = false; setView("chapter-one"); };
+  }
   const previousView = useRef(view);
   const chapterEntry = useRef<HTMLButtonElement>(null);
   const chapterTitle = useRef<HTMLHeadingElement>(null);
@@ -41,18 +57,25 @@ export default function Reader() {
     <header><strong><span className="seal">道</span> 도어</strong>
       {view === "chapter-one" && <button className="to-cover" onClick={() => setView("cover")}>← 표지로</button>}
     </header>
-    {view === "cover" ? <article className="book-cover">
+    {view === "cover" ? <article key="cover" className="book-cover">
       <h1><span lang="zh-Hant">道德經</span><small>도덕경</small></h1>
-      <nav aria-label="목차">
-        <h2>목차</h2>
-        <button ref={chapterEntry} onClick={() => setView("chapter-one")}>
-          <span>제1장</span><strong lang="zh-Hant">{corpus.lines[0]}</strong><span aria-hidden="true">→</span>
-        </button>
-      </nav>
+      <button className="turn-cover" ref={chapterEntry} aria-label="표지를 넘겨 제1장 읽기"
+        onClick={turnCover}
+        onKeyDown={event => {
+          if (event.key === "ArrowRight") { event.preventDefault(); turnCover(); }
+        }}
+        onPointerDown={event => { swipeStart.current = { x: event.clientX, y: event.clientY }; }}
+        onPointerCancel={() => { swipeStart.current = null; }}
+        onPointerUp={event => {
+          const start = swipeStart.current;
+          swipeStart.current = null;
+          if (start && start.x - event.clientX > 40 && start.x - event.clientX > Math.abs(start.y - event.clientY)) turnCover();
+        }}>
+        <span aria-hidden="true">넘기기 →</span>
+      </button>
     </article> :
-    <article>
-      <div className="chapter">제1장</div>
-      <h1 ref={chapterTitle} tabIndex={-1} aria-label="도덕경 제1장">도덕경 <small>道德經</small></h1>
+    <article key="chapter-one">
+      <h1 className="chapter" ref={chapterTitle} tabIndex={-1}>제1장</h1>
       <p className="intro">행 번호를 누르면 구절 풀이를, 글자를 누르면 훈음과 쓰임을 볼 수 있습니다.</p>
       <ReaderKeys selected={selected} openItem={openItem} />
       {corpus.lines.map((line, row) => {

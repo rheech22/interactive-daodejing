@@ -70,12 +70,11 @@ button:focus-visible { outline: 2px solid #743a2c; outline-offset: 1px; }
 #token-popup > section > h2 { font-weight: 700; color: #594c38; }
 .verse-translation > h2 { margin-top: 12px; font-weight: 650; }
 .verse-translation blockquote { font: 24px/1.6 serif; margin-top: 8px; }
-.book-cover { max-width: 38rem; padding: clamp(28px, 6vh, 70px) clamp(18px, 5vw, 54px); border-left: 5px double #aaa58e; background: #f2efe2; }
-.book-cover h1 { margin: 0; font-size: clamp(54px, 9vw, 96px); letter-spacing: .08em; }
-.book-cover h1 small { display: block; font-size: 22px; letter-spacing: .2em; }
-.book-cover nav { margin-top: clamp(54px, 12vh, 130px); }
-.book-cover h2 { font-size: 14px; color: #62594c; }
-.book-cover nav button { width: 100%; display: flex; align-items: baseline; gap: 12px; margin-top: 8px; padding: 14px 0; border-block: 1px solid #c4bead; text-align: left; }
-.book-cover nav button strong { flex: 1; font: clamp(18px, 3vw, 26px)/1.4 serif; }
-.book-cover nav button:hover, .to-cover:hover { color: #813626; }
+.book-cover { position: relative; width: min(100%, 24rem); aspect-ratio: 3 / 4; padding-top: clamp(38px, 7vh, 72px); transform-origin: left center; border-left: 8px double #aaa58e; background: #eee9da; box-shadow: 2px 1px #b6ad99, 4px 2px #e0dbcc, 6px 3px #b6ad99, 7px 8px 15px #423b2518; }
+.book-cover h1 { width: fit-content; margin: 0 auto; font: 48px/1.25 serif; text-align: center; }
+.book-cover h1 span { display: block; writing-mode: vertical-rl; letter-spacing: .12em; }
+.book-cover h1 small { display: block; margin-top: 16px; font-size: 18px; }
+.turn-cover { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
+.turn-cover span { position: absolute; right: 20px; bottom: 16px; color: #62594c; font-size: 14px; }
 .to-cover { padding: 6px 0; }
+.to-cover:hover { color: #813626; }
