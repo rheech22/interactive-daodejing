@@ -28,31 +28,22 @@ export default function Reader() {
     select(id);
     if (id) encounter(id).then(() => setStorageError(false)).catch(() => setStorageError(true));
   }
-  function explore(id: string, nextLens: Lens) {
-    setLens(nextLens);
-    openToken(id);
-    requestAnimationFrame(() => document.getElementById("token-" + id)?.focus());
-  }
   return <main>
     <header><strong><span className="seal">道</span> 도어</strong><span><BookOpen size={16} aria-hidden /> 원문 강독</span></header>
     <article>
-      <div className="chapter">도덕경 <i /> 제1장</div>
-      <h1>道可道 <small>도가도</small></h1>
+      <div className="chapter">道 德 經 <i /> 제1장</div>
+      <h1>도덕경 <small>道德經</small></h1>
       <p className="intro">글자를 선택하면 훈음과 이 구절에서의 쓰임을 볼 수 있습니다.</p>
-      <details className="chapter-guide"><summary>이 장을 읽기 전에</summary><p>첫 두 행은 같은 짜임입니다. 먼저 도를 말로 설명하는 일을, 이어 사물에 이름을 붙이는 일을 묻습니다. 뒤의 네 행에서는 이름이 생기기 전과 후, 욕심이 있을 때와 없을 때에 무엇이 보이는지 따라가 보세요.</p></details>
+      <p className="chapter-guide">첫 두 행은 같은 짜임입니다. 먼저 도를 말로 설명하는 일을, 이어 사물에 이름을 붙이는 일을 묻습니다. 뒤의 네 행에서는 이름이 생기기 전과 후, 욕심이 있을 때와 없을 때에 무엇이 보이는지 따라가 보세요.</p>
       <ReaderKeys selected={selected} openToken={openToken} changeLens={index => setLens(lenses[index])} />
       <fieldset className="lenses">
         <legend>읽기 렌즈</legend>
         {lenses.map(option => <label key={option}>
           <input type="radio" name="lens" checked={lens === option} onChange={() => setLens(option)} />
-          <span>{option}<small>{{ 철학: "주석 비교", 문법: "문맥과 품사", "문자·어원": "자형 분해" }[option]}</small></span>
+          <span>{option}</span>
         </label>)}
       </fieldset>
-      <nav className="examples" aria-label="원문에서 바로 체험">
-        <button onClick={() => explore(selected ?? "1-1", "철학")}>{selected ? "선택한 행" : "첫 행"}의 주석 비교</button>
-        <button onClick={() => explore("3-6", "문자·어원")}>始 부수 교체</button>
-        <button onClick={() => explore("4-8", "문자·어원")}>妙 부수 교체</button>
-      </nav>
+      {lens === "문자·어원" && <p className="sim-hint">3행의 始 또는 4·6행의 妙를 선택하면 부수를 교체할 수 있습니다.</p>}
       {corpus.lines.map((line, row) => {
         let position = 0;
         const tokens = Array.from(line, char => {
