@@ -1,6 +1,10 @@
-Dao-Lingua chapter-one glyph diagrams, 2026-11-27.
-Adapted from Make Me a Hanzi (https://github.com/skishore/makemeahanzi).
-Strokes from graphics.txt are grouped into two paths for visual comparison.
-Stroke grouping uses dictionary.txt with editorial adjustments.
-The adapted data is available at /glyphs/chapter-one.json.
-See COPYING.txt, ARPHICPL.txt and LGPL.txt in this directory.
+Dao-Lingua chapter-one glyph diagrams (chapter-one.json).
+
+All outline paths derive from Iansui Regular, Copyright 2025 The Iansui
+Project Authors (https://github.com/ButTaiwan/iansui). Each glyph is
+grouped into two components. Joined outlines are divided at component
+junctions. See Iansui-OFL.txt for the SIL Open Font License 1.1.
+
+Component grouping draws on dictionary.txt from Make Me a Hanzi
+(https://github.com/skishore/makemeahanzi), with editorial adjustments.
+See COPYING.txt and LGPL.txt for the dictionary data terms.

@@ -1,5 +1,6 @@
 "use client";
 
+import { HanjaText } from "./hanja-text";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { ChevronRight, Folder, FolderOpen, X } from "lucide-react";
 import { exercise, rows } from "../lib/practice";
@@ -17,9 +18,9 @@ function PracticeQuestion({ question, answer, revealed, reveal, rate }: {
     if (revealed) answerText.current?.focus({ preventScroll: true });
   }, [revealed]);
   return <>
-    <p><strong>Q.</strong> {question} {!revealed && <button data-action="reveal" onClick={reveal}>정답 보기</button>}</p>
+    <p><strong>Q.</strong> <HanjaText text={question} /> {!revealed && <button data-action="reveal" onClick={reveal}>정답 보기</button>}</p>
     {revealed && <p className="practice-answer" ref={answerText} tabIndex={-1}>
-      <strong>A.</strong> {answer}{" "}
+      <strong>A.</strong> <HanjaText text={answer} />{" "}
       <button data-action="good" onClick={() => rate(true)}>맞았어요</button>{" · "}
       <button data-action="again" onClick={() => rate(false)}>틀렸어요</button>
     </p>}
@@ -53,7 +54,7 @@ export function InlineReview({ card }: { card: LearningEvent }) {
     }
   }
   return <aside id={`review-${card.id}`} className="practice inline-review" aria-label={content.target + " 복습"}>
-    <p>{content.target} · {card.round + 1}회차 복습</p>
+    <p><HanjaText text={content.target} /> · {card.round + 1}회차 복습</p>
     <PracticeQuestion question={variant || content.prompt} answer={content.answer} revealed={revealed} reveal={() => reveal(true)} rate={rate} />
     {error && <p role="alert">{error}</p>}
   </aside>;
@@ -129,7 +130,7 @@ export function PracticeDock({ cards, onReview }: { cards: LearningEvent[]; onRe
                 const char = rows[line - 1][position - 1];
                 const date = new Date(item.due);
                 return <tr key={item.id}>
-                  <th scope="row">{char} <small>{position}번째</small></th>
+                  <th scope="row"><HanjaText text={char} /> <small>{position}번째</small></th>
                   <td>{item.round + 1}회차</td>
                   <td><time dateTime={date.toISOString()}>{date.toLocaleString("ko-KR", {dateStyle: "short", timeStyle: "short"})}</time><br /><button onClick={() => reviewNow([item])} aria-label={`${line}행 ${position}번째 ${char} 지금 복습하기`}>지금 복습하기</button></td>
                 </tr>;

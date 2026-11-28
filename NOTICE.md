@@ -25,9 +25,15 @@
 
 ## 한자 자형
 
-분해 애니메이션은 Make Me a Hanzi의 획 경로를 두 부품으로 묶어 표시합니다. 획 경로의 원본인 `graphics.txt`에는 Arphic Public License가 적용됩니다. 부품 분류에 참고한 `dictionary.txt`에는 LGPL 3.0 이상이 적용되며, 일부 분류는 리더에 맞게 조정했습니다. [원본 프로젝트](https://github.com/skishore/makemeahanzi) · [가공 데이터](public/glyphs/chapter-one.json) · [변경 고지](public/glyphs/NOTICE.txt) · [원본 배포 고지](public/glyphs/COPYING.txt) · [Arphic Public License](public/glyphs/ARPHICPL.txt) · [LGPL 전문](public/glyphs/LGPL.txt)
+분해 애니메이션은 芫荽(Iansui)의 실제 글자 윤곽을 두 부품으로 나누어 표시합니다. 서로 맞닿은 부품은 획이 만나는 지점에서 분리했습니다. 본문의 글자와 부수 교체로 나타나는 글자 모두 같은 글꼴을 사용합니다. [분해 데이터](public/glyphs/chapter-one.json) · [Iansui 라이선스](public/glyphs/Iansui-OFL.txt)
+
+부품 구성은 Make Me a Hanzi의 `dictionary.txt`를 참고하고 일부 분류를 조정했습니다. 해당 사전 데이터에는 LGPL 3.0 이상이 적용됩니다. [원본 프로젝트](https://github.com/skishore/makemeahanzi) · [변경 고지](public/glyphs/NOTICE.txt) · [원본 배포 고지](public/glyphs/COPYING.txt) · [LGPL 전문](public/glyphs/LGPL.txt)
 
 글자 풀이 하단의 ‘자형 자료’ 링크는 해당 글자를 더 찾아볼 수 있는 홍콩중문대학교의 자전으로 연결됩니다. [漢語多功能字庫](https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/)
+
+## 한자 글꼴
+
+표지와 본문, 풀이에 표시하는 한자에는 대만 글꼴 芫荽(Iansui)를 사용합니다. Fontsource 패키지를 통해 배포하며 SIL Open Font License 1.1이 적용됩니다. [芫荽 원본 프로젝트](https://github.com/ButTaiwan/iansui) · [라이선스 전문](https://github.com/ButTaiwan/iansui/blob/main/OFL.txt)
 
 ## 한글 글꼴
 
@@ -36,3 +42,11 @@
 ## 인터페이스 아이콘
 
 닫기 버튼과 복습 일정의 폴더 표시 등에는 Lucide 아이콘을 사용합니다. [Lucide 라이선스 및 원저작자 고지](https://lucide.dev/license)
+
+## 종이 배경
+
+표지는 Paper Texture의 PT–06, 본문은 PT–05를 사용합니다. 원본의 일부를 잘라 서비스의 종이색과 명암에 맞춰 합성한 WebP 배경을 수록했습니다. 이 배경에는 Paper Texture의 디자인 이용 조건이 적용됩니다. [Coarse-Grain Watercolor Paper](https://paper-texture.com/textures/watercolor-coarse-grain/) · [Fine-Grain Watercolor Paper](https://paper-texture.com/textures/watercolor-fine-grain/) · [이용 조건](https://paper-texture.com/license/)
+
+## 행 번호 글꼴
+
+행 번호에는 DM Sans Medium의 라틴 문자 세트를 사용합니다. [DM Sans 배포 정보와 SIL Open Font License 1.1](https://github.com/google/fonts/tree/main/ofl/dmsans)

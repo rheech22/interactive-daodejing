@@ -33,7 +33,7 @@ export function ReaderKeys({ selected, openItem }: ReaderKeysProps) {
         }
         return;
       }
-      if (document.querySelector(".practice dialog[open]")) return;
+      if (document.querySelector(".practice dialog[open], #next-chapter-notice[open]")) return;
       const review = target.closest(".inline-review");
       if (review && [" ", "1", "2"].includes(key)) {
         const action = ({ " ": "reveal", "1": "again", "2": "good" } as Record<string,string>)[key];

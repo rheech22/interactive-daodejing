@@ -1,3 +1,4 @@
+import { HanjaText } from "./hanja-text";
 import { readings as glosses } from "../lib/hanja-gloss";
 import { AnnotatedText } from "./hanja-notes";
 import { philosophy } from "../data/lenses";
@@ -16,7 +17,7 @@ export function CommentaryComparison({ row }: { row: number }) {
           <span className="quote-group" key={index}>
             <span>{Array.from(text, (char, position) => glosses[char]
               ? <span className="hanja-reference" tabIndex={0} key={position} aria-label={`${char}, ${glosses[char]}`}>
-                  {char}<span className="hanja-tooltip" lang="ko" aria-hidden="true">{char} · {glosses[char]}</span>
+                  {char}<span className="hanja-tooltip" lang="ko" aria-hidden="true"><HanjaText text={char} /> · {glosses[char]}</span>
                 </span>
               : char)}</span>
             <span lang="ko" className="quote-reading">{reading}</span>
