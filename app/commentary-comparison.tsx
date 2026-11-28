@@ -1,17 +1,18 @@
+import { AnnotatedText } from "./hanja-notes";
 import { philosophy } from "../data/lenses";
 import { editions, readings } from "../data/commentaries";
 
 export function CommentaryComparison({ row }: { row: number }) {
   const reading = readings[row];
   return <section className="commentaries" aria-labelledby={`commentaries-title-${row}`}>
-    <h2 id={`commentaries-title-${row}`}>철학 · {reading.keyPhrase}</h2>
-    <p>{philosophy[row]}</p>
+    <h2 id={`commentaries-title-${row}`}>철학 · <AnnotatedText text={reading.keyPhrase} /></h2>
+    <p><AnnotatedText text={philosophy[row]} /></p>
     {editions.map((edition, index) => {
       const [quote, translation, interpretation] = index === 0 ? reading.wang : reading.he;
       return <figure key={edition.author}>
-        <figcaption>{edition.author} · <q lang="zh-Hant">{quote}</q></figcaption>
-        <p><strong>주석 풀이</strong> {translation}</p>
-        <p><strong>해설</strong> {interpretation}</p>
+        <figcaption>{edition.author} · <q lang="zh-Hant"><AnnotatedText text={quote} /></q></figcaption>
+        <p><strong>주석 풀이</strong> <AnnotatedText text={translation} /></p>
+        <p><strong>해설</strong> <AnnotatedText text={interpretation} /></p>
         <a href={edition.url}>{edition.title} 원문</a>
       </figure>;
     })}

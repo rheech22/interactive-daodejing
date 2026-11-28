@@ -3,8 +3,8 @@ import { readings } from "../lib/hanja-gloss";
 
 const Notes = createContext<string[]>([]);
 
-export function HanjaNotes({ selected, texts, children }: { selected: string; texts: string[]; children: ReactNode }) {
-  const chars = [...new Set(Array.from(texts.join("")))].filter(char => char !== selected && readings[char]);
+export function HanjaNotes({ excluded, texts, children }: { excluded: string; texts: string[]; children: ReactNode }) {
+  const chars = [...new Set(Array.from(texts.join("")))].filter(char => !excluded.includes(char) && readings[char]);
   return <Notes.Provider value={chars}>
     {children}
     {chars.length > 0 && <section aria-label="한자 주석">

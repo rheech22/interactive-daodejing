@@ -13,7 +13,7 @@ import corpus from "../data/chapter-one.json";
 import { GlyphDecomposition, glyphParts } from "./glyph-decomposition";
 import { RadicalSimulator } from "./radical-simulator";
 import { radicalFamilies } from "../data/radical-families";
-import { glyphNotes } from "../data/lenses";
+import { glyphNotes, philosophy } from "../data/lenses";
 
 const glosses: Record<string, string[]> = corpus.glosses;
 const overrides: Record<string, string[]> = corpus.overrides;
@@ -93,21 +93,26 @@ function ChapterContent() {
             onClick={() => openItem(rowId)}>{String(row + 1).padStart(2, "0")}</button>
           <div>{tokens.map(({char, id, detail}, index) => id ? <button key={id} id={"token-" + id} data-contrast={char === active?.char && contrasts.some(([letter]) => letter === char) || undefined} aria-label={`${id.split("-")[1]}번째 글자 ${char}, ${detail?.[0]}`} aria-haspopup="dialog" aria-controls={selected === id ? "token-popup" : undefined} aria-expanded={selected === id} onClick={() => openItem(selected === id ? null : id)}>{char}</button> : <span className="punct" key={index}>{char}</span>)}</div></div>
           {selected === rowId && <ReaderPopup id="row-popup" triggerId={`row-${row + 1}`} label={`${row + 1}행 풀이`} close={() => select(null)}>
+            <HanjaNotes excluded={line} texts={[
+              readings[row].translation, ...contrasts.flatMap(([, matches]) => matches.map(token => token.detail![2])),
+              readings[row].keyPhrase, philosophy[row], ...readings[row].wang, ...readings[row].he,
+            ]}>
             <article className="verse-translation">
             <h2>{row + 1}행 풀이</h2>
             <blockquote>{line}</blockquote>
             <h2>우리말 풀이</h2>
-            <p>{readings[row].translation}</p>
+            <p><AnnotatedText text={readings[row].translation} /></p>
             {contrasts.map(([char, matches]) => <table key={char}>
               <caption>{char}의 문맥별 쓰임</caption>
               <thead><tr><th>위치</th><th>품사</th><th>이 구절에서의 뜻</th></tr></thead>
               <tbody>{matches.map(token => <tr key={token.id}>
                 <th scope="row">{token.id?.split("-")[1]}자</th>
-                <td>{token.detail?.[1]}</td><td>{token.detail?.[2]}</td>
+                <td>{token.detail?.[1]}</td><td><AnnotatedText text={token.detail?.[2] ?? ""} /></td>
               </tr>)}</tbody>
             </table>)}
             <CommentaryComparison row={row} />
           </article>
+            </HanjaNotes>
           </ReaderPopup>}
           {active?.detail && active.id && <ReaderPopup key={active.id} id="token-popup" label="글자 풀이" triggerId={`token-${active.id}`} close={() => select(null)}>
             <TokenExplanation char={active.char} detail={active.detail} id={active.id} glyphIntroPlayed={glyphIntroPlayed} />
@@ -126,7 +131,7 @@ function TokenExplanation({ char, detail, id, glyphIntroPlayed }: {
   const family = radicalFamilies[char];
   const [variant, choose] = useState(family?.variants[0]);
   const texts = [detail[2], glyphNotes[char], ...(glyphParts[char]?.labels ?? []), family?.phonetic ?? "", variant?.meaning ?? ""];
-  return <HanjaNotes selected={char} texts={texts}>
+  return <HanjaNotes excluded={char} texts={texts}>
 <div><b>{char}</b><strong>{detail[0]}</strong><em>{detail[1]}</em></div><p className="source-ref">{id.split("-")[0]}행 {id.split("-")[1]}번째 글자</p>
             <section aria-labelledby="grammar-heading">
               <h2 id="grammar-heading">문법</h2>
