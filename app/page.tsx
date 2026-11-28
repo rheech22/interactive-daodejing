@@ -44,7 +44,7 @@ export default function Reader() {
     </article> :
     <article key="chapter-one" className="book-chapter">
       <h1 className="chapter" ref={chapterTitle} tabIndex={-1}>제1장</h1>
-      <p className="intro">행 번호를 누르면 구절 풀이를, 글자를 누르면 훈음과 쓰임을 볼 수 있습니다.</p>
+      <p className="intro">?키를 누르면 조작법을 확인할 수 있습니다</p>
       <ReaderKeys selected={selected} openItem={openItem} />
       {corpus.lines.map((line, row) => {
         let position = 0;

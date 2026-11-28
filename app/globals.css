@@ -12,7 +12,7 @@
 .chapter { margin-top: 0; text-align: center; color: #824537; font-size: clamp(26px, 4vw, 36px); font-weight: 650; }
 h1 { font-family: serif; font-size: clamp(40px,6vw,64px); line-height: 1.35; margin-top: 12px; }
 h1 small { font-size: .4em; color: #686b60; }
-.intro { margin: 12px 0 30px; color: #575b51; }
+.intro { text-align: center; margin: 12px 0 30px; color: #575b51; }
 section { padding: 15px 0; }
 section:not([data-verse-row]) { border-top: 1px solid #d5d3c5; }
 .verse { display: flex; align-items: baseline; gap: clamp(8px,2vw,24px); }
