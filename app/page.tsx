@@ -99,9 +99,15 @@ function ChapterContent() {
             ]}>
             <article className="verse-translation">
             <blockquote className="verse-reading" lang="zh-Hant">
-              {tokens.map(({ char, detail }, index) => detail
-                ? <ruby key={index}>{char}<rt lang="ko">{detail[0].split(" ").at(-1)}</rt></ruby>
-                : <span className="reading-punctuation" key={index}>{char}</span>)}
+              {tokens.map(({ char, detail }, index) => {
+                if (!detail) return null;
+                const next = tokens[index + 1];
+                const punctuation = next && !next.detail ? next.char : "";
+                return <span className="reading-cell" key={index}>
+                  <ruby>{char}<rt lang="ko">{detail[0].split(" ").at(-1)}</rt></ruby>
+                  {punctuation && <span className="reading-punctuation">{punctuation}</span>}
+                </span>;
+              })}
             </blockquote>
             <p><AnnotatedText text={readings[row].translation} /></p>
             {contrasts.map(([char, matches]) => <table key={char}>
