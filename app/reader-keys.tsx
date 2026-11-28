@@ -22,11 +22,7 @@ export function ReaderKeys({ selected, openToken }: ReaderKeysProps) {
         if (button) { event.preventDefault(); if (!event.repeat) button.click(); }
         return;
       }
-      const rowPopup = target.closest("#row-popup");
-      if (rowPopup) {
-        if (key === "t" && !event.repeat) rowPopup.querySelector<HTMLButtonElement>(".close")?.click();
-        return;
-      }
+      if (target.closest("#row-popup")) return;
       const popup = target.closest("#token-popup");
       if (popup && target.matches('input[name="radical"]') && ["ArrowLeft", "ArrowRight", "h", "l"].includes(key)) {
         const options = Array.from(popup.querySelectorAll<HTMLInputElement>('input[name="radical"]'));
@@ -42,7 +38,7 @@ export function ReaderKeys({ selected, openToken }: ReaderKeysProps) {
       if (popup && !["d", "[", "]"].includes(key)) return;
       const focusToken = target.closest<HTMLButtonElement>(".verse button[id^=token-]");
       const cursor = focusToken?.id.replace("token-", "") || selected ||
-        (target.matches(".number") ? target.id.replace("row-", "") + "-1" : null);
+        (target.matches(".number") ? target.id.replace("row-", "") + "-0" : null);
       const [line, position] = (cursor || "1-1").split("-").map(Number);
       const token = (id: string) => document.getElementById("token-" + id);
       if (["h","j","k","l","g","G","0","$"].includes(key)) {
@@ -56,11 +52,12 @@ export function ReaderKeys({ selected, openToken }: ReaderKeysProps) {
           if (key === "k") row = Math.max(1, row - 1);
           if (key === "h") col--;
           if (key === "l") col++;
-          col = Math.max(1, Math.min(rows[row - 1].length, col));
+          col = Math.max(0, Math.min(rows[row - 1].length, col));
         }
         const id = row + "-" + col;
         if (selected && selected !== id) openToken(null);
-        token(id)?.focus();
+        const destination = col === 0 ? document.getElementById(`row-${row}`) : token(id);
+        destination?.focus();
       } else if (key === "Escape" && selected) {
         token(selected)?.focus(); openToken(null);
       } else if (key === "d") {
@@ -69,9 +66,6 @@ export function ReaderKeys({ selected, openToken }: ReaderKeysProps) {
         const options = Array.from(document.querySelectorAll<HTMLInputElement>('input[name="radical"]'));
         const current = options.findIndex(option => option.checked);
         if (current >= 0) options[(current + (key === "]" ? 1 : -1) + options.length) % options.length].click();
-      } else if (key === "t") {
-        const row = target.closest<HTMLElement>("[data-verse-row]")?.dataset.verseRow ?? line;
-        if (!event.repeat) document.getElementById(`row-${row}`)?.click();
       } else if (key === "r") {
         document.querySelector<HTMLButtonElement>("#start-practice")?.click();
       } else if (key === "?") {
@@ -88,10 +82,9 @@ export function ReaderKeys({ selected, openToken }: ReaderKeysProps) {
     <summary>키보드 도움말 (?)</summary>
     <label><input type="checkbox" checked={enabled} onChange={e => enable(e.target.checked)} /> 한 글자 단축키 사용</label>
     <dl>
-      <dt>H / L · J / K</dt><dd>이전·다음 글자 / 아래·위 행</dd>
+      <dt>h / l · j / k</dt><dd>행 번호와 글자 사이 좌우 이동 / 아래·위 행</dd>
       <dt>0 / $ · g / G</dt><dd>행의 처음·끝 / 장의 처음·끝</dd>
-      <dt>Enter · Esc</dt><dd>글자 풀이 열기·닫기 / 풀이 또는 복습 닫기</dd>
-      <dt>t</dt><dd>현재 행 풀이 열기·닫기</dd>
+      <dt>Enter · Esc</dt><dd>행 번호 또는 글자의 풀이 열기 / 풀이 또는 복습 닫기</dd>
       <dt>d · [ / ]</dt><dd>자형 분해 다시 보기 / 이전·다음 부수</dd>
       <dt>r · Space · 1 / 2</dt><dd>복습 시작 / 답 확인 / 다시 연습·기억했어요</dd>
       <dt>Tab · Shift+Tab</dt><dd>다음·이전 조작으로 이동</dd>
