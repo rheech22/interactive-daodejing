@@ -4,6 +4,54 @@ import { useEffect, useRef, useState } from "react";
 import { exercise } from "../lib/practice";
 import { grade, liveQuery, queue, type LearningEvent } from "../lib/review-store";
 
+export const firstPracticeId = "2-3";
+
+function AnswerControls({ answer, revealed, reveal, rate }: {
+  answer: string;
+  revealed: boolean;
+  reveal: () => void;
+  rate: (recalled: boolean) => void;
+}) {
+  const answerText = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    if (revealed) answerText.current?.focus({ preventScroll: true });
+  }, [revealed]);
+  if (!revealed) return <button data-action="reveal" onClick={reveal}>정답 보기</button>;
+  return <>
+    <p ref={answerText} tabIndex={-1}>{answer}</p>
+    <button data-action="good" onClick={() => rate(true)}>맞았어요</button>
+    <button data-action="again" onClick={() => rate(false)}>틀렸어요</button>
+  </>;
+}
+
+export function FirstPractice() {
+  const [revealed, reveal] = useState(false);
+  const [done, setDone] = useState(false);
+  const [error, setError] = useState("");
+  useEffect(() => {
+    const subscription = liveQuery(queue).subscribe({
+      next: cards => setDone(cards.some(card => card.id === firstPracticeId && card.round > 0)),
+      error: () => setError("복습 기록을 열 수 없습니다."),
+    });
+    return () => subscription.unsubscribe();
+  }, []);
+  async function rate(recalled: boolean) {
+    try {
+      await grade({ id: firstPracticeId, round: 0, step: -1 }, recalled);
+      setDone(true);
+      setError("");
+    } catch { setError("평가를 저장하지 못했습니다. 다시 시도해 주세요."); }
+  }
+  return <aside className="inline-practice" aria-label="구절 인출 연습">
+    {done ? <p role="status">이 구절은 복습 일정에 담겼습니다.</p> : <>
+      <p>道可道와 名可名에서 可 바로 뒤의 道와 名은 각각 어떤 동작을 나타낼까요?</p>
+      <AnswerControls answer="道는 ‘말로 표현하다’, 名은 ‘이름을 붙이다’입니다. 두 글자 모두 이 자리에서 동사로 쓰입니다."
+        revealed={revealed} reveal={() => reveal(true)} rate={rate} />
+    </>}
+    {error && <p role="alert">{error}</p>}
+  </aside>;
+}
+
 export function PracticeDock() {
   const [cards, setCards] = useState<LearningEvent[]>([]);
   const [now, setNow] = useState(Date.now);
@@ -52,7 +100,7 @@ export function PracticeDock() {
   }
   return <footer className="practice">
     <h2>간격 인출 연습</h2>
-    <p>{cards.length ? `복습할 글자 ${due.length}개 · 한 번에 최대 3문제` : "글자 풀이를 열면 첫 인출 문제가 준비됩니다."}</p>
+    <p>{cards.length ? `복습할 글자 ${due.length}개 · 한 번에 최대 3문제` : "2행 아래에서 첫 문제를 풀 수 있습니다."}</p>
     <button id="start-practice" disabled={!due.length} onClick={start}>3분 복습 시작</button>
     {error && <p role="alert">{error}</p>}
     <dialog ref={dialog} aria-label="3분 복습" onClose={() => setSession([])}>
@@ -60,9 +108,7 @@ export function PracticeDock() {
         <p>{index + 1} / {session.length} · {content.target}</p>
         <blockquote>{content.line}</blockquote>
         <h2>{variant || content.prompt}</h2>
-        {revealed ? <><p>{content.answer}</p>
-          <button data-action="again" onClick={() => rate(false)}>다시 연습</button><button data-action="good" onClick={() => rate(true)}>기억했어요</button></>
-          : <button data-action="reveal" autoFocus onClick={() => reveal(true)}>답 확인</button>}
+        <AnswerControls answer={content.answer} revealed={revealed} reveal={() => reveal(true)} rate={rate} />
       </> : <h2>{session.length}문제 복습 완료</h2>}
       {error && <p role="alert">{error}</p>}
       <button onClick={() => dialog.current?.close()}>복습 닫기</button>

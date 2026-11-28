@@ -39,7 +39,7 @@ export function encounter(id: string) {
   const now = Date.now();
   return append({ id, at: now, round: 0, step: -1, due: now });
 }
-export function grade(card: LearningEvent, recalled: boolean) {
+export function grade(card: Pick<LearningEvent, "id" | "round" | "step">, recalled: boolean) {
   const step = recalled ? Math.min(card.step + 1, intervals.length - 1) : 0;
   const now = Date.now();
   return append({ id: card.id, round: card.round + 1, at: now, step: recalled ? step : -1, due: now + intervals[step] * 86400000, recalled });
