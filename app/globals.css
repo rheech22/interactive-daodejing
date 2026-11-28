@@ -82,7 +82,7 @@ button:focus-visible { outline: 2px solid #743a2c; outline-offset: 1px; }
 .schedule-heading .branch-toggle:hover, .schedule-heading .branch-toggle:focus-visible { background: #eeeae0; }
 .schedule-heading .branch-toggle { display: flex; align-items: center; gap: 7px; flex: 1; min-height: 36px; padding: 4px 6px; border-radius: 5px; font-size: 15px; font-weight: 650; text-decoration: none; color: inherit; }
 .schedule-heading button { font-size: 14px; }
-.schedule-line { margin: 2px 0 2px 13px; padding-inline-start: 10px; border-inline-start: 1px solid #d5d3c5; }
+.schedule-line { margin: 2px 0 2px 13px; padding-inline-start: 10px; }
 .schedule-list { margin: 12px 0; width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
 .schedule-list th, .schedule-list td { border-bottom: 1px solid #d5d3c5; padding: 8px 4px; }
 .schedule-list small { display: block; font-weight: 400; }
