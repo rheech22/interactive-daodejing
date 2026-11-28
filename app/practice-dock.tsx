@@ -26,7 +26,13 @@ function AnswerControls({ answer, revealed, reveal, rate }: {
 
 export function FirstPractice() {
   const [revealed, reveal] = useState(false);
-  const [done, setDone] = useState(false);
+  const [done, setDone] = useState<boolean | null>(null);
+  const [showConfirmation, setShowConfirmation] = useState(false);
+  useEffect(() => {
+    if (!showConfirmation) return;
+    const timer = window.setTimeout(() => setShowConfirmation(false), 3000);
+    return () => window.clearTimeout(timer);
+  }, [showConfirmation]);
   const [error, setError] = useState("");
   useEffect(() => {
     const subscription = liveQuery(queue).subscribe({
@@ -39,11 +45,13 @@ export function FirstPractice() {
     try {
       await grade({ id: firstPracticeId, round: 0, step: -1 }, recalled);
       setDone(true);
+      setShowConfirmation(true);
       setError("");
     } catch { setError("평가를 저장하지 못했습니다. 다시 시도해 주세요."); }
   }
+  if (done !== false && !showConfirmation && !error) return null;
   return <aside className="inline-practice" aria-label="구절 인출 연습">
-    {done ? <p role="status">이 구절은 복습 일정에 담겼습니다.</p> : <>
+    {showConfirmation ? <p role="status">이 구절은 복습 일정에 담겼습니다.</p> : done === false && <>
       <p>道可道와 名可名에서 可 바로 뒤의 道와 名은 각각 어떤 동작을 나타낼까요?</p>
       <AnswerControls answer="道는 ‘말로 표현하다’, 名은 ‘이름을 붙이다’입니다. 두 글자 모두 이 자리에서 동사로 쓰입니다."
         revealed={revealed} reveal={() => reveal(true)} rate={rate} />
