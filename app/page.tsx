@@ -32,7 +32,7 @@ export default function Reader() {
   }, [view]);
 
   return <main className="book">
-    {view === "chapter-one" && <button className="page-margin previous" aria-label="이전 페이지: 표지" onClick={() => setView("cover")} />}
+    {view === "chapter-one" && <button className="page-margin previous" aria-label="이전 페이지: 표지" onClick={() => setView("cover")}><span>표지</span></button>}
     {view === "cover" ? <article key="cover" className="book-cover">
       <h1><span lang="zh-Hant">道德經</span><small>도덕경</small></h1>
     </article> :
@@ -40,7 +40,7 @@ export default function Reader() {
       <h1 className="chapter" ref={chapterTitle} tabIndex={-1}>제1장</h1>
       <ChapterContent />
     </article>}
-    {view === "cover" && <button className="page-margin next" aria-label="다음 페이지: 제1장" ref={chapterEntry} onClick={() => setView("chapter-one")} />}
+    {view === "cover" && <button className="page-margin next" aria-label="다음 페이지: 제1장" ref={chapterEntry} onClick={() => setView("chapter-one")}><span>제1장</span></button>}
   </main>;
 }
 
@@ -89,7 +89,17 @@ function ChapterContent() {
           <div className="verse"><button className="number" id={`row-${row + 1}`} aria-label={`${row + 1}행 풀이`}
             aria-haspopup="dialog" aria-expanded={selected === rowId} aria-controls={selected === rowId ? "row-popup" : undefined}
             onClick={() => openItem(rowId)}>{String(row + 1).padStart(2, "0")}</button>
-          <div>{tokens.map(({char, id, detail}, index) => id ? <button key={id} id={"token-" + id} data-contrast={char === active?.char && contrasts.some(([letter]) => letter === char) || undefined} aria-label={`${id.split("-")[1]}번째 글자 ${char}, ${detail?.[0]}`} aria-haspopup="dialog" aria-controls={selected === id ? "token-popup" : undefined} aria-expanded={selected === id} onClick={() => openItem(selected === id ? null : id)}>{char}</button> : <span className="punct" key={index}>{char}</span>)}</div></div>
+          <div className="verse-text">{tokens.map(({char, id, detail}, index) => {
+            if (!id) return null;
+            const next = tokens[index + 1];
+            return <span className="verse-unit" key={id}>
+              <button id={"token-" + id} data-contrast={char === active?.char && contrasts.some(([letter]) => letter === char) || undefined}
+                aria-label={`${id.split("-")[1]}번째 글자 ${char}, ${detail?.[0]}`} aria-haspopup="dialog"
+                aria-controls={selected === id ? "token-popup" : undefined} aria-expanded={selected === id}
+                onClick={() => openItem(selected === id ? null : id)}>{char}</button>
+              {next && !next.id && <span className="punct">{next.char}</span>}
+            </span>;
+          })}</div></div>
           {selected === rowId && <ReaderPopup id="row-popup" triggerId={`row-${row + 1}`} label={`${row + 1}행 풀이`} close={() => select(null)}>
             <HanjaNotes excluded={line} texts={[
               readings[row].translation, ...contrasts.flatMap(([, matches]) => matches.map(token => token.detail![2])),
