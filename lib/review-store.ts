@@ -51,11 +51,15 @@ export function grade(card: Pick<LearningEvent, "id" | "round" | "step">, recall
   const now = Date.now();
   return append({ id: card.id, round: card.round + 1, at: now, step: recalled ? step : -1, due: now + intervals[step] * 86400000, recalled });
 }
-export async function advanceReview(card: LearningEvent, now: number) {
-  if (card.due <= now) return;
-  const entry = await encryptEvent({ ...card, due: now });
-  const updated = await events.update(entry.key, { iv: entry.iv, bytes: entry.bytes });
-  if (!updated) throw new Error("복습 항목을 찾을 수 없습니다.");
+export async function advanceReviews(cards: LearningEvent[], now: number) {
+  const entries = await Promise.all(cards.filter(card => card.due > now)
+    .map(card => encryptEvent({ ...card, due: now })));
+  await db.transaction("rw", events, async () => {
+    for (const entry of entries) {
+      const updated = await events.update(entry.key, { iv: entry.iv, bytes: entry.bytes });
+      if (!updated) throw new Error("복습 항목을 찾을 수 없습니다.");
+    }
+  });
 }
 
 export function resetReviewSchedule() {

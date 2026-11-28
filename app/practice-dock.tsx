@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { exercise, rows } from "../lib/practice";
-import { advanceReview, grade, resetReviewSchedule, type LearningEvent } from "../lib/review-store";
+import { advanceReviews, grade, resetReviewSchedule, type LearningEvent } from "../lib/review-store";
 
 function PracticeQuestion({ question, answer, revealed, reveal, rate }: {
   question: string;
@@ -58,16 +58,18 @@ export function InlineReview({ card }: { card: LearningEvent }) {
   </aside>;
 }
 
-export function PracticeDock({ cards, onReview }: { cards: LearningEvent[]; onReview: (card: LearningEvent, now: number) => void }) {
+export function PracticeDock({ cards, onReview }: { cards: LearningEvent[]; onReview: (cards: LearningEvent[], now: number) => void }) {
   const [error, setError] = useState("");
   const dialog = useRef<HTMLDialogElement>(null);
-  async function reviewNow(card: LearningEvent) {
+  const ordered = [...cards].sort((a, b) => a.id.localeCompare(b.id, "en", { numeric: true }));
+  const byLine = Map.groupBy(ordered, card => Number(card.id.split("-")[0]));
+  async function reviewNow(selected: LearningEvent[]) {
     const now = Date.now();
     try {
-      await advanceReview(card, now);
+      await advanceReviews(selected, now);
       setError("");
       dialog.current?.close();
-      onReview(card, now);
+      onReview(selected, now);
     } catch { setError("복습 일정을 앞당기지 못했습니다. 다시 시도해 주세요."); }
   }
   async function reset() {
@@ -88,19 +90,29 @@ export function PracticeDock({ cards, onReview }: { cards: LearningEvent[]; onRe
 
         <h2>복습 일정</h2>
         {!cards.length ? <p>아직 복습할 대상이 없습니다. 원문에서 글자 풀이를 열면 해당 글자가 여기에 등록됩니다.</p> : <>
-          <p>복습 대상 {cards.length}개</p>
-          <table className="schedule-list">
-            <thead><tr><th scope="col">대상 · 위치</th><th scope="col">다음 회차</th><th scope="col">다음 복습</th></tr></thead>
-            <tbody>{cards.map(item => {
-              const [line, position] = item.id.split("-").map(Number);
-              const date = new Date(item.due);
-              return <tr key={item.id}>
-                <th scope="row">{rows[line - 1][position - 1]} <small>{line}행 {position}자</small></th>
-                <td>{item.round + 1}회차</td>
-                <td><time dateTime={date.toISOString()}>{date.toLocaleString("ko-KR", {dateStyle: "short", timeStyle: "short"})}</time><br /><button onClick={() => reviewNow(item)} aria-label={`${line}행 ${position}번째 ${rows[line - 1][position - 1]} 지금 복습하기`}>지금 복습하기</button></td>
-              </tr>;
-            })}</tbody>
-          </table>
+          <div className="schedule-heading">
+            <h3>제1장 · {ordered.length}개</h3>
+            <button onClick={() => reviewNow(ordered)}>장 전체 복습하기</button>
+          </div>
+          {Array.from(byLine, ([line, items]) => <div className="schedule-line" key={line}>
+            <div className="schedule-heading">
+              <h4>{line}행 · {items.length}개</h4>
+              <button aria-label={`${line}행 전체 복습하기`} onClick={() => reviewNow(items)}>행 전체 복습하기</button>
+            </div>
+            <table className="schedule-list" aria-label={`${line}행 글자별 복습 일정`}>
+              <thead><tr><th scope="col">글자 · 위치</th><th scope="col">다음 회차</th><th scope="col">다음 복습</th></tr></thead>
+              <tbody>{items.map(item => {
+                const position = Number(item.id.split("-")[1]);
+                const char = rows[line - 1][position - 1];
+                const date = new Date(item.due);
+                return <tr key={item.id}>
+                  <th scope="row">{char} <small>{position}번째</small></th>
+                  <td>{item.round + 1}회차</td>
+                  <td><time dateTime={date.toISOString()}>{date.toLocaleString("ko-KR", {dateStyle: "short", timeStyle: "short"})}</time><br /><button onClick={() => reviewNow([item])} aria-label={`${line}행 ${position}번째 ${char} 지금 복습하기`}>지금 복습하기</button></td>
+                </tr>;
+              })}</tbody>
+            </table>
+          </div>)}
           <button onClick={reset}>복습 일정 초기화</button>
         </>}
       {error && <p role="alert">{error}</p>}

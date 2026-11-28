@@ -52,6 +52,10 @@ button:focus-visible { outline: 2px solid #743a2c; outline-offset: 1px; }
 .practice button { color: #754331; text-decoration: underline; text-underline-offset: .22em; white-space: nowrap; }
 .practice dialog > button { margin: 8px 12px 0 0; }
 .practice-answer { margin: 8px 0 4px; }
+.schedule-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.schedule-heading h3, .schedule-heading h4 { font-weight: 650; }
+.schedule-heading button { font-size: 14px; }
+.schedule-line { margin: 12px 0 16px; padding-inline-start: 12px; border-inline-start: 2px solid #d5d3c5; }
 .schedule-list { margin: 12px 0; width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
 .schedule-list th, .schedule-list td { border-bottom: 1px solid #d5d3c5; padding: 8px 4px; }
 .schedule-list small { display: block; font-weight: 400; }
