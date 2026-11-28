@@ -15,11 +15,13 @@ section { padding: 15px 0; }
 section:not([data-verse-row]) { border-top: 1px solid #d5d3c5; }
 .verse { display: flex; align-items: baseline; gap: clamp(8px,2vw,24px); }
 .verse:has(> .number:is(:focus, [aria-expanded=true])) { background: #eee0d4; }
-.verse .number { min-width: 32px; min-height: 32px; font: 600 clamp(18px, 2vw, 24px)/1.2 monospace; color: #686b60; flex: none; }
+.verse .number { min-width: 32px; min-height: 32px; font: 500 clamp(18px, 2vw, 24px)/1.2 Georgia, "Times New Roman", serif; font-variant-numeric: lining-nums tabular-nums; color: #686b60; flex: none; }
 .verse button:not(.number), .punct { font: clamp(24px,3.7vw,40px)/1.55 serif; }
 button { cursor: pointer; }
-.verse button:hover { background: #e7e7d9; }
-.verse button[aria-expanded=true] { color: #833828; background: #eee0d4; }
+.verse button:not(.number):hover { background: #e7e7d9; }
+.verse button:not(.number)[aria-expanded=true] { color: #833828; background: #eee0d4; }
+.verse .number:is(:hover, :focus, [aria-expanded=true]) { color: #813626; }
+.verse .number:focus-visible { outline: none; }
 button:focus-visible { outline: 2px solid #743a2c; outline-offset: 1px; }
 .punct { color: #89897c; }
 #token-popup b { color: #843e32; font: 32px serif; }
