@@ -67,8 +67,8 @@ button:focus-visible { outline: 2px solid #743a2c; outline-offset: 1px; }
   .simulator input, .shortcut-setting input { appearance: auto; }
   .simulator input:checked::after, .shortcut-setting input:checked::after { content: none; }
 }
-.simulator fieldset { margin: 12px 0; }
-.simulator label { display: inline-flex; align-items: center; gap: 5px; min-height: 30px; margin-right: 14px; cursor: pointer; }
+.simulator fieldset { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 12px 0; }
+.simulator label { display: inline-flex; align-items: center; gap: 5px; min-height: 30px; white-space: nowrap; cursor: pointer; }
 .practice h2 { font-weight: 650; margin-bottom: 8px; }
 #review-schedule { position: fixed; top: max(8px, env(safe-area-inset-top)); right: max(8px, env(safe-area-inset-right)); z-index: 2; background: #fbfaf3; padding: 6px 10px; }
 .practice button { color: #754331; text-decoration: underline; text-underline-offset: .22em; white-space: nowrap; }

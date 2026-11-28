@@ -9,7 +9,7 @@ export function RadicalSimulator({ family, variant, choose }: { family: Phonetic
     <fieldset aria-label="부수 교체">
       {family.variants.map(option => <label key={option.char}>
         <input type="radio" name="radical" checked={variant === option} onChange={() => choose(option)} />
-        {option.radical} {option.radicalName}
+        <span>{option.radical}({option.radicalName})</span>
       </label>)}
     </fieldset>
   </section>;
