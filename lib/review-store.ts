@@ -44,6 +44,9 @@ export function grade(card: Pick<LearningEvent, "id" | "round" | "step">, recall
   const now = Date.now();
   return append({ id: card.id, round: card.round + 1, at: now, step: recalled ? step : -1, due: now + intervals[step] * 86400000, recalled });
 }
+export function resetReviewSchedule() {
+  return events.clear();
+}
 export async function queue() {
   const entries = await events.toArray();
   if (!entries.length) return [];

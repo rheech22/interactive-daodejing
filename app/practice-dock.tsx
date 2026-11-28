@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { exercise, intervals, rows } from "../lib/practice";
-import { grade, liveQuery, queue, type LearningEvent } from "../lib/review-store";
+import { grade, liveQuery, queue, resetReviewSchedule, type LearningEvent } from "../lib/review-store";
 
 export const firstPracticeId = "2-3";
 
@@ -39,7 +39,10 @@ export function FirstPractice() {
   const [error, setError] = useState("");
   useEffect(() => {
     const subscription = liveQuery(queue).subscribe({
-      next: cards => setDone(cards.some(card => card.id === firstPracticeId && card.round > 0)),
+      next: cards => {
+        setDone(cards.some(card => card.id === firstPracticeId && card.round > 0));
+        if (!cards.length) setConfirmation("");
+      },
       error: () => setError("복습 기록을 열 수 없습니다."),
     });
     return () => subscription.unsubscribe();
@@ -79,7 +82,11 @@ export function PracticeDock() {
 
   useEffect(() => {
     const subscription = liveQuery(queue).subscribe({
-      next: list => { setCards(list); setNow(Date.now()); },
+      next: list => {
+        setCards(list);
+        setNow(Date.now());
+        if (!list.length) setSession([]);
+      },
       error: () => setError("복습 기록을 열 수 없습니다. 브라우저 저장소를 확인해 주세요."),
     });
     const timer = setInterval(() => setNow(Date.now()), 30000);
@@ -104,6 +111,13 @@ export function PracticeDock() {
       setVariant(""); reveal(false); setError(""); setIndex(index + 1);
     } catch { setError("평가를 저장하지 못했습니다. 다시 시도해 주세요."); }
     finally { busy.current = false; }
+  }
+  async function reset() {
+    if (!window.confirm("이 브라우저에 저장된 복습 대상과 평가 기록을 모두 삭제할까요?")) return;
+    try {
+      await resetReviewSchedule();
+      setError("");
+    } catch { setError("복습 일정을 초기화하지 못했습니다. 다시 시도해 주세요."); }
   }
   function start() {
     setSession(due.slice(0, 3)); setIndex(0); reveal(false); setVariant("");
@@ -134,6 +148,7 @@ export function PracticeDock() {
               </tr>;
             })}</tbody>
           </table>
+          <button onClick={reset}>복습 일정 초기화</button>
         </>}
       </> : card && content ? <>
         <p>{index + 1} / {session.length} · {content.target}</p>
