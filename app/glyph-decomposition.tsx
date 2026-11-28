@@ -1,4 +1,4 @@
-import { useEffect, useRef, type RefObject } from "react";
+import { useEffect, useRef } from "react";
 import diagrams from "../public/glyphs/chapter-one.json";
 
 interface GlyphParts {
@@ -22,26 +22,24 @@ function play(svg: SVGSVGElement) {
   });
 }
 
-export function GlyphDecomposition({ char, introPlayed }: { char: string; introPlayed: RefObject<boolean> }) {
+export function GlyphDecomposition({ char }: { char: string }) {
   const svg = useRef<SVGSVGElement>(null);
   const parts = glyphParts[char];
   useEffect(() => {
     const element = svg.current;
-    if (!element || introPlayed.current) return;
+    if (!element) return;
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       observer.disconnect();
-      if (introPlayed.current) return;
-      introPlayed.current = true;
       if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) play(element);
     });
     observer.observe(element);
     return () => observer.disconnect();
-  }, [char, introPlayed]);
+  }, [char]);
   if (!parts) return <span className="plain-glyph">{char}</span>;
 
   return <button type="button" className="glyph-replay" aria-label={`${char} 자형 분해 다시 보기`}
-      onClick={() => { introPlayed.current = true; if (svg.current) play(svg.current); }}>
+      onClick={() => { if (svg.current) play(svg.current); }}>
       <svg ref={svg} viewBox="-550 -50 2124 1124" aria-hidden="true">
       <g transform="translate(0 900) scale(1 -1)">
         {parts.paths.map((path, index) =>

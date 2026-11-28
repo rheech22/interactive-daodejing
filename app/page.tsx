@@ -62,7 +62,6 @@ function ChapterContent() {
     return () => subscription.unsubscribe();
   }, []);
   const [selected, select] = useState<string | null>(null);
-  const glyphIntroPlayed = useRef(false);
   const [storageError, setStorageError] = useState(false);
   function openItem(id: string | null) {
     select(id);
@@ -123,7 +122,7 @@ function ChapterContent() {
             </HanjaNotes>
           </ReaderPopup>}
           {active?.detail && active.id && <ReaderPopup key={active.id} id="token-popup" label="글자 풀이" triggerId={`token-${active.id}`} close={() => select(null)}>
-            <TokenExplanation char={active.char} detail={active.detail} id={active.id} glyphIntroPlayed={glyphIntroPlayed} />
+            <TokenExplanation char={active.char} detail={active.detail} id={active.id} />
           </ReaderPopup>}
           {due && <InlineReview key={due.id + "/" + due.round} card={due} />}
         </section>;
@@ -133,8 +132,8 @@ function ChapterContent() {
   </>;
 }
 
-function TokenExplanation({ char, detail, id, glyphIntroPlayed }: {
-  char: string; detail: string[]; id: string; glyphIntroPlayed: React.RefObject<boolean>;
+function TokenExplanation({ char, detail, id }: {
+  char: string; detail: string[]; id: string;
 }) {
   const family = radicalFamilies[char];
   const [variant, choose] = useState(family?.variants[0]);
@@ -148,7 +147,7 @@ function TokenExplanation({ char, detail, id, glyphIntroPlayed }: {
     }>
       <header className="token-heading">
         <div className="token-figure">
-          <GlyphDecomposition char={char} introPlayed={glyphIntroPlayed} />
+          <GlyphDecomposition char={char} />
           {parts && <p className="token-parts">
             <span className="first-part"><AnnotatedText text={parts[0]} /></span> + <span className="second-part"><AnnotatedText text={parts[1]} /></span>
           </p>}
