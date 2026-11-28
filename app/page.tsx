@@ -38,7 +38,7 @@ export default function Reader() {
     if (id && !id.endsWith("-0")) encounter(id).then(() => setStorageError(false)).catch(() => setStorageError(true));
   }
   return <main className="book">
-    {view === "chapter-one" && <button className="page-arrow previous" aria-label="이전 페이지: 표지" onClick={() => setView("cover")}>←</button>}
+    {view === "chapter-one" && <button className="page-margin previous" aria-label="이전 페이지: 표지" onClick={() => setView("cover")} />}
     {view === "cover" ? <article key="cover" className="book-cover">
       <h1><span lang="zh-Hant">道德經</span><small>도덕경</small></h1>
     </article> :
@@ -98,6 +98,6 @@ export default function Reader() {
       {storageError && <p role="alert">이 글자를 복습 큐에 저장하지 못했습니다.</p>}
       <PracticeDock />
     </article>}
-    {view === "cover" && <button className="page-arrow next" aria-label="다음 페이지: 제1장" ref={chapterEntry} onClick={() => setView("chapter-one")}>→</button>}
+    {view === "cover" && <button className="page-margin next" aria-label="다음 페이지: 제1장" ref={chapterEntry} onClick={() => setView("chapter-one")} />}
   </main>;
 }
