@@ -1,12 +1,16 @@
 import { useEffect, useRef } from "react";
-import diagrams from "../public/glyphs/chapter-one.json";
+import chapterOneDiagrams from "../public/glyphs/chapter-one.json";
+import chapterTwoDiagrams from "../public/glyphs/chapter-two.json";
 
 interface GlyphParts {
   labels: string[];
   paths: string[];
 }
 
-export const glyphParts: Record<string, GlyphParts> = diagrams;
+export const glyphParts: Record<string, GlyphParts> = {
+  ...chapterOneDiagrams,
+  ...chapterTwoDiagrams,
+};
 
 function play(svg: SVGSVGElement) {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

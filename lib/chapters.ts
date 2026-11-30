@@ -1,4 +1,5 @@
 import chapterOneCorpus from "../data/chapter-one.json";
+import chapterTwoCorpus from "../data/chapter-two.json";
 import { chapterCommentaries, type Edition, type Reading } from "../data/commentaries";
 import { chapterPhilosophy } from "../data/lenses";
 
@@ -57,6 +58,12 @@ export const chapters: ChapterData[] = [
     "도덕경 제1장 · 道可道，非常道",
     "도덕경 제1장의 원문과 독음, 우리말 풀이를 읽고 왕필과 하상공의 주석을 비교해요.",
     chapterOneCorpus,
+  ),
+  buildChapter(
+    2,
+    "도덕경 제2장 · 天下皆知美之為美",
+    "도덕경 제2장의 원문과 독음, 우리말 풀이를 읽고 왕필과 하상공의 주석을 비교해요.",
+    chapterTwoCorpus,
   ),
 ];
 

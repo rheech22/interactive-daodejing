@@ -1,4 +1,4 @@
-Dao-Lingua chapter-one glyph diagrams (chapter-one.json).
+Dao-Lingua glyph decomposition diagrams (chapter-one.json, chapter-two.json).
 
 All outline paths derive from Iansui Regular, Copyright 2025 The Iansui
 Project Authors (https://github.com/ButTaiwan/iansui). Each glyph is

@@ -31,4 +31,22 @@ export const radicalFamilies: Record<string, PhoneticFamily> = {
       { char: "胎", radical: "月", radicalName: "고기 육", reading: "아이 밸 태", meaning: "몸속에서 자라는 태아를 가리켜요. 왼쪽 부품은 달 월과 모양이 같지만 여기서는 肉을 나타내요." },
     ],
   },
+  恃: {
+    phonetic: "寺",
+    phoneticName: "절 사",
+    variants: [
+      { char: "恃", radical: "忄", radicalName: "마음 심", reading: "믿을 시", meaning: "마음속으로 기대거나 내세워 뽐낸다는 뜻이에요. 為而不恃에서는 대가를 기대하지 않음을 말해요." },
+      { char: "時", radical: "日", radicalName: "날 일", reading: "때 시", meaning: "해의 움직임처럼 흐르는 시간이나 시기를 뜻해요." },
+      { char: "詩", radical: "言", radicalName: "말씀 언", reading: "시 시", meaning: "말로 운율과 뜻을 담아 읊는 시를 가리켜요." },
+    ],
+  },
+  較: {
+    phonetic: "交",
+    phoneticName: "사귈 교",
+    variants: [
+      { char: "較", radical: "車", radicalName: "수레 거", reading: "비교할 교", meaning: "서로 견주고 비교한다는 뜻이에요. 長短相較에서는 길고 짧음이 서로 비교됨을 말해요." },
+      { char: "校", radical: "木", radicalName: "나무 목", reading: "학교 교", meaning: "나무로 울타리를 두른 배움터나 살핀다는 뜻으로 쓰여요." },
+      { char: "絞", radical: "糹", radicalName: "실 사", reading: "얽을 교", meaning: "실이나 끈을 비틀어 얽고 조인다는 뜻이에요." },
+    ],
+  },
 };

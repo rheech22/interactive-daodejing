@@ -1,6 +1,6 @@
 # 도덕경 강독 출처 고지
 
-이 문서는 제1장 리더에 수록하거나 연결한 자료의 출처를 기록합니다.
+이 문서는 도덕경 강독 리더에 수록하거나 연결한 자료의 출처를 기록합니다.
 
 ## 프로젝트 저작물의 이용 조건
 
@@ -16,20 +16,22 @@
 
 본문은 『제자집성(諸子集成)』 수록 『노자도덕경』 왕필주본(華亭張氏原本)을 따릅니다. 제1장은 상편 첫째 면의 큰 글자 59자를 대조했습니다. 4행 첫 글자는 故이며, 5·6행의 元 세 자리는 아래 주석 출전에서 玄으로 적습니다. [제1장 영인본 · PDF 25쪽](https://upload.wikimedia.org/wikipedia/commons/4/48/NLC416-08jh012856-92954_%E8%AB%B8%E5%AD%90%E9%9B%86%E6%88%90.pdf#page=25)
 
-문장부호와 여섯 행 구분은 강독을 위해 편집했습니다. 화면의 행 번호와 글자 위치는 이 리더에서 구절과 복습 대상을 찾기 위한 표기입니다. 한자 원문과 한국어 훈음·문맥 풀이는 [제1장 데이터](data/chapter-one.json)에서 확인할 수 있습니다.
+제2장은 상편 첫째 면 뒤쪽과 둘째 면의 큰 글자 88자를 대조했습니다. 인쇄면의 자체 爲·敎는 유니코드 정자 為·教로 적고, 3행 마지막 글자 較와 8행 둘째 글자 唯는 하상공 주석 출전에서 각각 形과 惟로 적습니다. [제2장 영인본 · PDF 25–26쪽](https://upload.wikimedia.org/wikipedia/commons/4/48/NLC416-08jh012856-92954_%E8%AB%B8%E5%AD%90%E9%9B%86%E6%88%90.pdf#page=25)
+
+문장부호와 장별 행 구분은 강독을 위해 편집했습니다. 화면의 행 번호와 글자 위치는 이 리더에서 구절과 복습 대상을 찾기 위한 표기입니다. 한자 원문과 한국어 훈음·문맥 풀이는 [제1장 데이터](data/chapter-one.json)와 [제2장 데이터](data/chapter-two.json)에서 확인할 수 있습니다.
 
 새 장의 채록과 기존 장의 교정에는 [장별 원문 편집과 검수 기준](docs/conventions/chapter-editing.md)을 적용합니다.
 
 행 풀이에 인용한 고전 주석의 출전은 다음과 같습니다.
 
-- 왕필, [『노자도덕경주』 제1장](https://www.chineseclassic.com/LauTzu/LaoTzu_wongbee/ch01.htm)
-- 하상공, [『노자하상공장구』 〈체도〉](https://www.chineseclassic.com/LauTzu/LaoTzu_hersongkong/ch01.htm)
+- 왕필, [『노자도덕경주』 제1장](https://www.chineseclassic.com/LauTzu/LaoTzu_wongbee/ch01.htm) · [제2장](https://www.chineseclassic.com/LauTzu/LaoTzu_wongbee/ch02.htm)
+- 하상공, [『노자하상공장구』 〈체도〉](https://www.chineseclassic.com/LauTzu/LaoTzu_hersongkong/ch01.htm) · [〈양신〉](https://www.chineseclassic.com/LauTzu/LaoTzu_hersongkong/ch02.htm)
 
 인용 옆의 한글 독음, 우리말 풀이와 해설은 독자를 위한 학습 자료입니다. [주석 출전 목록](data/commentaries.ts)
 
 ## 한자 자형
 
-분해 애니메이션은 芫荽(Iansui)의 실제 글자 윤곽을 두 부품으로 나누어 표시합니다. 서로 맞닿은 부품은 획이 만나는 지점에서 분리했습니다. 본문의 글자와 부수 교체로 나타나는 글자 모두 같은 글꼴을 사용합니다. [분해 데이터](public/glyphs/chapter-one.json) · [Iansui 라이선스](public/glyphs/Iansui-OFL.txt)
+분해 애니메이션은 芫荽(Iansui)의 실제 글자 윤곽을 두 부품으로 나누어 표시합니다. 서로 맞닿은 부품은 획이 만나는 지점에서 분리했습니다. 본문의 글자와 부수 교체로 나타나는 글자 모두 같은 글꼴을 사용합니다. [제1장 분해 데이터](public/glyphs/chapter-one.json) · [제2장 분해 데이터](public/glyphs/chapter-two.json) · [Iansui 라이선스](public/glyphs/Iansui-OFL.txt)
 
 부품 구성은 Make Me a Hanzi의 `dictionary.txt`를 참고하고 일부 분류를 조정했습니다. 해당 사전 데이터에는 LGPL 3.0 이상이 적용됩니다. [원본 프로젝트](https://github.com/skishore/makemeahanzi) · [변경 고지](public/glyphs/NOTICE.txt) · [원본 배포 고지](public/glyphs/COPYING.txt) · [LGPL 전문](public/glyphs/LGPL.txt)
 
