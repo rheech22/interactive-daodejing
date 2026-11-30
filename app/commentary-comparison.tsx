@@ -1,15 +1,14 @@
 import { HanjaText } from "./hanja-text";
 import { readings as glosses } from "../lib/hanja-gloss";
 import { AnnotatedText } from "./hanja-notes";
-import { philosophy } from "../data/lenses";
-import { editions, readings } from "../data/commentaries";
+import type { ChapterData } from "../lib/chapters";
 
-export function CommentaryComparison({ row }: { row: number }) {
-  const reading = readings[row];
+export function CommentaryComparison({ chapter, row }: { chapter: ChapterData; row: number }) {
+  const reading = chapter.readings[row];
   return <section className="commentaries" aria-labelledby={`commentaries-title-${row}`}>
     <h2 id={`commentaries-title-${row}`}>철학 · <AnnotatedText text={reading.keyPhrase} /></h2>
-    <p><AnnotatedText text={philosophy[row]} /></p>
-    {editions.map((edition, index) => {
+    <p><AnnotatedText text={chapter.philosophy[row]} /></p>
+    {chapter.editions.map((edition, index) => {
       const [quote, translation, interpretation] = index === 0 ? reading.wang : reading.he;
       return <figure key={edition.author}>
         <figcaption>{edition.author}</figcaption>

@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { ShortcutGuide } from "./shortcut-guide";
 import { ReaderPopup } from "./reader-popup";
-import { rows } from "../lib/practice";
 
 const standardMovement = new Map([
   ["Home", "0"], ["End", "$"], ["Ctrl+Home", "g"], ["Ctrl+End", "G"],
@@ -9,11 +8,13 @@ const standardMovement = new Map([
 ]);
 
 interface ReaderKeysProps {
+  chapterNumber: number;
+  rowLengths: number[];
   selected: string | null;
   openItem: (id: string | null) => void;
 }
 
-export function ReaderKeys({ selected, openItem }: ReaderKeysProps) {
+export function ReaderKeys({ chapterNumber, rowLengths, selected, openItem }: ReaderKeysProps) {
   const [helpOpen, setHelpOpen] = useState(false);
   const [enabled, enable] = useState(true);
   useEffect(() => {
@@ -46,23 +47,25 @@ export function ReaderKeys({ selected, openItem }: ReaderKeysProps) {
       if (popup && !["h", "j", "k", "l", "0", "$", "g", "G", "d", "[", "]"].includes(key)) return;
       const focusToken = target.closest<HTMLButtonElement>(".verse button[id^=token-]");
       const cursor = focusToken?.id.replace("token-", "") || selected ||
-        (target.matches(".number") ? target.id.replace("row-", "") + "-0" : null);
-      const [line, position] = (cursor || "1-1").split("-").map(Number);
+        (target.matches(".number") ? `${chapterNumber}-${target.id.replace("row-", "")}-0` : null);
+      const parts = cursor ? cursor.split("-").map(Number) : [chapterNumber, 1, 1];
+      const line = parts.length === 3 ? parts[1] : parts[0];
+      const position = parts.length === 3 ? parts[2] : parts[1];
       const token = (id: string) => document.getElementById("token-" + id);
       if (["h","j","k","l","g","G","0","$"].includes(key)) {
         let row = line, col = position;
         if (key === "g") { row = 1; col = 1; }
-        else if (key === "G") { row = rows.length; col = rows[row - 1].length; }
+        else if (key === "G") { row = rowLengths.length; col = rowLengths[row - 1]; }
         else if (key === "0") col = 1;
-        else if (key === "$") col = rows[row - 1].length;
+        else if (key === "$") col = rowLengths[row - 1];
         else if (cursor) {
-          if (key === "j") row = Math.min(rows.length, row + 1);
+          if (key === "j") row = Math.min(rowLengths.length, row + 1);
           if (key === "k") row = Math.max(1, row - 1);
           if (key === "h") col--;
           if (key === "l") col++;
-          col = Math.max(0, Math.min(rows[row - 1].length, col));
+          col = Math.max(0, Math.min(rowLengths[row - 1], col));
         }
-        const id = row + "-" + col;
+        const id = `${chapterNumber}-${row}-${col}`;
         if (popup) {
           if (id !== selected) openItem(id);
         } else {
@@ -70,7 +73,9 @@ export function ReaderKeys({ selected, openItem }: ReaderKeysProps) {
           destination?.focus();
         }
       } else if (key === "Escape" && selected) {
-        token(selected)?.focus(); openItem(null);
+        if (selected.endsWith("-0")) document.getElementById(`row-${line}`)?.focus();
+        else token(selected)?.focus();
+        openItem(null);
       } else if (key === "d") {
         document.querySelector<HTMLButtonElement>(".glyph-replay")?.click();
       } else if (key === "[" || key === "]") {
@@ -86,7 +91,7 @@ export function ReaderKeys({ selected, openItem }: ReaderKeysProps) {
     }
     window.addEventListener("keydown", handle);
     return () => window.removeEventListener("keydown", handle);
-  }, [enabled, helpOpen, selected, openItem]);
+  }, [chapterNumber, rowLengths, enabled, helpOpen, selected, openItem]);
 
   return <>
     <button className="keyboard-help" id="help-trigger" aria-label="키보드 도움말" title="키보드 도움말 (?)"

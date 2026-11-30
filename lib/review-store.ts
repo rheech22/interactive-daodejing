@@ -42,16 +42,53 @@ async function append(event: LearningEvent) {
 }
 const firstInterval = intervals[0] * 86400000;
 
-export function encounter(id: string) {
+let migrated: Promise<void> | null = null;
+
+async function runLegacyMigration() {
+  const entries = await events.toArray();
+  const legacy = entries.filter(entry => /^\d+-\d+\/\d+$/.test(entry.key));
+  if (!legacy.length) return;
+  const key = await localKey();
+  const reencrypted = await Promise.all(
+    legacy.map(async entry => {
+      const bytes = await crypto.subtle.decrypt({ name: "AES-GCM", iv: entry.iv }, key, entry.bytes);
+      const event: LearningEvent = JSON.parse(new TextDecoder().decode(bytes));
+      const migratedId = /^\d+-\d+$/.test(event.id) ? `1-${event.id}` : event.id;
+      const newEntry = await encryptEvent({ ...event, id: migratedId });
+      return { oldKey: entry.key, newEntry };
+    }),
+  );
+  await db.transaction("rw", events, async () => {
+    for (const { oldKey, newEntry } of reencrypted) {
+      if (!(await events.get(newEntry.key))) await events.put(newEntry);
+      await events.delete(oldKey);
+    }
+  });
+}
+
+function migrateLegacyIds(): Promise<void> {
+  if (!migrated) {
+    migrated = runLegacyMigration().catch(error => {
+      migrated = null;
+      throw error;
+    });
+  }
+  return migrated;
+}
+
+export async function encounter(id: string) {
+  await migrateLegacyIds();
   const now = Date.now();
   return append({ id, at: now, round: 0, step: 0, due: now + firstInterval });
 }
-export function grade(card: Pick<LearningEvent, "id" | "round" | "step">, recalled: boolean) {
+export async function grade(card: Pick<LearningEvent, "id" | "round" | "step">, recalled: boolean) {
+  await migrateLegacyIds();
   const step = recalled ? Math.min(card.step + 1, intervals.length - 1) : 0;
   const now = Date.now();
   return append({ id: card.id, round: card.round + 1, at: now, step: recalled ? step : -1, due: now + intervals[step] * 86400000, recalled });
 }
 export async function advanceReviews(cards: LearningEvent[], now: number) {
+  await migrateLegacyIds();
   const entries = await Promise.all(cards.filter(card => card.due > now)
     .map(card => encryptEvent({ ...card, due: now })));
   await db.transaction("rw", events, async () => {
@@ -66,6 +103,7 @@ export function resetReviewSchedule() {
   return events.clear();
 }
 export async function queue() {
+  await migrateLegacyIds();
   const entries = await events.toArray();
   if (!entries.length) return [];
   const key = await localKey();

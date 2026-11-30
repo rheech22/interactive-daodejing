@@ -1,14 +1,13 @@
 import { generateText, Output } from "ai";
 import { z } from "zod";
-import { exercise, rows } from "../../../lib/practice";
+import { exercise, resolveToken } from "../../../lib/practice";
 
 export async function POST(request: Request) {
-  const input = z.object({ id: z.string().regex(/^[1-6]-[1-9]\d?$/), round: z.number().int().min(0).max(100000) })
+  const input = z.object({ id: z.string().regex(/^(?:[1-9]\d*-)?[1-9]\d*-[1-9]\d*$/), round: z.number().int().min(0).max(100000) })
     .safeParse(await request.json().catch(() => null));
   if (!input.success) return new Response(null, { status: 400 });
   const { id, round } = input.data;
-  const [row, column] = id.split("-").map(Number);
-  if (!rows[row - 1]?.[column - 1]) return new Response(null, { status: 400 });
+  if (!resolveToken(id)) return new Response(null, { status: 400 });
   if (!process.env.AI_GATEWAY_API_KEY || !process.env.PRACTICE_MODEL) return new Response(null, { status: 204 });
   const card = exercise(id, round);
   try {

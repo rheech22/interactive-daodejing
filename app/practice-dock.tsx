@@ -2,8 +2,10 @@
 
 import { HanjaText } from "./hanja-text";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useRouter } from "next/navigation";
 import { ChevronRight, FileText, Folder, FolderOpen, X } from "lucide-react";
-import { exercise, rows } from "../lib/practice";
+import { getChapterChar } from "../lib/chapters";
+import { exercise, parseCardId } from "../lib/practice";
 import { advanceReviews, grade, resetReviewSchedule, type LearningEvent } from "../lib/review-store";
 
 function PracticeQuestion({ question, answer, revealed, reveal, rate }: {
@@ -78,18 +80,36 @@ function ScheduleBranch({ label, action, children, startOpen = false }: {
   </>;
 }
 
-export function PracticeDock({ cards, onReview }: { cards: LearningEvent[]; onReview: (cards: LearningEvent[], now: number) => void }) {
+export function PracticeDock({ currentChapter, cards, onReview }: {
+  currentChapter: number;
+  cards: LearningEvent[];
+  onReview: (cards: LearningEvent[], now: number) => void;
+}) {
+  const router = useRouter();
   const [error, setError] = useState("");
   const dialog = useRef<HTMLDialogElement>(null);
-  const ordered = [...cards].sort((a, b) => a.id.localeCompare(b.id, "en", { numeric: true }));
-  const byLine = Map.groupBy(ordered, card => Number(card.id.split("-")[0]));
-  async function reviewNow(selected: LearningEvent[]) {
+  const ordered = cards
+    .map(card => {
+      const parsed = parseCardId(card.id);
+      if (!parsed) return null;
+      const char = getChapterChar(parsed.chapter, parsed.row, parsed.position);
+      if (!char) return null;
+      return { card, ...parsed, char };
+    })
+    .filter((entry): entry is NonNullable<typeof entry> => entry !== null)
+    .sort((a, b) => a.chapter - b.chapter || a.row - b.row || a.position - b.position);
+  const byChapter = Map.groupBy(ordered, item => item.chapter);
+  async function reviewNow(selected: LearningEvent[], targetChapter: number) {
     const now = Date.now();
     try {
       await advanceReviews(selected, now);
       setError("");
       dialog.current?.close();
-      onReview(selected, now);
+      if (targetChapter !== currentChapter) {
+        router.push(`/chapters/${targetChapter}`);
+      } else {
+        onReview(selected, now);
+      }
     } catch { setError("복습 일정을 앞당기지 못했습니다. 다시 시도해 주세요."); }
   }
   async function reset() {
@@ -121,33 +141,35 @@ export function PracticeDock({ cards, onReview }: { cards: LearningEvent[]; onRe
           <li>계속 맞히면 복습 간격이 최대 35일까지 늘어나요.</li>
           <li>틀리면 하루 뒤에 다시 만나요.</li>
         </ul>
-        {!cards.length ? <p>아직 등록된 글자가 없어요.</p> : <>
-          <ScheduleBranch label={`제1장 · ${ordered.length}개`} startOpen
-            action={<button onClick={() => reviewNow(ordered)}>장 전체 복습하기</button>}>
-          {Array.from(byLine, ([line, items]) => <div className="schedule-line" key={line}>
-            <ScheduleBranch label={`${line}행 · ${items.length}개`}
-              action={<button aria-label={`${line}행 전체 복습하기`} onClick={() => reviewNow(items)}>행 전체 복습하기</button>}>
-            <ul className="schedule-list" aria-label={`${line}행 글자별 복습 일정`}>
-              {items.map(item => {
-                const position = Number(item.id.split("-")[1]);
-                const char = rows[line - 1][position - 1];
-                const date = new Date(item.due);
-                const shortDate = [date.getFullYear() % 100, date.getMonth() + 1, date.getDate()]
-                  .map(part => String(part).padStart(2, "0")).join("-");
-                return <li key={item.id}>
-                  <span><FileText size={14} strokeWidth={1.5} aria-hidden="true" /> {position}번째 <HanjaText text={char} /></span>
-                  <span>· {item.round + 1}회차</span>
-                  <span>· <time dateTime={date.toISOString()} title={date.toLocaleString("ko-KR")}>{shortDate}</time></span>
-                  <span>· <button onClick={() => reviewNow([item])} aria-label={`${line}행 ${position}번째 ${char} 지금 복습하기`}>지금 복습하기</button></span>
-                </li>;
-              })}
-            </ul>
-            </ScheduleBranch>
-          </div>)}
-          </ScheduleBranch>
+        {!ordered.length ? <p>아직 등록된 글자가 없어요.</p> : <>
+          {Array.from(byChapter, ([chapterNum, chapterItems]) => {
+            const byLine = Map.groupBy(chapterItems, item => item.row);
+            return <ScheduleBranch key={chapterNum} label={`제${chapterNum}장 · ${chapterItems.length}개`}
+              startOpen={byChapter.size === 1 || chapterNum === currentChapter}
+              action={<button aria-label={`제${chapterNum}장 전체 복습하기`} onClick={() => reviewNow(chapterItems.map(item => item.card), chapterNum)}>장 전체 복습하기</button>}>
+              {Array.from(byLine, ([line, items]) => <div className="schedule-line" key={line}>
+                <ScheduleBranch label={`${line}행 · ${items.length}개`}
+                  action={<button aria-label={`제${chapterNum}장 ${line}행 전체 복습하기`} onClick={() => reviewNow(items.map(item => item.card), chapterNum)}>행 전체 복습하기</button>}>
+                <ul className="schedule-list" aria-label={`제${chapterNum}장 ${line}행 글자별 복습 일정`}>
+                  {items.map(item => {
+                    const date = new Date(item.card.due);
+                    const shortDate = [date.getFullYear() % 100, date.getMonth() + 1, date.getDate()]
+                      .map(part => String(part).padStart(2, "0")).join("-");
+                    return <li key={item.card.id}>
+                      <span><FileText size={14} strokeWidth={1.5} aria-hidden="true" /> {item.position}번째 <HanjaText text={item.char} /></span>
+                      <span>· {item.card.round + 1}회차</span>
+                      <span>· <time dateTime={date.toISOString()} title={date.toLocaleString("ko-KR")}>{shortDate}</time></span>
+                      <span>· <button onClick={() => reviewNow([item.card], chapterNum)} aria-label={`제${chapterNum}장 ${line}행 ${item.position}번째 ${item.char} 지금 복습하기`}>지금 복습하기</button></span>
+                    </li>;
+                  })}
+                </ul>
+                </ScheduleBranch>
+              </div>)}
+            </ScheduleBranch>;
+          })}
         </>}
       {error && <p role="alert">{error}</p>}
-      {cards.length > 0 && <button className="schedule-reset" onClick={reset}>복습 일정 초기화</button>}
+      {ordered.length > 0 && <button className="schedule-reset" onClick={reset}>복습 일정 초기화</button>}
     </dialog>
   </div>;
 }
