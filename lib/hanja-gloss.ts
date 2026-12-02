@@ -1,7 +1,23 @@
 import chapterOne from "../data/chapter-one.json";
 import chapterTwo from "../data/chapter-two.json";
+import chapterThree from "../data/chapter-three.json";
+import chapterFour from "../data/chapter-four.json";
+import chapterFive from "../data/chapter-five.json";
+import chapterSix from "../data/chapter-six.json";
+import chapterSeven from "../data/chapter-seven.json";
+import chapterEight from "../data/chapter-eight.json";
+import chapterNine from "../data/chapter-nine.json";
+import chapterTen from "../data/chapter-ten.json";
 
 export const readings: Record<string, string> = {
+  ...Object.fromEntries(Object.entries(chapterThree.glosses).map(([char, detail]) => [char, detail[0]])),
+  ...Object.fromEntries(Object.entries(chapterFour.glosses).map(([char, detail]) => [char, detail[0]])),
+  ...Object.fromEntries(Object.entries(chapterFive.glosses).map(([char, detail]) => [char, detail[0]])),
+  ...Object.fromEntries(Object.entries(chapterSix.glosses).map(([char, detail]) => [char, detail[0]])),
+  ...Object.fromEntries(Object.entries(chapterSeven.glosses).map(([char, detail]) => [char, detail[0]])),
+  ...Object.fromEntries(Object.entries(chapterEight.glosses).map(([char, detail]) => [char, detail[0]])),
+  ...Object.fromEntries(Object.entries(chapterNine.glosses).map(([char, detail]) => [char, detail[0]])),
+  ...Object.fromEntries(Object.entries(chapterTen.glosses).map(([char, detail]) => [char, detail[0]])),
   ...Object.fromEntries(Object.entries(chapterOne.glosses).map(([char, detail]) => [char, detail[0]])),
   ...Object.fromEntries(Object.entries(chapterTwo.glosses).map(([char, detail]) => [char, detail[0]])),
   玄: "검을 현", 指: "가리킬 지", 事: "일 사", 造: "지을 조", 形: "모양 형", 為: "할 위", 養: "기를 양", 神: "귀신 신",
@@ -35,4 +51,20 @@ export const readings: Record<string, string> = {
   豆: "콩 두", 足: "넉넉할 족", 身: "몸 신", 車: "수레 거", 辛: "매울 신",
   退: "물러날 퇴", 遀: "따를 수의 본래 모양", 避: "피할 피", 阝: "언덕 부 변", 隹: "새 추",
   頃: "잠깐 경", 顯: "나타날 현",
+  乃: "이에 내", 亦: "또한 역", 令: "하여금 영", 任: "맡길 임", 倡: "앞장설 창",
+  別: "나눌 별", 割: "나눌 할", 勞: "수고로울 로", 勢: "형세 세", 卑: "낮을 비",
+  危: "위태할 위", 厚: "두터울 후", 原: "근원 원", 及: "미칠 급", 反: "돌이킬 반",
+  合: "합할 합", 喻: "깨우칠 유", 器: "그릇 기", 塞: "막을 새", 壅: "막을 옹",
+  央: "가운데 앙", 失: "잃을 실", 孾: "어린아이 영", 安: "편안할 안", 寬: "너그러울 관",
+  尖: "뾰족할 첨", 希: "드물 희", 循: "따를 순", 性: "성품 성", 恣: "방자할 자",
+  情: "뜻 정", 惑: "미혹할 혹", 應: "응할 응", 懷: "품을 회", 損: "덜 손",
+  既: "이미 기", 更: "고칠 경", 期: "기약할 기", 末: "끝 말", 朴: "순박할 박",
+  棄: "버릴 기", 歸: "돌아갈 귀", 殊: "다를 수", 求: "구할 구", 決: "터놓을 결",
+  洗: "씻을 세", 洞: "빌 동", 流: "흐를 류", 深: "깊을 심", 淳: "순박할 순",
+  清: "맑을 청", 潔: "깨끗할 결", 獨: "홀로 독", 由: "말미암을 유", 當: "마땅할 당",
+  益: "더할 익", 盡: "다할 진", 真: "참 진", 禁: "금할 금", 移: "옮길 이",
+  空: "빌 공", 竭: "다할 갈", 精: "정할 정", 累: "얽을 루", 舒: "펼 서",
+  虧: "이지러질 휴", 謙: "겸손할 겸", 讓: "사양할 양", 財: "재물 재", 貪: "탐할 탐",
+  責: "꾸짖을 책", 迷: "미혹할 미", 通: "통할 통", 運: "돌 운", 過: "지날 과",
+  靜: "고요할 정", 食: "먹을 식", 飾: "꾸밀 식", 魂: "넋 혼", 鼻: "코 비",
 };

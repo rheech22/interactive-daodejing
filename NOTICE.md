@@ -18,6 +18,8 @@
 
 제2장은 상편 첫째 면 뒤쪽과 둘째 면의 큰 글자 88자를 대조했습니다. 인쇄면의 자체 爲·敎는 유니코드 정자 為·教로 적고, 3행 마지막 글자 較와 8행 둘째 글자 唯는 하상공 주석 출전에서 각각 形과 惟로 적습니다. [제2장 영인본 · PDF 25–26쪽](https://upload.wikimedia.org/wikipedia/commons/4/48/NLC416-08jh012856-92954_%E8%AB%B8%E5%AD%90%E9%9B%86%E6%88%90.pdf#page=25)
 
+제3~10장은 같은 세계서국 『제자집성』의 왕필주본 완본 PDF 4–8쪽을 대조했습니다. 제6장의 緜은 綿으로 적고, 제6·10장의 元과 제9장의 功遂는 인쇄면의 표기를 따릅니다. 주석 전자 출전과 다른 표기는 글자 또는 행 풀이에서 설명합니다. [제3~10장 영인본 · PDF 4–8쪽](https://upload.wikimedia.org/wikipedia/commons/6/6d/NLC416-03jh002740-77395_%E8%AB%B8%E5%AD%90%E9%9B%86%E6%88%90_%E7%AC%AC2%E5%8D%B7.pdf#page=4)
+
 문장부호와 장별 행 구분은 강독을 위해 편집했습니다. 화면의 행 번호와 글자 위치는 이 리더에서 구절과 복습 대상을 찾기 위한 표기입니다. 한자 원문과 한국어 훈음·문맥 풀이는 [제1장 데이터](data/chapter-one.json)와 [제2장 데이터](data/chapter-two.json)에서 확인할 수 있습니다.
 
 새 장의 채록과 기존 장의 교정에는 [장별 원문 편집과 검수 기준](docs/conventions/chapter-editing.md)을 적용합니다.
@@ -35,7 +37,7 @@
 
 부품 구성은 Make Me a Hanzi의 `dictionary.txt`를 참고하고 일부 분류를 조정했습니다. 해당 사전 데이터에는 LGPL 3.0 이상이 적용됩니다. [원본 프로젝트](https://github.com/skishore/makemeahanzi) · [변경 고지](public/glyphs/NOTICE.txt) · [원본 배포 고지](public/glyphs/COPYING.txt) · [LGPL 전문](public/glyphs/LGPL.txt)
 
-필기 시범과 밑글자에는 Iansui 윤곽을 사용합니다. `道`의 획 경로는 손으로 맞췄으며, 나머지 76자는 Hanzi Writer Data의 획순과 펜 경로를 Iansui 윤곽에 맞췄습니다. 원본 획 데이터의 이용 조건은 Arphic Public License를 따릅니다. [가공 고지](public/glyphs/NOTICE.txt) · [필기 데이터](public/glyphs/writing-chapters-one-two.json) · [Arphic Public License 전문](public/glyphs/ARPHICPL.txt)
+필기 시범과 밑글자에는 Iansui 윤곽을 사용합니다. `道`의 획 경로는 손으로 맞췄으며, 다른 글자는 Hanzi Writer Data의 획순과 펜 경로를 Iansui 윤곽에 맞췄습니다. `梲`과 `籥`은 원본에 완성 글자의 자료가 없어 해당 부품의 획 데이터를 조합했습니다. 원본 획 데이터의 이용 조건은 Arphic Public License를 따릅니다. [가공 고지](public/glyphs/NOTICE.txt) · [필기 데이터](public/glyphs/writing-chapters.json) · [Arphic Public License 전문](public/glyphs/ARPHICPL.txt)
 
 글자 풀이 하단의 ‘자형 자료’ 링크는 해당 글자를 더 찾아볼 수 있는 홍콩중문대학교의 자전으로 연결됩니다. [漢語多功能字庫](https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/)
 

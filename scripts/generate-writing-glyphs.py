@@ -22,6 +22,10 @@ GRID = 256
 UNIT = 1024 / GRID
 BASELINE = 900
 KERNEL = np.ones((3, 3), np.uint8)
+COMPONENTS = {
+    "梲": (("木", "兌"), 0, (0, 0.46, 1)),
+    "籥": (("龠", "竹"), 1, (0, 0.72, 1)),
+}
 
 
 def contours(path, scale=1, offset=0):
@@ -80,7 +84,7 @@ def dense_line(points):
     ])
 
 
-def aligned_strokes(outline, source):
+def aligned_strokes(char, outline, source):
     source_polygons = [contours(path) for path in source["strokes"]]
     target_polygons = contours(outline)
     source_min, source_max = extents(sum(source_polygons, []))
@@ -114,6 +118,11 @@ def aligned_strokes(outline, source):
 
     ink_margin = cv2.dilate(target_ink, KERNEL).astype(bool)
     labels = np.argmin(scores, axis=0)
+    if char == "梲":
+        # Keep 木 from revealing the detached upper-left stroke of 兌.
+        right_radical_tip = (x * UNIT >= 400) & (BASELINE - y * UNIT >= 544)
+        early_tip = ink_margin & right_radical_tip & (labels < 4)
+        labels[early_tip] = 4 + np.argmin(np.asarray(scores[4:])[:, early_tip], axis=0)
     strokes = []
     for index, median in enumerate(medians):
         region = ink_margin & (labels == index)
@@ -132,7 +141,8 @@ def aligned_strokes(outline, source):
 def font_outlines(characters):
     outlines = {}
     subsets = ROOT / "node_modules/@fontsource/iansui/files"
-    for subset in sorted(subsets.glob("iansui-*-400-normal.woff2")):
+    for subset in [subsets / "iansui-chinese-traditional-400-normal.woff2",
+                   *sorted(subsets.glob("iansui-[0-9]*-400-normal.woff2"))]:
         with TTFont(subset) as font:
             cmap = font.getBestCmap()
             glyphs = font.getGlyphSet()
@@ -146,10 +156,39 @@ def font_outlines(characters):
     raise ValueError(f"Missing Iansui glyphs: {characters - outlines.keys()}")
 
 
+def reference_strokes(archive, char, outline):
+    if char not in COMPONENTS:
+        return json.load(archive.extractfile(f"package/{char}.json"))
+
+    # The archive lacks these compounds. Fit each component's original stroke
+    # sequence into its region, then register the result against the full glyph.
+    parts, axis, breaks = COMPONENTS[char]
+    minimum, maximum = extents(contours(outline))
+    output = {"strokes": [], "medians": []}
+    for index in (range(len(parts)) if axis == 0 else reversed(range(len(parts)))):
+        data = json.load(archive.extractfile(f"package/{parts[index]}.json"))
+        low, high = extents(sum((contours(path) for path in data["strokes"]), []))
+        start, end = minimum.copy(), maximum.copy()
+        span = maximum[axis] - minimum[axis]
+        start[axis] += span * breaks[index]
+        end[axis] = minimum[axis] + span * breaks[index + 1]
+        scale = (end - start) / (high - low)
+        offset = start - low * scale
+        for path in data["strokes"]:
+            transformed = []
+            for polygon in contours(path):
+                coords = " L".join(f"{x:.2f},{y:.2f}" for x, y in polygon * scale + offset)
+                transformed.append(f"M{coords}Z")
+            output["strokes"].append("".join(transformed))
+        output["medians"].extend((np.asarray(line) * scale + offset).tolist()
+                                 for line in data["medians"])
+    return output
+
+
 def main():
     cv2.setNumThreads(1)
-    chapters = [json.loads((ROOT / f"data/chapter-{part}.json").read_text())
-                for part in ("one", "two")]
+    chapters = [json.loads(path.read_text())
+                for path in sorted((ROOT / "data").glob("chapter-*.json"))]
     characters = {char for chapter in chapters for char in "".join(chapter["lines"])
                   if char in chapter["glosses"]}
     # 道 keeps its manually verified paths.
@@ -157,9 +196,9 @@ def main():
     output = {}
     with tarfile.open(sys.argv[1]) as archive:
         for char, outline in sorted(outlines.items()):
-            source = json.load(archive.extractfile(f"package/{char}.json"))
+            source = reference_strokes(archive, char, outline)
             try:
-                output[char] = {"outline": outline, "strokes": aligned_strokes(outline, source)}
+                output[char] = {"outline": outline, "strokes": aligned_strokes(char, outline, source)}
             except ValueError as error:
                 raise ValueError(f"{char}: {error}") from error
             print(char, len(output[char]["strokes"]),
@@ -171,7 +210,7 @@ def main():
                  for char, glyph in output.items())
     lines[-1] = lines[-1].removesuffix(",")
     lines.extend(["  }", "}", ""])
-    (ROOT / "public/glyphs/writing-chapters-one-two.json").write_text("{\n" + "\n".join(lines))
+    (ROOT / "public/glyphs/writing-chapters.json").write_text("{\n" + "\n".join(lines))
 
 
 if __name__ == "__main__":

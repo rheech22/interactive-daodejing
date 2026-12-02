@@ -23,7 +23,7 @@ related:
 ## 필기 데이터 준비
 
 1. **본문 표기로 글자를 모은다.** 등록할 장의 본문에서 실제 한자 코드포인트를 모으고, 장이나 행이 달라도 같은 글자는 획 데이터를 공유한다. 예를 들어 본문이 `為`라면 출전에 나온 `爲`의 경로로 대체하지 않는다.
-2. **새 글자의 획을 Iansui 윤곽에 맞춘다.** 생성 스크립트의 대상에 새 장을 추가하고, 저장소 루트에서 `npm pack hanzi-writer-data@2.0.1`로 받은 tarball을 `uv run scripts/generate-writing-glyphs.py <tarball 경로>`에 넘긴다. 재생성 시 `道`처럼 수작업으로 맞춘 경로는 보존한다. 자료 버전이나 가공 방식이 달라지면 출처 고지도 갱신한다. [생성 스크립트](../../scripts/generate-writing-glyphs.py) · [수작업 획 경로](../../lib/writing-glyphs.ts) · [출처 고지](../../public/glyphs/NOTICE.txt)
+2. **새 글자의 획을 Iansui 윤곽에 맞춘다.** 생성 스크립트는 `data/chapter-*.json`의 본문을 읽는다. `npm pack hanzi-writer-data@2.0.1`로 받은 tarball을 저장소 루트에서 `uv run scripts/generate-writing-glyphs.py <tarball 경로>`에 넘긴다. 재생성 시 `道`처럼 수작업으로 맞춘 경로는 보존한다. 자료 버전이나 가공 방식이 달라지면 출처 고지도 갱신한다. [생성 스크립트](../../scripts/generate-writing-glyphs.py) · [수작업 획 경로](../../lib/writing-glyphs.ts) · [출처 고지](../../public/glyphs/NOTICE.txt)
 3. **브라우저에서 재생을 확인한다.** 채택한 획순과 방향을 대조하고, 교차점에서 아직 그리지 않은 획이 먼저 드러나거나 획이 끊기면 경로와 마스크를 보정한다. 완성 자형과 밑글자가 본문 글자와 같은 모양인지 확인한다.
 
 프로덕션 빌드(`npm run build`)는 등록된 모든 장의 본문 한자에 윤곽과 획 데이터가 있는지 검사한다. 누락되거나 필수 값이 비어 있으면 장 번호와 글자를 표시하고 빌드가 실패한다. [장 등록 목록](../../lib/chapters.ts) · [필기 데이터 검사](../../lib/writing-glyphs.ts)

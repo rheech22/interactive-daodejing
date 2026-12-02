@@ -1,5 +1,5 @@
 import chapterOneGlyphs from "../public/glyphs/chapter-one.json";
-import writingGlyphs from "../public/glyphs/writing-chapters-one-two.json";
+import writingGlyphs from "../public/glyphs/writing-chapters.json";
 import type { ChapterData } from "./chapters";
 
 // Hand-aligned pen paths and clipping regions in the Iansui glyph coordinates.
