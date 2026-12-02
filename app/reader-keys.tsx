@@ -27,10 +27,11 @@ export function ReaderKeys({ chapterNumber, rowLengths, selected, openItem }: Re
       if (!enabled && !movement) return;
       if (movement && (event.shiftKey || target.matches("input"))) return;
       const key = movement ?? event.key;
+      if (target.closest(".reader-popup[data-closing]")) return;
       if (helpOpen) {
         if (key === "?") {
           event.preventDefault();
-          if (!event.repeat) setHelpOpen(false);
+          if (!event.repeat) document.querySelector<HTMLButtonElement>("#shortcut-help .close")?.click();
         }
         return;
       }

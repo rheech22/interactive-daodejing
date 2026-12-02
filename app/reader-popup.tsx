@@ -15,8 +15,16 @@ export function ReaderPopup({ triggerId, label, id, close, children }: {
     return () => dialog?.close();
   }, []);
 
-  function dismiss() {
-    ref.current?.close();
+  async function dismiss() {
+    const dialog = ref.current;
+    if (!dialog?.open || dialog.hasAttribute("data-closing")) return;
+
+    dialog.setAttribute("data-closing", "");
+    const transitions = dialog.getAnimations();
+    if (transitions.length) await Promise.allSettled(transitions.map(transition => transition.finished));
+    if (!dialog.isConnected || !dialog.open) return;
+
+    dialog.close();
     document.getElementById(triggerId)?.focus({ preventScroll: true });
     close();
   }
