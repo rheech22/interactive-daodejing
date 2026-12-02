@@ -8,3 +8,12 @@ junctions. See Iansui-OFL.txt for the SIL Open Font License 1.1.
 Component grouping draws on dictionary.txt from Make Me a Hanzi
 (https://github.com/skishore/makemeahanzi), with editorial adjustments.
 See COPYING.txt and LGPL.txt for the dictionary data terms.
+
+Writing practice data (writing-chapters-one-two.json), adapted on 2026-12-03.
+The outlines are from Iansui Regular 5.3.1 (Iansui-OFL.txt). Stroke order and
+pen paths come from Hanzi Writer Data 2.0.1
+(https://github.com/chanind/hanzi-writer-data), via Make Me a Hanzi and the
+Arphic fonts, Copyright (C) 1999 Arphic Technology Co., Ltd.
+The pen paths were aligned to Iansui and used to segment its outlines into
+stroke masks. See ARPHICPL.txt for the stroke data terms.
+The generator is scripts/generate-writing-glyphs.py.

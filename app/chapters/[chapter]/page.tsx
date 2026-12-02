@@ -4,10 +4,12 @@ import { notFound } from "next/navigation";
 import ChapterContent from "../../chapter-content";
 import { NextChapterNotice } from "../../next-chapter-notice";
 import { chapters, getChapter, parseChapterParam } from "../../../lib/chapters";
+import { assertChapterWritingGlyphs } from "../../../lib/writing-glyphs";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
+  chapters.forEach(assertChapterWritingGlyphs);
   return chapters.map(chapter => ({ chapter: String(chapter.number) }));
 }
 

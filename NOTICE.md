@@ -35,6 +35,8 @@
 
 부품 구성은 Make Me a Hanzi의 `dictionary.txt`를 참고하고 일부 분류를 조정했습니다. 해당 사전 데이터에는 LGPL 3.0 이상이 적용됩니다. [원본 프로젝트](https://github.com/skishore/makemeahanzi) · [변경 고지](public/glyphs/NOTICE.txt) · [원본 배포 고지](public/glyphs/COPYING.txt) · [LGPL 전문](public/glyphs/LGPL.txt)
 
+필기 시범과 밑글자에는 Iansui 윤곽을 사용합니다. `道`의 획 경로는 손으로 맞췄으며, 나머지 76자는 Hanzi Writer Data의 획순과 펜 경로를 Iansui 윤곽에 맞췄습니다. 원본 획 데이터의 이용 조건은 Arphic Public License를 따릅니다. [가공 고지](public/glyphs/NOTICE.txt) · [필기 데이터](public/glyphs/writing-chapters-one-two.json) · [Arphic Public License 전문](public/glyphs/ARPHICPL.txt)
+
 글자 풀이 하단의 ‘자형 자료’ 링크는 해당 글자를 더 찾아볼 수 있는 홍콩중문대학교의 자전으로 연결됩니다. [漢語多功能字庫](https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/)
 
 ## 한자 글꼴

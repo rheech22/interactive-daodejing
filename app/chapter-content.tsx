@@ -9,12 +9,16 @@ import { CommentaryComparison } from "./commentary-comparison";
 import { InlineReview, PracticeDock } from "./practice-dock";
 import { useEffect, useLayoutEffect, useMemo, useState, type CSSProperties } from "react";
 import { ReaderPopup } from "./reader-popup";
+import { Pencil } from "lucide-react";
+import dynamic from "next/dynamic";
 import { getChapter } from "../lib/chapters";
 
 import { GlyphDecomposition, glyphParts } from "./glyph-decomposition";
 import { RadicalSimulator } from "./radical-simulator";
 import { radicalFamilies } from "../data/radical-families";
 import { glyphNotes } from "../data/lenses";
+
+const WritingPractice = dynamic(() => import("./writing-practice").then(module => module.WritingPractice));
 
 export default function ChapterContent({ chapterNumber }: { chapterNumber: number }) {
   const chapter = getChapter(chapterNumber);
@@ -127,6 +131,7 @@ export default function ChapterContent({ chapterNumber }: { chapterNumber: numbe
 function TokenExplanation({ char, detail, row, position }: {
   char: string; detail: string[]; row: number; position: number;
 }) {
+  const [writing, setWriting] = useState(false);
   const family = radicalFamilies[char];
   const [variant, choose] = useState(family?.variants[0]);
   const replacement = variant && variant.char !== char ? variant : undefined;
@@ -147,7 +152,14 @@ function TokenExplanation({ char, detail, row, position }: {
           </p>}
         </div>
         <div aria-live="polite">
-          <h2>{replacement?.reading ?? detail[0]}</h2>
+          <div className="token-title">
+            <h2>{replacement?.reading ?? detail[0]}</h2>
+            {!replacement && <button type="button" className="writing-trigger"
+              aria-label={`${char} 필기 연습`} aria-haspopup="dialog" onClick={event => {
+                event.currentTarget.focus({ preventScroll: true });
+                setWriting(true);
+              }}><Pencil size={18} aria-hidden="true" /></button>}
+          </div>
           <p className="token-meaning"><AnnotatedText text={meaning} /></p>
           <p className="source-ref"><HanjaText text={replacement ? `${char}에서 부수를 바꾼 글자` : `${detail[1]} · ${row}행 ${position}번째 글자`} /></p>
         </div>
@@ -155,5 +167,6 @@ function TokenExplanation({ char, detail, row, position }: {
       {note && <p className="glyph-note"><AnnotatedText text={note} /></p>}
       {family && variant && <RadicalSimulator family={family} variant={variant} choose={choose} />}
     </HanjaNotes>
+    {writing && <WritingPractice char={char} close={() => setWriting(false)} />}
   </>;
 }

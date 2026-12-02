@@ -35,7 +35,7 @@ export function ReaderKeys({ chapterNumber, rowLengths, selected, openItem }: Re
         }
         return;
       }
-      if (document.querySelector(".practice dialog[open], #next-chapter-notice[open]")) return;
+      if (document.querySelector(".practice dialog[open], #next-chapter-notice[open], .writing-practice[open]")) return;
       const review = target.closest(".inline-review");
       if (review && [" ", "1", "2"].includes(key)) {
         const action = ({ " ": "reveal", "1": "again", "2": "good" } as Record<string,string>)[key];
